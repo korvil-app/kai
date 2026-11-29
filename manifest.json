@@ -1,25 +1,16 @@
 {
   "name": "K-AI",
   "short_name": "K-AI",
-  "id": "k-ai-home-app-v1",
-  "start_url": "./index.html",
-  "scope": "./",
+  "start_url": "kai-app.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "theme_color": "#00E5CC",
-  "background_color": "#05070a",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
   "icons": [
     {
-      "src": "./k-ai-icon.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./k-ai-icon.png",
+      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
