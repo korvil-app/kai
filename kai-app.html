@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -44,7 +45,7 @@
 
   /* BARRA DE TÍTULO */
   .title-bar {
-    height: 40px;
+    height: 42px;
     background: var(--win-bg);
     display: flex;
     align-items: center;
@@ -52,24 +53,26 @@
     padding: 0 12px;
     border-bottom: 1px solid var(--win-border);
     user-select: none;
+    gap: 8px;
   }
 
   .title-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .search-bar {
-    width: 320px;
-    max-width: 36vw;
+    width: 300px;
+    max-width: 34vw;
     background: #fff;
     border: 1px solid #d1d1d1;
     border-bottom: 2px solid var(--win-blue);
     border-radius: 6px;
-    padding: 4px 12px;
+    padding: 5px 12px;
     font-size: 12px;
     color: var(--win-muted);
     display: flex;
@@ -83,7 +86,7 @@
     background: transparent;
     width: 100%;
     font-size: 12px;
-    color: var(--win-text);
+    color: #222;
   }
 
   .title-controls {
@@ -92,18 +95,24 @@
     gap: 6px;
   }
 
-  .edit-toggle {
+  .top-action-btn {
     background: #fff;
     border: 1px solid #ccc;
     padding: 4px 10px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 11px;
     cursor: pointer;
     font-weight: 600;
+    color: #222;
     transition: all 0.2s;
+    white-space: nowrap;
   }
 
-  .edit-toggle.active {
+  .top-action-btn:hover {
+    background: #eef4fa;
+  }
+
+  .top-action-btn.active {
     background: var(--win-blue);
     color: #fff;
     border-color: var(--win-blue);
@@ -111,10 +120,10 @@
 
   .win-btns {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     font-size: 13px;
     color: #444;
-    padding-left: 8px;
+    padding-left: 6px;
   }
 
   /* LAYOUT PRINCIPAL */
@@ -126,7 +135,7 @@
 
   /* PAINEL LATERAL ESQUERDO */
   .sidebar {
-    width: 290px;
+    width: 295px;
     background: var(--win-bg);
     padding: 12px;
     overflow-y: auto;
@@ -134,6 +143,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .profile-card {
@@ -155,6 +165,7 @@
     place-items: center;
     font-weight: bold;
     font-size: 16px;
+    flex-shrink: 0;
   }
 
   /* BLOCO S.O.K. UNIFICADO */
@@ -204,6 +215,7 @@
     font-family: monospace;
     font-weight: bold;
     font-size: 14px;
+    flex-shrink: 0;
   }
 
   .sok-sub-icons {
@@ -238,7 +250,7 @@
     place-items: center;
     color: #fff;
     font-weight: bold;
-    font-size: 13px;
+    font-size: 12px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.15);
   }
 
@@ -326,7 +338,7 @@
     display: grid;
     place-items: center;
     color: #fff;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
   }
 
@@ -354,8 +366,8 @@
 
   /* PÁGINA KORVIL (INÍCIO ESTILO WINDOWS 11) */
   .win-page {
-    padding: 28px 36px;
-    max-width: 1100px;
+    padding: 24px 32px;
+    max-width: 1160px;
     width: 100%;
   }
 
@@ -363,7 +375,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     flex-wrap: wrap;
     gap: 16px;
   }
@@ -422,7 +434,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 0;
+    padding: 11px 0;
     border-top: 1px solid #f0f0f0;
     font-size: 13px;
   }
@@ -466,32 +478,33 @@
     outline: none;
   }
 
-  /* K-AI (ESTILO GEMINI) */
+  /* K-AI (ESTILO GEMINI + CATÁLOGO VISUAL COMPLETO) */
   .kai-layout {
     display: flex;
     flex: 1;
     background: #ffffff;
-    height: 100%;
+    min-height: 100%;
   }
 
   .kai-sidebar {
-    width: 240px;
+    width: 235px;
     background: #f0f4f9;
     padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     border-right: 1px solid #e3e8ee;
+    flex-shrink: 0;
   }
 
   .kai-menu-btn {
-    padding: 9px 12px;
+    padding: 8px 12px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     color: #1f1f1f;
     margin-bottom: 4px;
   }
@@ -504,41 +517,136 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 16px 28px;
-    justify-content: space-between;
+    padding: 16px 24px 36px;
+    overflow-y: auto;
+    gap: 20px;
+  }
+
+  .kai-skip-link {
+    display: inline-block;
+    font-size: 12px;
+    color: #1a73e8;
+    text-decoration: underline;
+    cursor: pointer;
   }
 
   .kai-center {
-    max-width: 680px;
+    max-width: 820px;
     width: 100%;
-    margin: auto;
-    text-align: left;
+    margin: 0 auto;
   }
 
   .kai-prompt-box {
     background: #f0f4f9;
-    border-radius: 28px;
-    padding: 14px 20px;
+    border: 1px solid #dce4f0;
+    border-radius: 24px;
+    padding: 12px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 20px;
+    margin-top: 14px;
+    gap: 10px;
   }
 
   .kai-prompt-box input {
     flex: 1;
     border: none;
     background: transparent;
-    font-size: 15px;
+    font-size: 14px;
     outline: none;
   }
 
-  /* K-O.R (ESTILO AI STUDIO) */
+  .kai-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kai-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+
+  .kai-tool-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .kai-tool-card:hover {
+    background: #eff6ff;
+    border-color: #93c5fd;
+    transform: translateY(-1px);
+  }
+
+  .kai-tool-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .kai-tool-desc {
+    font-size: 11px;
+    color: #475569;
+    line-height: 1.35;
+  }
+
+  .kai-chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .kai-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #1e293b;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .kai-chip:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+    color: #1d4ed8;
+  }
+
+  /* K-B.D (BANCO DE DADOS SQL INTERATIVO) */
+  .sql-box {
+    background: #0f172a;
+    color: #4ade80;
+    font-family: monospace;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    border: 1px solid #1e293b;
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  /* K-O.R (ESTILO GOOGLE AI STUDIO) */
   .kor-layout {
     display: flex;
     flex: 1;
     background: #fff;
-    height: 100%;
+    min-height: 100%;
   }
 
   .kor-left {
@@ -547,6 +655,7 @@
     border-right: 1px solid #e0e0e0;
     padding: 14px;
     font-size: 12px;
+    flex-shrink: 0;
   }
 
   .kor-center {
@@ -564,6 +673,7 @@
     padding: 16px;
     font-size: 12px;
     background: #fafafa;
+    flex-shrink: 0;
   }
 
   .kor-cards {
@@ -589,7 +699,7 @@
     display: flex;
     flex-direction: column;
     padding: 20px 32px;
-    overflow-y: auto;
+    min-height: 100%;
   }
 
   .forja-nav {
@@ -601,7 +711,7 @@
 
   .forja-hero {
     margin: auto;
-    max-width: 720px;
+    max-width: 660px;
     width: 100%;
     text-align: center;
   }
@@ -611,7 +721,7 @@
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 16px;
     padding: 16px;
-    margin: 24px 0;
+    margin: 22px 0;
     text-align: left;
   }
 
@@ -626,7 +736,7 @@
     font-size: 14px;
   }
 
-  /* PROJETOS — SIMULADOR MOBILE KORVIL (MOTO G15 INTEGRADO) */
+  /* PROJETOS — SIMULADOR MOBILE KORVIL COMPLETO */
   .mobile-wrapper {
     flex: 1;
     background: #03070d;
@@ -634,118 +744,128 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 12px;
+    min-height: 100%;
   }
 
   #korvil-phone {
     position: relative;
-    width: 368px;
-    height: 670px;
-    border-radius: 30px;
+    width: 360px;
+    max-width: 95vw;
+    height: 640px;
+    max-height: 78vh;
+    border-radius: 28px;
     border: 3px solid #1e293b;
     overflow: hidden;
     background: #050a12;
     color: #f6f8fb;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
     user-select: none;
   }
 
-  /* TELA DE ABERTURA ANIMADA (SPLASH) */
-  .phone-splash {
+  #phoneSplash {
     position: absolute;
     inset: 0;
-    z-index: 60;
-    background: radial-gradient(circle at 50% 45%, #07222b 0%, #020509 70%);
+    z-index: 40;
+    background: #000;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    transition: opacity 0.4s ease;
   }
 
-  .phone-splash.hidden {
+  #phoneSplash.hide {
     opacity: 0;
-    visibility: hidden;
     pointer-events: none;
   }
 
-  @keyframes pulseRing {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 199, 215, 0.6); }
-    70% { transform: scale(1.02); box-shadow: 0 0 0 18px rgba(22, 199, 215, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(22, 199, 215, 0); }
-  }
-
-  .phone-screen {
-    position: absolute;
-    inset: 0;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .phone-home {
-    background: radial-gradient(ellipse at 45% 45%, #06252d, #020509 68%);
-    padding-top: 34px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* MÚLTIPLAS PÁGINAS HORIZONTAIS NO CELULAR */
-  .phone-pages-track {
-    display: flex;
-    width: 200%;
-    flex: 1;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .phone-page-slide {
-    width: 50%;
-    padding: 6px 14px 100px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  /* WIDGETS & PASTAS DA GRAVAÇÃO DE TELA */
-  .phone-top-widgets {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .phone-folder-card {
-    background: rgba(30, 41, 59, 0.72);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 18px;
-    padding: 8px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    backdrop-filter: blur(8px);
-  }
-
-  .mini-app-dot {
-    width: 32px;
-    height: 32px;
+  .splash-ring {
+    width: 148px;
+    height: 148px;
     border-radius: 50%;
-    background: #0f172a;
-    border: 1px solid #38bdf8;
+    border: 7px solid #fff;
+    box-shadow: 0 0 0 5px #444, 0 0 0 11px var(--cyan);
     display: grid;
     place-items: center;
-    font-size: 11px;
-    font-weight: bold;
-    color: #e0f2fe;
+    text-align: center;
+  }
+
+  .phone-status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    padding: 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    background: rgba(0,0,0,0.35);
+    z-index: 25;
     cursor: pointer;
   }
 
-  .phone-drawer {
-    background: #050d19;
-    transform: translateY(100%);
-    padding: 40px 14px 14px;
-    z-index: 25;
+  #phoneNotifShade {
+    position: absolute;
+    inset: 0;
+    background: #0b111c;
+    z-index: 30;
+    padding: 36px 14px 16px;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
-  #korvil-phone.open .phone-home {
-    transform: translateY(-18%);
+  #phoneNotifShade.show {
+    transform: translateY(0);
+  }
+
+  .notif-card {
+    background: #151e2e;
+    border: 1px solid #26344d;
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .phone-pages-track {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    transition: transform 0.35s ease;
+  }
+
+  .phone-pages-track.page-2 {
+    transform: translateX(-50%);
+  }
+
+  .phone-screen {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.35s ease;
+    overflow: hidden;
+  }
+
+  .phone-home {
+    background: radial-gradient(ellipse at 35% 45%, #06252d, #020509 65%);
+    padding-top: 38px;
+    text-align: center;
+  }
+
+  .phone-drawer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    background: #050d19;
+    transform: translateY(100%);
+    padding: 38px 14px 14px;
+    z-index: 15;
+    transition: transform 0.35s ease;
   }
 
   #korvil-phone.open .phone-drawer {
@@ -753,20 +873,19 @@
   }
 
   .phone-ring {
-    width: 205px;
-    height: 205px;
-    margin: 6px auto;
+    width: 215px;
+    height: 215px;
+    margin: 14px auto;
     border-radius: 50%;
     border: 12px solid #fff;
-    box-shadow: 0 0 0 6px #334155;
+    box-shadow: 0 0 0 7px #444;
     display: grid;
     place-items: center;
-    position: relative;
   }
 
   .phone-ring-inner {
-    width: 158px;
-    height: 158px;
+    width: 165px;
+    height: 165px;
     border-radius: 50%;
     border: 9px solid var(--cyan);
     background: #000;
@@ -779,9 +898,9 @@
   .phone-apps-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px 8px;
-    margin-top: 12px;
-    max-height: 490px;
+    gap: 12px 6px;
+    margin-top: 10px;
+    max-height: 455px;
     overflow-y: auto;
   }
 
@@ -790,14 +909,14 @@
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    font-size: 10px;
+    font-size: 9.5px;
     cursor: pointer;
     text-align: center;
   }
 
   .phone-app-ico {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: #06415a;
     border: 1px solid #0a6b88;
@@ -805,117 +924,58 @@
     place-items: center;
     color: #c5f3ff;
     font-weight: bold;
-    font-size: 15px;
+    font-size: 14px;
   }
 
-  /* CENTRAL DE NOTIFICAÇÕES DO CELULAR (PUXAR DE CIMA) */
-  .phone-notif-shade {
+  .phone-live-bar {
     position: absolute;
-    inset: 0;
-    background: rgba(6, 12, 22, 0.96);
-    backdrop-filter: blur(14px);
-    z-index: 45;
-    padding: 34px 14px 16px;
-    transform: translateY(-100%);
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow-y: auto;
-  }
-
-  .phone-notif-shade.open {
-    transform: translateY(0);
-  }
-
-  .qs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
-  .qs-pill {
-    background: #1e293b;
-    border-radius: 18px;
-    padding: 10px 12px;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-
-  .qs-pill.active {
-    background: #0284c7;
-    color: #fff;
-    font-weight: 600;
-  }
-
-  .notif-card {
-    background: #131c2e;
-    border: 1px solid #1e293b;
-    border-radius: 16px;
-    padding: 10px 12px;
-    font-size: 11px;
-  }
-
-  /* SOBREPOSIÇÃO K-AI LIVE INFERIOR NO CELULAR (ESTILO GEMINI DO VÍDEO) */
-  .phone-live-overlay {
-    position: absolute;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
+    bottom: 14px;
+    left: 10px;
+    right: 10px;
     background: #111827;
     border: 1px solid #334155;
-    border-radius: 22px;
-    padding: 10px 12px;
-    z-index: 35;
-    box-shadow: 0 -6px 24px rgba(0,0,0,0.65);
-    display: none;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .phone-live-overlay.active {
+    border-radius: 16px;
+    padding: 8px 12px;
+    font-size: 10.5px;
+    z-index: 20;
     display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  /* MODAL INTERNO DE EDIÇÃO DE APP NO CELULAR */
-  .phone-modal {
+  .phone-edit-modal {
+    display: none;
     position: absolute;
     inset: 0;
-    background: rgba(2, 6, 14, 0.88);
-    z-index: 55;
-    display: none;
+    background: rgba(0,0,0,0.78);
+    z-index: 35;
     align-items: center;
     justify-content: center;
     padding: 16px;
   }
 
-  .phone-modal.open {
+  .phone-edit-modal.show {
     display: flex;
   }
 
-  .phone-modal-card {
+  .phone-edit-card {
     background: #0f172a;
-    border: 1px solid #38bdf8;
-    border-radius: 18px;
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
     padding: 16px;
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 12px;
+    color: #fff;
   }
 
-  .phone-modal-card input, .phone-modal-card textarea {
-    background: #1e293b;
-    border: 1px solid #334155;
-    border-radius: 8px;
+  .phone-edit-card input {
+    width: 100%;
     padding: 8px;
+    margin: 6px 0 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #020617;
     color: #fff;
     font-size: 12px;
-    outline: none;
   }
 
   /* BARRA DE TAREFAS INFERIOR WINDOWS */
@@ -928,6 +988,7 @@
     justify-content: space-between;
     padding: 0 14px;
     font-size: 12px;
+    flex-shrink: 0;
   }
 
   .taskbar-icons {
@@ -955,7 +1016,7 @@
     position: fixed;
     bottom: 54px;
     right: 18px;
-    width: 310px;
+    width: 315px;
     background: #0f172a;
     color: #fff;
     border: 1px solid #334155;
@@ -984,7 +1045,7 @@
   }
 
   .chat-messages {
-    height: 110px;
+    height: 105px;
     overflow-y: auto;
     font-size: 12px;
     background: #020617;
@@ -1012,7 +1073,7 @@
     position: absolute;
     top: 80px;
     right: 40px;
-    width: 240px;
+    width: 230px;
     border: 2px solid var(--cyan);
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.3);
@@ -1032,6 +1093,12 @@
     outline: 1px dashed var(--win-blue);
     cursor: move;
   }
+
+  body.edit-active .editable {
+    outline: 1px dotted #0284c7;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
 </style>
 </head>
 <body>
@@ -1040,18 +1107,18 @@
   <!-- BARRA SUPERIOR -->
   <div class="title-bar">
     <div class="title-left">
-      <span style="cursor:pointer;" onclick="switchPage('sok', document.getElementById('nav-sok'))">←</span>
+      <span style="cursor:pointer;" onclick="switchPage('korvil', document.getElementById('nav-korvil'))">←</span>
       <span class="editable" data-key="winTitle">KORVIL — Configurações do Sistema</span>
     </div>
 
     <div class="search-bar">
       <span>🔍</span>
-      <input type="text" id="globalSearchInput" placeholder="Localizar uma configuração ou comando S.O.K." onkeydown="if(event.key==='Enter') runGlobalSearch(this.value)">
+      <input type="text" id="globalFilterInput" placeholder="Localizar configuração, comando S.O.K. ou ferramenta K-AI..." oninput="filterSidebar(this.value)">
     </div>
 
     <div class="title-controls">
-      <button class="edit-toggle" id="editToggleBtn" onclick="toggleGlobalEdit()">✎ Modo Edição: OFF</button>
-      <button class="edit-toggle" onclick="exportIndexHtml()" title="Baixar index.html atualizado">⬇ Exportar HTML</button>
+      <button class="top-action-btn" id="editToggleBtn" onclick="toggleGlobalEdit()">✎ Modo Edição: OFF</button>
+      <button class="top-action-btn" onclick="exportCurrentHTML()">⬇ Exportar HTML</button>
       <div class="win-btns">
         <span>—</span>
         <span>▢</span>
@@ -1062,18 +1129,18 @@
 
   <!-- CORPO PRINCIPAL -->
   <div class="main-container">
-    <!-- PAINEL ESQUERDO -->
-    <aside class="sidebar">
-      <div class="profile-card draggable-item" data-drag-id="profileCard">
+    <!-- PAINEL LATERAL ESQUERDO -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="profile-card draggable-item">
         <div class="avatar">K</div>
         <div>
-          <div style="font-size:13px;font-weight:700;" class="editable" data-key="userName">PC-ANGEL</div>
-          <div style="font-size:11px;color:#666;" class="editable" data-key="userRole">Criador • Marca KORVIL</div>
+          <div style="font-size:13px;font-weight:700;" class="editable" data-key="profileName">PC-ANGEL</div>
+          <div style="font-size:11px;color:#666;" class="editable" data-key="profileRole">Criador • Marca KORVIL</div>
         </div>
       </div>
 
       <!-- 1. S.O.K. (PROGRAMA ÚNICO COM TERMINAL + ÍCONES REDONDOS + FORJA) -->
-      <div class="sok-box draggable-item" data-drag-id="sokBox">
+      <div class="sok-box draggable-item">
         <div class="sok-header active" id="nav-sok" onclick="switchPage('sok', this)">
           <div class="sok-term-icon">&gt;_</div>
           <div>
@@ -1109,7 +1176,7 @@
       </div>
 
       <!-- 2. KORVIL (SUBSTITUI INÍCIO, COM SETORES E EXTENSÕES) -->
-      <div class="korvil-section draggable-item" data-drag-id="korvilBox">
+      <div class="korvil-section draggable-item">
         <div class="nav-item" id="nav-korvil" onclick="switchPage('korvil', this)">
           <span>🏠</span>
           <span class="editable" data-key="lblKorvil">KORVIL (Início)</span>
@@ -1119,30 +1186,30 @@
         <div class="setores-row">
           <div class="round-item" id="nav-projetos" onclick="switchPage('projetos', this)">
             <div class="setor-circle" style="background:#0284c7;">📱</div>
-            <span style="font-size:10px;" class="editable" data-key="lblProj">Projetos</span>
+            <span style="font-size:10px;" class="editable" data-key="setorProj">Projetos</span>
           </div>
-          <div class="round-item" onclick="switchSector('K-TP', 'Treinamento & Performance Física', this)">
+          <div class="round-item" onclick="switchWinClone('Setor K-TP')">
             <div class="setor-circle" style="background:#16a34a;">💪</div>
-            <span style="font-size:10px;" class="editable" data-key="lblKtp">K-TP</span>
+            <span style="font-size:10px;" class="editable" data-key="setorKtp">K-TP</span>
           </div>
-          <div class="round-item" onclick="switchSector('K-Scan', 'Visão Computacional e Leitura Óptica', this)">
+          <div class="round-item" onclick="switchWinClone('Setor K-Scan')">
             <div class="setor-circle" style="background:#ea580c;">📷</div>
-            <span style="font-size:10px;" class="editable" data-key="lblKscan">K-Scan</span>
+            <span style="font-size:10px;" class="editable" data-key="setorKscan">K-Scan</span>
           </div>
-          <div class="round-item" onclick="switchSector('K-Alma', 'Núcleo Cognitivo e Memória Persistente', this)">
+          <div class="round-item" onclick="switchWinClone('Setor K-Alma')">
             <div class="setor-circle" style="background:#7c3aed;">💠</div>
-            <span style="font-size:10px;" class="editable" data-key="lblKalma">K-Alma</span>
+            <span style="font-size:10px;" class="editable" data-key="setorKalma">K-Alma</span>
           </div>
         </div>
 
         <div style="font-size:11px;font-weight:600;color:#666;margin:6px 8px 2px;">Extensões</div>
-        <div class="nav-item" id="nav-kloja" onclick="switchPage('kloja', this)">
+        <div class="nav-item" onclick="switchWinClone('K Loja')">
           <span>🛍️</span>
-          <span class="editable" data-key="lblKloja">K Loja</span>
+          <span class="editable" data-key="extKloja">K Loja</span>
         </div>
-        <div class="nav-item" id="nav-conversa" onclick="switchPage('conversa', this)">
+        <div class="nav-item" onclick="switchWinClone('Conversa')">
           <span>💬</span>
-          <span class="editable" data-key="lblConv">Conversa</span>
+          <span class="editable" data-key="extConversa">Conversa</span>
         </div>
       </div>
 
@@ -1168,12 +1235,12 @@
         <div class="terminal-view">
           <div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding-bottom:10px;margin-bottom:12px;">
             <span style="color:#16c7d7;font-weight:bold;">S.O.K. — SISTEMA OPERACIONAL KORVIL [TERMINAL UNIFICADO v3.0]</span>
-            <span style="font-size:11px;color:#94a3b8;">Linguagem K- Ativa • Moto G15 & PC-ANGEL</span>
+            <span style="font-size:11px;color:#94a3b8;">Linguagem K- Ativa • korvil-app/sok</span>
           </div>
           <div class="term-output" id="termOutput">
             <div>[S.O.K.] Núcleo unificado inicializado com sucesso.</div>
-            <div>[K-AI | K-B.D | K-O.R | FORJA | PROJETOS MOBILE] Todos os módulos acoplados ao terminal único.</div>
-            <div style="color:#38bdf8;margin-top:8px;">Comandos rápidos: <b>status</b>, <b>k-ai</b>, <b>k-b.d</b>, <b>k-o.r</b>, <b>forja</b>, <b>projetos</b>, <b>kloja</b>, <b>conversa</b>, <b>reset</b>, <b>limpar</b> ou sintaxe <b>K-: ideia .</b></div>
+            <div>[K-AI | K-B.D | K-O.R | FORJA] Todos os módulos acoplados ao terminal único.</div>
+            <div style="color:#38bdf8;margin-top:8px;">Digite um comando (ex: <b>status</b>, <b>k-ai</b>, <b>k-bd</b>, <b>k-or</b>, <b>forja</b>, <b>projetos</b>, <b>limpar</b>) ou use a sintaxe <b>K-: ideia .</b></div>
           </div>
           <div class="term-input-line">
             <span style="color:#16c7d7;font-weight:bold;">K-:\S.O.K.&gt;</span>
@@ -1182,54 +1249,222 @@
         </div>
       </section>
 
-      <!-- VIEW 2: K-AI (ESTILO GEMINI) -->
+      <!-- VIEW 2: K-AI (ESTILO GEMINI + CATÁLOGO COMPLETO VISUAL DAS IMAGENS E TEXTOS) -->
       <section class="page-view" id="view-kai">
         <div class="kai-layout">
           <div class="kai-sidebar">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
                 <strong style="font-size:16px;color:#1a73e8;">✦ K-AI</strong>
-                <span>🔍</span>
+                <span style="font-size:11px;color:#555;">korvil.kai@gmail.com</span>
               </div>
               <div class="kai-menu-btn" onclick="resetKai()">✎ Nova conversa</div>
-              <div class="kai-menu-btn">⊞ Biblioteca</div>
-              <div class="kai-menu-btn">🖼️ Imagens</div>
-              <div class="kai-menu-btn">🕒 Programado</div>
-              <div class="kai-menu-btn">⚙️ Personalizar</div>
+              <div class="kai-menu-btn" onclick="scrollKaiTo('kaiCatalogSection')">⊞ Biblioteca &amp; Catálogo</div>
+              <div class="kai-menu-btn" onclick="selectKaiTool('Criar e editar imagens', 'Geração e edição rápidas de imagens com Nano Banana 2.1')">🖼️ Imagens</div>
+              <div class="kai-menu-btn" onclick="selectKaiTool('Transcribe audio', 'Live & file audio transcription with Gemini 3.5 Transcribe')">🕒 Programado</div>
+              <div class="kai-menu-btn" onclick="selectKaiTool('Enable high thinking', 'Extended reasoning for complex queries with Gemini 4 Carbon')">⚙️ Personalizar</div>
               <div class="kai-menu-btn" onclick="toggleKaiMore()">••• Mais</div>
               <div id="kaiMoreBox" style="display:none;background:#fff;border-radius:12px;padding:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);margin:4px 0;">
-                <div class="kai-menu-btn">💼 Negócios</div>
-                <div class="kai-menu-btn">🎬 Vídeos</div>
-                <div class="kai-menu-btn">🧪 Labs</div>
+                <div class="kai-menu-btn" onclick="selectKaiTool('Use Google Maps data', 'Acesse informações em tempo real com o Maps Grounding.')">💼 Negócios</div>
+                <div class="kai-menu-btn" onclick="selectKaiTool('Animate images into video', 'Turn images into cinematic video with Gemini Omni Flash')">🎬 Vídeos</div>
+                <div class="kai-menu-btn" onclick="selectKaiTool('Cenas 3D do Three.js', 'Criação de cenas 3D e aplicações XR Blocks')">🧪 Labs</div>
               </div>
-              <div style="font-size:11px;color:#5f6368;margin:14px 8px 6px;">Notebooks</div>
-              <div class="kai-menu-btn">+ Novo notebook</div>
-              <div style="font-size:11px;color:#5f6368;margin:14px 8px 6px;">Todas</div>
+              <div style="font-size:11px;color:#5f6368;margin:12px 8px 4px;">Notebooks</div>
+              <div class="kai-menu-btn" onclick="selectKaiTool('Importado do GitHub: korvil-app/sok', 'Repositório principal do S.O.K. conectado')">+ Novo notebook</div>
+              <div style="font-size:11px;color:#5f6368;margin:12px 8px 4px;">Todas</div>
               <div class="kai-menu-btn">Instalação do Ollama</div>
               <div class="kai-menu-btn">Super App Korvil</div>
+              <div class="kai-menu-btn" style="color:#0f172a;font-weight:600;">Importado do GitHub: korvil-app/sok</div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid #dce1e8;font-size:12px;">
               <div style="width:26px;height:26px;border-radius:50%;background:#0f172a;color:#16c7d7;display:grid;place-items:center;font-weight:bold;">K</div>
               <strong>Sistema K</strong>
             </div>
           </div>
-          <div class="kai-main">
-            <div style="display:flex;justify-content:flex-end;gap:10px;">
-              <span style="background:#f0f4f9;padding:6px 14px;border-radius:16px;font-size:12px;">⬇ Baixar app</span>
-              <span style="background:#d3e3fd;color:#041e49;padding:6px 14px;border-radius:16px;font-size:12px;font-weight:600;">✦ Fazer upgrade</span>
+
+          <div class="kai-main" id="kaiMainScroll">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="kai-skip-link" onclick="scrollKaiTo('kaiCatalogSection')">Ir para o conteúdo principal</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span style="background:#f0f4f9;padding:5px 12px;border-radius:16px;font-size:11.5px;">⬇ Baixar app</span>
+                <span style="background:#d3e3fd;color:#041e49;padding:5px 12px;border-radius:16px;font-size:11.5px;font-weight:600;">✦ Faça upgrade para o Gemini 4 Neon</span>
+              </div>
             </div>
-            <div class="kai-center">
-              <h1 style="font-size:32px;font-weight:400;color:#1f1f1f;" id="kaiGreeting">Por onde começamos?</h1>
-              <div id="kaiChatLog" style="margin-top:14px;font-size:14px;color:#333;max-height:240px;overflow-y:auto;"></div>
+
+            <div class="kai-center" id="kaiCatalogSection">
+              <h1 style="font-size:28px;font-weight:500;color:#1f1f1f;" id="kaiGreeting">Desenvolva suas ideias com Gemini</h1>
+              <p style="font-size:12.5px;color:#5f6368;margin-top:4px;">Por onde começamos? Escolha qualquer recurso, modelo ou integração abaixo para preencher no prompt.</p>
+
+              <!-- Menu de entrada (+) e ações rápidas visuais -->
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+                <span class="kai-chip" onclick="selectKaiTool('Importar do GitHub: korvil-app/sok', 'Importar repositório korvil-app/sok')">+ Importar do GitHub: korvil-app/sok</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Drive', 'Dirigir / Conectar arquivos do Google Drive')">📁 Dirigir / Google Drive</span>
+                <span class="kai-chip" onclick="selectKaiTool('Analisar documentos e arquivos', 'Enviar arquivos locais para análise')">⬆ Enviar arquivos</span>
+                <span class="kai-chip" onclick="selectKaiTool('Analyze images', 'Upload & understand images with Gemini 4 Neon')">📷 Câmera</span>
+                <span class="kai-chip" onclick="selectKaiPrompt('Crie um aplicativo de intérprete de viagens em tempo real que traduza conversas faladas entre dois idiomas com legendas.')">✨ Estou me sentindo com sorte.</span>
+              </div>
+
+              <div id="kaiChatLog" style="margin-top:12px;font-size:13px;color:#222;max-height:200px;overflow-y:auto;"></div>
+
               <div class="kai-prompt-box">
-                <input type="text" id="kaiPromptInput" placeholder="Peça ao K-AI..." onkeydown="if(event.key==='Enter') sendKaiPrompt()">
-                <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:#444;">
-                  <span>Auto ⌄</span>
+                <span style="font-weight:bold;color:#1a73e8;cursor:pointer;" onclick="scrollKaiTo('kaiCatalogSection')">+</span>
+                <input type="text" id="kaiPromptInput" placeholder="Crie um aplicativo de intérprete de viagens em tempo real..." onkeydown="if(event.key==='Enter') sendKaiPrompt()">
+                <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:#444;">
+                  <span style="background:#fff;padding:4px 9px;border-radius:12px;border:1px solid #d1d5db;">Modo padrão ⌄</span>
                   <button onclick="sendKaiPrompt()" style="background:#1a73e8;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;">➤</button>
                 </div>
               </div>
+
+              <!-- 1. MODELOS E FERRAMENTAS PRINCIPAIS COM DESCRIÇÕES ORIGINAIS -->
+              <div class="kai-section-title">
+                <span>Modelos, Voz, Imagem, Vídeo e Dados</span>
+                <span style="font-size:11px;font-weight:500;color:#64748b;">Catálogo K-AI</span>
+              </div>
+              <div class="kai-grid">
+                <div class="kai-tool-card" onclick="selectKaiTool('Tradução ao vivo', 'Tradução de voz em tempo real em mais de 70 idiomas.')">
+                  <div class="kai-tool-name">Tradução ao vivo</div>
+                  <div class="kai-tool-desc">Tradução de voz em tempo real em mais de 70 idiomas.</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Realize pesquisas aprofundadas', 'Relatórios de pesquisa na web com citações detalhadas usando o Gemini.')">
+                  <div class="kai-tool-name">Realize pesquisas aprofundadas</div>
+                  <div class="kai-tool-desc">Relatórios de pesquisa na web com citações detalhadas usando o Gemini.</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Converter texto em fala', 'Fala e diálogos com som natural graças à tecnologia Gemini TTS.')">
+                  <div class="kai-tool-name">Converter texto em fala</div>
+                  <div class="kai-tool-desc">Fala e diálogos com som natural graças à tecnologia Gemini TTS.</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Adicionar banco de dados e autenticação', 'Firestore e autenticação com Firebase')">
+                  <div class="kai-tool-name">Adicionar banco de dados e autenticação</div>
+                  <div class="kai-tool-desc">Firestore e autenticação com Firebase</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Criar e editar imagens', 'Geração e edição rápidas de imagens com Nano Banana 2.1')">
+                  <div class="kai-tool-name">Criar e editar imagens</div>
+                  <div class="kai-tool-desc">Geração e edição rápidas de imagens com Nano Banana 2.1</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Add voice conversations', 'Real-time voice with the Gemini Live API')">
+                  <div class="kai-tool-name">Add voice conversations</div>
+                  <div class="kai-tool-desc">Real-time voice with the Gemini Live API</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Animate images into video', 'Turn images into cinematic video with Gemini Omni Flash')">
+                  <div class="kai-tool-name">Animate images into video</div>
+                  <div class="kai-tool-desc">Turn images into cinematic video with Gemini Omni Flash</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Use Google Search data', 'Access real-time info with Search Grounding')">
+                  <div class="kai-tool-name">Use Google Search data</div>
+                  <div class="kai-tool-desc">Access real-time info with Search Grounding</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Use Google Maps data', 'Acesse informações em tempo real com o Maps Grounding.')">
+                  <div class="kai-tool-name">Use Google Maps data</div>
+                  <div class="kai-tool-desc">Acesse informações em tempo real com o Maps Grounding.</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Generate high-quality images', 'Studio-quality 4K images with Nano Banana Pro')">
+                  <div class="kai-tool-name">Generate high-quality images</div>
+                  <div class="kai-tool-desc">Studio-quality 4K images with Nano Banana Pro</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Add Gemini intelligence', 'The best Gemini model is chosen automatically')">
+                  <div class="kai-tool-name">Add Gemini intelligence</div>
+                  <div class="kai-tool-desc">The best Gemini model is chosen automatically</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Add a Gemini chatbot', 'Bate-papo contextualizado com tecnologia Gemini')">
+                  <div class="kai-tool-name">Add a Gemini chatbot</div>
+                  <div class="kai-tool-desc">Bate-papo contextualizado com tecnologia Gemini</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Control image aspect ratios', 'Choose exact image aspect ratios')">
+                  <div class="kai-tool-name">Control image aspect ratios</div>
+                  <div class="kai-tool-desc">Choose exact image aspect ratios</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Analyze images', 'Upload & understand images with Gemini 4 Neon')">
+                  <div class="kai-tool-name">Analyze images</div>
+                  <div class="kai-tool-desc">Upload &amp; understand images with Gemini 4 Neon</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Add low-latency responses', 'Lightning-fast responses with Gemini 3.1 Flash-Lite')">
+                  <div class="kai-tool-name">Add low-latency responses</div>
+                  <div class="kai-tool-desc">Lightning-fast responses with Gemini 3.1 Flash-Lite</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Analyze video content', 'Summarize & extract info from video with Gemini 4 Neon')">
+                  <div class="kai-tool-name">Analyze video content</div>
+                  <div class="kai-tool-desc">Summarize &amp; extract info from video with Gemini 4 Neon</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Transcribe audio', 'Live & file audio transcription with Gemini 3.5 Transcribe')">
+                  <div class="kai-tool-name">Transcribe audio</div>
+                  <div class="kai-tool-desc">Live &amp; file audio transcription with Gemini 3.5 Transcribe</div>
+                </div>
+                <div class="kai-tool-card" onclick="selectKaiTool('Enable high thinking', 'Extended reasoning for complex queries with Gemini 4 Carbon')">
+                  <div class="kai-tool-name">Enable high thinking</div>
+                  <div class="kai-tool-desc">Extended reasoning for complex queries with Gemini 4 Carbon</div>
+                </div>
+              </div>
+
+              <!-- 2. CRIAÇÃO DE APPS, JOGOS, 3D, XR E RECURSOS -->
+              <div class="kai-section-title">
+                <span>Aplicativos, Jogos, 3D / XR e Recursos</span>
+              </div>
+              <div class="kai-chip-wrap">
+                <span class="kai-chip" onclick="selectKaiTool('Crie um aplicativo para Android', 'Gerar aplicativo Android')">Crie um aplicativo para Android</span>
+                <span class="kai-chip" onclick="selectKaiTool('Classifique, pontue e decida.', 'Sistema de classificação, pontuação e decisão')">Classifique, pontue e decida.</span>
+                <span class="kai-chip" onclick="selectKaiTool('Tradução ao vivo', 'Tradução ao vivo')">Tradução ao vivo</span>
+                <span class="kai-chip" onclick="selectKaiTool('Crie mundos jogáveis', 'Criar mundos jogáveis')">Crie mundos jogáveis</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Maps', 'Integrar Google Maps')">Google Maps</span>
+                <span class="kai-chip" onclick="selectKaiTool('Crie um jogo', 'Criar um jogo')">Crie um jogo</span>
+                <span class="kai-chip" onclick="selectKaiTool('Analisar documentos e arquivos', 'Analisar documentos e arquivos')">Analisar documentos e arquivos</span>
+                <span class="kai-chip" onclick="selectKaiTool('Realize pesquisas aprofundadas', 'Realizar pesquisas aprofundadas')">Realize pesquisas aprofundadas</span>
+                <span class="kai-chip" onclick="selectKaiTool('Busca e correspondência inteligentes', 'Busca e correspondência inteligentes')">Busca e correspondência inteligentes</span>
+                <span class="kai-chip" onclick="selectKaiTool('Cenas 3D do Three.js', 'Criar cenas 3D do Three.js')">Cenas 3D do Three.js</span>
+                <span class="kai-chip" onclick="selectKaiTool('Crie um aplicativo XR Blocks', 'Criar aplicativo XR Blocks')">Crie um aplicativo XR Blocks</span>
+                <span class="kai-chip" onclick="selectKaiTool('Converter texto em fala', 'Converter texto em fala')">Converter texto em fala</span>
+                <span class="kai-chip" onclick="selectKaiTool('Gerar música', 'Gerar música')">Gerar música</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicionar banco de dados e autenticação', 'Adicionar banco de dados e autenticação')">Adicionar banco de dados e autenticação</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicionar um banco de dados SQL', 'Adicionar um banco de dados SQL')">Adicionar um banco de dados SQL</span>
+                <span class="kai-chip" onclick="selectKaiTool('Criar e editar imagens', 'Criar e editar imagens')">Criar e editar imagens</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicionar conversas por voz', 'Adicionar conversas por voz')">Adicionar conversas por voz</span>
+                <span class="kai-chip" onclick="selectKaiTool('Transforme imagens em vídeos animados.', 'Transformar imagens em vídeos animados')">Transforme imagens em vídeos animados.</span>
+                <span class="kai-chip" onclick="selectKaiTool('Utilizar dados de pesquisa do Google', 'Utilizar dados de pesquisa do Google')">Utilizar dados de pesquisa do Google</span>
+                <span class="kai-chip" onclick="selectKaiTool('Utilizar dados do Google Maps', 'Utilizar dados do Google Maps')">Utilizar dados do Google Maps</span>
+                <span class="kai-chip" onclick="selectKaiTool('Gere imagens de alta qualidade', 'Gerar imagens de alta qualidade')">Gere imagens de alta qualidade</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicione a inteligência Gemini', 'Adicionar a inteligência Gemini')">Adicione a inteligência Gemini</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicione um chatbot Gemini', 'Adicionar um chatbot Gemini')">Adicione um chatbot Gemini</span>
+                <span class="kai-chip" onclick="selectKaiTool('Gere vídeo a partir de texto', 'Gerar vídeo a partir de texto')">Gere vídeo a partir de texto</span>
+                <span class="kai-chip" onclick="selectKaiTool('Controle as proporções da imagem', 'Controlar as proporções da imagem')">Controle as proporções da imagem</span>
+                <span class="kai-chip" onclick="selectKaiTool('Analisar imagens', 'Analisar imagens')">Analisar imagens</span>
+                <span class="kai-chip" onclick="selectKaiTool('Adicionar respostas de baixa latência', 'Adicionar respostas de baixa latência')">Adicionar respostas de baixa latência</span>
+                <span class="kai-chip" onclick="selectKaiTool('Analisar conteúdo de vídeo', 'Analisar conteúdo de vídeo')">Analisar conteúdo de vídeo</span>
+                <span class="kai-chip" onclick="selectKaiTool('Transcrever áudio', 'Transcrever áudio')">Transcrever áudio</span>
+                <span class="kai-chip" onclick="selectKaiTool('Possibilitar o pensamento elevado', 'Possibilitar o pensamento elevado')">Possibilitar o pensamento elevado</span>
+              </div>
+
+              <!-- 3. INTEGRAÇÕES DO ECOSSISTEMA GOOGLE WORKSPACE -->
+              <div class="kai-section-title">
+                <span>Ecossistema Google Workspace</span>
+              </div>
+              <div class="kai-chip-wrap">
+                <span class="kai-chip" onclick="selectKaiTool('Google Drive', 'Conectar Google Drive')">Google Drive</span>
+                <span class="kai-chip" onclick="selectKaiTool('Planilhas Google', 'Conectar Planilhas Google')">Planilhas Google</span>
+                <span class="kai-chip" onclick="selectKaiTool('Gmail', 'Conectar Gmail')">Gmail</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Agenda', 'Conectar Google Agenda')">Google Agenda</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Docs', 'Conectar Google Docs')">Google Docs</span>
+                <span class="kai-chip" onclick="selectKaiTool('Apresentações Google', 'Conectar Apresentações Google')">Apresentações Google</span>
+                <span class="kai-chip" onclick="selectKaiTool('Tarefas do Google', 'Conectar Tarefas do Google')">Tarefas do Google</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Chat', 'Conectar Google Chat')">Google Chat</span>
+                <span class="kai-chip" onclick="selectKaiTool('Formulários Google', 'Conectar Formulários Google')">Formulários Google</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Keep', 'Conectar Google Keep')">Google Keep</span>
+                <span class="kai-chip" onclick="selectKaiTool('Google Meet', 'Conectar Google Meet')">Google Meet</span>
+                <span class="kai-chip" onclick="selectKaiTool('Contatos', 'Conectar Contatos')">Contatos</span>
+              </div>
+
+              <!-- 4. BIBLIOTECA DE APLICATIVOS E REPOSITÓRIO -->
+              <div class="kai-section-title">
+                <span>Aplicativos &amp; Repositório</span>
+              </div>
+              <div class="kai-chip-wrap">
+                <span class="kai-chip" onclick="selectKaiTool('Meus aplicativos', 'Visualizar meus aplicativos')">Meus aplicativos</span>
+                <span class="kai-chip" onclick="selectKaiTool('Compartilhou comigo', 'Visualizar itens compartilhados comigo')">Compartilhou comigo</span>
+                <span class="kai-chip" onclick="selectKaiTool('Aplicativos de galeria', 'Explorar aplicativos de galeria')">Aplicativos de galeria</span>
+                <span class="kai-chip" onclick="selectKaiTool('muitos', 'Ver todos os recursos disponíveis')">muitos</span>
+                <span class="kai-chip" onclick="selectKaiTool('Importado do GitHub: korvil-app/sok', 'Abrir projeto korvil-app/sok')">Importado do GitHub: korvil-app/sok</span>
+              </div>
             </div>
-            <div style="text-align:center;font-size:11px;color:#777;">K-AI integrado ao S.O.K.</div>
+
+            <div style="text-align:center;font-size:11px;color:#777;">K-AI integrado ao S.O.K. • Catálogo completo visual</div>
           </div>
         </div>
       </section>
@@ -1238,22 +1473,18 @@
       <section class="page-view" id="view-kbd">
         <div class="win-page">
           <h2>K-B.D — Banco de Dados SQL KORVIL</h2>
-          <p style="font-size:13px;color:#555;margin:6px 0 16px;">Gerenciamento local de tabelas SQL e arquivos CSV/JSON do ecossistema com persistência automática.</p>
+          <p style="font-size:13px;color:#555;margin:6px 0 16px;">Gerenciamento local de tabelas SQL e arquivos CSV/JSON do ecossistema.</p>
           <div class="win-card" style="margin-bottom:16px;">
-            <h3>Console SQL Rápido</h3>
-            <div style="display:flex;gap:8px;margin-top:8px;">
-              <input type="text" id="sqlQueryInput" value="SELECT * FROM memoria_sok;" style="flex:1;padding:8px 12px;border:1px solid #ccc;border-radius:6px;font-family:monospace;font-size:13px;">
-              <button onclick="runSqlQuery()" style="background:var(--win-blue);color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-weight:600;">Executar SQL</button>
-            </div>
-            <div id="sqlOutput" style="margin-top:12px;background:#0f172a;color:#38bdf8;padding:12px;border-radius:8px;font-family:monospace;font-size:12px;max-height:180px;overflow-y:auto;">
-              Pronto para consultar alunos.sql, financeiro.sql ou memoria_sok.sql.
-            </div>
+            <h3>Console SQL Interativo</h3>
+            <textarea class="sql-box" id="sqlQueryInput" rows="3">SELECT * FROM memoria_sok WHERE ativo = 1;</textarea>
+            <button onclick="runSqlConsole()" style="background:var(--win-blue);color:#fff;border:none;padding:7px 14px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:600;">Executar Consulta</button>
+            <div id="sqlResultBox" style="margin-top:10px;font-size:12px;color:#0f172a;background:#f8fafc;padding:10px;border-radius:6px;border:1px solid #e2e8f0;">Resultado pronto para execução.</div>
           </div>
           <div class="win-card">
             <h3>Tabelas Ativas (modo-forja)</h3>
             <div class="win-list-row"><span><b>alunos.sql</b> — Registros K-TP</span><span>142 linhas</span></div>
             <div class="win-list-row"><span><b>financeiro.sql</b> — Mensalidades e faturamento</span><span>89 linhas</span></div>
-            <div class="win-list-row"><span><b>memoria_sok.sql</b> — Persistência do S.O.K.</span><span id="sqlMemCount">512 registros</span></div>
+            <div class="win-list-row"><span><b>memoria_sok.sql</b> — Persistência do S.O.K.</span><span>512 registros</span></div>
           </div>
         </div>
       </section>
@@ -1267,8 +1498,8 @@
             <div class="nav-item active" style="padding:6px;">Parque infantil</div>
             <div class="nav-item" style="padding:6px;">História</div>
             <div style="color:#5f6368;font-size:10px;margin:12px 0 4px;">CONSTRUIR</div>
-            <div class="nav-item" style="padding:6px;">+ Novo aplicativo</div>
-            <div class="nav-item" style="padding:6px;">Meus aplicativos</div>
+            <div class="nav-item" style="padding:6px;" onclick="switchPage('forja', document.getElementById('nav-forja'))">+ Novo aplicativo</div>
+            <div class="nav-item" style="padding:6px;" onclick="switchPage('projetos', document.getElementById('nav-projetos'))">Meus aplicativos</div>
             <div class="nav-item" style="padding:6px;">Galeria</div>
             <div style="color:#5f6368;font-size:10px;margin:12px 0 4px;">GERENCIAR</div>
             <div class="nav-item" style="padding:6px;">Painel</div>
@@ -1279,14 +1510,14 @@
               <h2 style="font-weight:400;font-size:24px;">Construa com K-O.R Studio</h2>
               <p style="font-size:13px;color:#5f6368;margin-top:6px;">Inteligência de ponta para codificação diária e fluxos de trabalho com agentes.</p>
               <div class="kor-cards">
-                <div class="kor-card" onclick="document.getElementById('korPromptInput').value='Gerar painel de dados interativo KORVIL'"><strong>Painel de dados interativo</strong><p style="font-size:11px;color:#666;margin-top:4px;">Visualização analítica em tempo real.</p></div>
-                <div class="kor-card" onclick="document.getElementById('korPromptInput').value='Criar página de destino de evento KORVIL'"><strong>Página de destino de evento</strong><p style="font-size:11px;color:#666;margin-top:4px;">Template responsivo pronto para deploy.</p></div>
+                <div class="kor-card" onclick="document.getElementById('korPromptInput').value='Criar painel de dados interativo'"><strong>Painel de dados interativo</strong><p style="font-size:11px;color:#666;margin-top:4px;">Visualização analítica em tempo real.</p></div>
+                <div class="kor-card" onclick="document.getElementById('korPromptInput').value='Criar página de destino de evento'"><strong>Página de destino de evento</strong><p style="font-size:11px;color:#666;margin-top:4px;">Template responsivo pronto para deploy.</p></div>
               </div>
-              <div id="korResponseBox" style="margin-top:16px;padding:14px;border-radius:12px;background:#f1f5f9;font-size:13px;display:none;"></div>
+              <div id="korRunOutput" style="margin-top:14px;font-size:12.5px;color:#1e3a8a;background:#eff6ff;padding:10px;border-radius:8px;display:none;"></div>
             </div>
-            <div style="border:1px solid #dadce0;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;">
-              <input type="text" id="korPromptInput" placeholder="Comece a digitar uma mensagem no K-O.R..." style="border:none;outline:none;flex:1;font-size:13px;" onkeydown="if(event.key==='Enter') runKorStudio()">
-              <button onclick="runKorStudio()" style="background:#1a73e8;color:#fff;border:none;padding:6px 14px;border-radius:16px;cursor:pointer;">Correr</button>
+            <div style="border:1px solid #dadce0;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+              <input type="text" id="korPromptInput" placeholder="Comece a digitar uma mensagem no K-O.R..." style="border:none;outline:none;flex:1;font-size:13px;" onkeydown="if(event.key==='Enter') runKorPrompt()">
+              <button onclick="runKorPrompt()" style="background:#1a73e8;color:#fff;border:none;padding:6px 14px;border-radius:16px;cursor:pointer;">Correr</button>
             </div>
           </div>
           <div class="kor-right">
@@ -1309,7 +1540,7 @@
         </div>
       </section>
 
-      <!-- VIEW 5: FORJA (ESTILO BOLT.NEW COM GERADOR AO VIVO) -->
+      <!-- VIEW 5: FORJA (ESTILO BOLT.NEW) -->
       <section class="page-view" id="view-forja">
         <div class="forja-view">
           <div class="forja-nav">
@@ -1326,16 +1557,16 @@
               <textarea id="forjaPromptInput" placeholder="Ex: Criar aplicativo PWA para o ecossistema KORVIL..."></textarea>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
                 <span style="font-size:12px;color:#94a3b8;">+ Anexar arquivo</span>
-                <button onclick="buildWithForja()" style="background:#0284c7;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;">Build now ➤</button>
+                <button onclick="runForjaBuild()" style="background:#0284c7;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;">Build now ➤</button>
               </div>
             </div>
-            <div id="forjaBuildResult" style="display:none;background:rgba(2,6,23,0.92);border:1px solid #38bdf8;border-radius:12px;padding:14px;margin-bottom:16px;text-align:left;font-size:12px;"></div>
-            <div style="display:flex;justify-content:center;gap:12px;font-size:12px;">
-              <div style="background:rgba(255,255,255,0.08);padding:12px 18px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Criar Website Institucional KORVIL'">🌐 Website</div>
-              <div style="background:rgba(255,255,255,0.08);padding:12px 18px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Criar App Mobile KORVIL OS'">📱 App</div>
-              <div style="background:rgba(255,255,255,0.08);padding:12px 18px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Criar Protótipo Interativo S.O.K.'">🧪 Prototype</div>
-              <div style="background:rgba(255,255,255,0.08);padding:12px 18px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Criar Apresentação de Slides KORVIL'">📊 Slides</div>
+            <div style="display:flex;justify-content:center;gap:10px;font-size:12px;flex-wrap:wrap;">
+              <div style="background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Website KORVIL'">🌐 Website</div>
+              <div style="background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='App Mobile KORVIL'">📱 App</div>
+              <div style="background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Protótipo S.O.K.'">🧪 Prototype</div>
+              <div style="background:rgba(255,255,255,0.08);padding:10px 16px;border-radius:10px;cursor:pointer;" onclick="document.getElementById('forjaPromptInput').value='Slides KORVIL'">📊 Slides</div>
             </div>
+            <div id="forjaBuildStatus" style="margin-top:16px;background:rgba(15,23,42,0.85);border:1px solid #38bdf8;border-radius:12px;padding:12px;font-size:12.5px;color:#bae6fd;display:none;text-align:left;"></div>
           </div>
         </div>
       </section>
@@ -1343,8 +1574,8 @@
       <!-- VIEW 6: KORVIL (PÁGINA INICIAL ESTILO WINDOWS 11) -->
       <section class="page-view" id="view-korvil">
         <div class="win-page">
-          <h1 style="font-size:26px;font-weight:600;margin-bottom:18px;" class="editable" data-key="korvilHeading">KORVIL</h1>
-          <div class="win-header-row draggable-item" data-drag-id="winHeaderRow">
+          <h1 style="font-size:26px;font-weight:600;margin-bottom:18px;" class="editable" data-key="korvilPageTitle">KORVIL</h1>
+          <div class="win-header-row draggable-item">
             <div class="device-info">
               <div class="device-thumb">KORVIL OS</div>
               <div>
@@ -1360,19 +1591,19 @@
           </div>
 
           <div class="win-grid">
-            <div class="win-card draggable-item" data-drag-id="cardEco">
-              <h3 class="editable" data-key="cardEcoTitle">Ecossistema KORVIL Unificado</h3>
+            <div class="win-card draggable-item">
+              <h3 class="editable">Ecossistema KORVIL Unificado</h3>
               <p>Todos os módulos do S.O.K., Setores e Extensões sincronizados em um único ambiente.</p>
               <button onclick="switchPage('projetos', document.getElementById('nav-projetos'))" style="background:var(--win-blue);color:#fff;border:none;padding:7px 14px;border-radius:5px;cursor:pointer;">Abrir Setor Projetos</button>
             </div>
-            <div class="win-card draggable-item" data-drag-id="cardRec">
-              <h3 class="editable" data-key="cardRecTitle">Configurações recomendadas</h3>
+            <div class="win-card draggable-item">
+              <h3 class="editable">Configurações recomendadas</h3>
               <div class="win-list-row"><span>🔊 Som e Voz K-AI</span><span>&gt;</span></div>
               <div class="win-list-row"><span>▬ Barra de Tarefas</span><span>&gt;</span></div>
               <div class="win-list-row"><span>🛡️ Segurança do Sistema</span><span>&gt;</span></div>
             </div>
-            <div class="win-card draggable-item" data-drag-id="cardBt">
-              <h3 class="editable" data-key="cardBtTitle">Dispositivos Bluetooth</h3>
+            <div class="win-card draggable-item">
+              <h3 class="editable">Dispositivos Bluetooth</h3>
               <div class="win-list-row"><span>ᛒ Bluetooth ("PC-ANGEL")</span><span style="color:var(--win-blue);font-weight:bold;">Ativado</span></div>
               <div class="win-list-row"><span>📱 moto g15</span><span style="color:#666;">Emparelhado</span></div>
             </div>
@@ -1380,284 +1611,145 @@
         </div>
       </section>
 
-      <!-- VIEW 7: PROJETOS (EMULADOR MOBILE KORVIL — COMPLETO DA GRAVAÇÃO DE TELA) -->
+      <!-- VIEW 7: PROJETOS (EMULADOR MOBILE KORVIL — SISTEMA INTERATIVO COMPLETO) -->
       <section class="page-view" id="view-projetos">
         <div class="mobile-wrapper">
           <div id="korvil-phone">
-            <!-- SPLASH DE ABERTURA ANIMADO -->
-            <div class="phone-splash" id="phoneSplash">
-              <div class="phone-ring" style="animation: pulseRing 1.8s infinite;">
-                <div class="phone-ring-inner">
-                  <strong style="font-size:56px;font-family:Georgia,serif;">K</strong>
-                  <span style="letter-spacing:4px;font-size:11px;">KORVIL</span>
-                  <span style="font-size:20px;">♟</span>
+            <!-- SPLASH SCREEN -->
+            <div id="phoneSplash">
+              <div class="splash-ring">
+                <div>
+                  <strong style="font-size:48px;font-family:Georgia,serif;line-height:1;">K</strong>
+                  <div style="letter-spacing:3px;font-size:10px;font-weight:bold;">KORVIL</div>
+                  <div style="font-size:16px;">♟</div>
                 </div>
               </div>
-              <div style="margin-top:14px;font-size:11px;letter-spacing:3px;color:#38bdf8;">INICIANDO S.O.K. MOBILE</div>
+              <div style="margin-top:24px;color:var(--cyan);font-size:10px;letter-spacing:4px;">KORVIL SYSTEM</div>
             </div>
 
-            <!-- BARRA DE STATUS SUPERIOR (CLICÁVEL PARA ABRIR CENTRAL DE NOTIFICAÇÕES) -->
-            <div onclick="togglePhoneNotif(true)" title="Clique ou deslize para abrir notificações" style="display:flex;justify-content:space-between;padding:9px 16px;font-size:11px;position:relative;z-index:30;cursor:pointer;background:rgba(2,6,14,0.45);">
-              <span>11:20 ◉ ▴ <span style="background:#ef4444;color:#fff;padding:0 5px;border-radius:4px;font-weight:bold;">!</span></span>
-              <span>◉ WiFi ▰ 48%</span>
+            <!-- BARRA DE STATUS SUPERIOR (CLIQUE PARA NOTIFICAÇÕES) -->
+            <div class="phone-status-bar" onclick="togglePhoneNotifShade()">
+              <span>19:34 ◉ ▴ ▣</span>
+              <span>◉ WiFi ▰ 20% ▾</span>
             </div>
 
-            <!-- CENTRAL DE NOTIFICAÇÕES & PAINEL RÁPIDO (IGUAL AO VÍDEO) -->
-            <div class="phone-notif-shade" id="phoneNotifShade">
-              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#cbd5e1;">
-                <strong>11:21 • Qua., 2 de dez.</strong>
-                <button onclick="togglePhoneNotif(false)" style="background:#1e293b;color:#fff;border:none;padding:4px 10px;border-radius:12px;cursor:pointer;">Fechar ▴</button>
+            <!-- CENTRAL DE NOTIFICAÇÕES + GRAVADOR DE TELA -->
+            <div id="phoneNotifShade">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8;">
+                <span>Qua., 2 de dez. • KZA FUNDOS</span>
+                <span style="cursor:pointer;color:#38bdf8;" onclick="togglePhoneNotifShade()">Fechar ▴</span>
               </div>
-              <div class="qs-grid">
-                <div class="qs-pill active" onclick="this.classList.toggle('active')">📶 KZA FUNDOS</div>
-                <div class="qs-pill active" onclick="this.classList.toggle('active')">📞 Chamada Wi-Fi</div>
-                <div class="qs-pill" onclick="this.classList.toggle('active')">⇅ Dados móveis</div>
-                <div class="qs-pill active" onclick="this.classList.toggle('active')">ᛒ Bluetooth</div>
-              </div>
-
-              <div class="notif-card" style="background:#7f1d1d;border-color:#ef4444;">
+              <div class="notif-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong>🔴 Gravador de tela • <span id="recTimer">01:00</span></strong>
-                  <span style="font-size:10px;background:#00000044;padding:2px 6px;border-radius:8px;">Ativo</span>
+                  <strong>🎥 Gravador de tela — Ativo</strong>
+                  <span id="recTimerLabel" style="color:#f87171;font-weight:bold;">01:18</span>
                 </div>
-                <div style="color:#fecaca;margin-top:4px;">Gravando tela e áudio do KORVIL OS</div>
+                <div style="color:#cbd5e1;margin-top:4px;">Gravando tela e áudio • S.O.K. / KORVIL</div>
               </div>
-
               <div class="notif-card">
-                <strong>💬 Meta AI • 26min</strong>
-                <div style="color:#94a3b8;margin-top:2px;">Bora, te ajudo com a estrutura do projeto...</div>
+                <strong>✦ Live com o K-AI</strong>
+                <div style="color:#94a3b8;margin-top:2px;">Limite diário • Redefine em 13:02</div>
               </div>
-
               <div class="notif-card">
-                <strong>▶ Sharp Fitness • agora</strong>
-                <div style="color:#94a3b8;margin-top:2px;">It's Waaaaar (leg day) — Sincronizado com K-TP</div>
-              </div>
-
-              <div class="notif-card">
-                <strong>✦ Live com o K-AI • 00:39</strong>
-                <div style="color:#94a3b8;margin-top:2px;">O microfone está ligado, então o K-AI pode ouvir você.</div>
+                <strong>📱 moto g15 &lt;-&gt; PC-ANGEL</strong>
+                <div style="color:#94a3b8;margin-top:2px;">Sincronização KORVIL ativa</div>
               </div>
             </div>
 
-            <!-- TELA INICIAL DO CELULAR (COM DESLIZE HORIZONTAL TELA 1 E TELA 2) -->
-            <div class="phone-screen phone-home" id="phoneHomeArea">
-              <div class="phone-pages-track" id="phonePagesTrack">
-                
-                <!-- SLIDE 1: WALLPAPER KORVIL + ATALHOS RÁPIDOS DO VÍDEO -->
-                <div class="phone-page-slide">
-                  <div class="phone-top-widgets">
-                    <div class="phone-folder-card">
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Chrome')">🌐</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('App Store')">A</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Terminal S.O.K.')">&gt;_</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('ChatGPT')">✳</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Bolt')">b</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('GitHub')">GH</div>
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
-                      <div class="phone-app-item" onclick="openPhoneAppModal('Alterar proporção 16:9')">
-                        <div class="phone-app-ico" style="background:#1e293b;">⤢</div>
-                        <span>Proporção</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('Hailuo AI')">
-                        <div class="phone-app-ico" style="background:#312e81;">🦅</div>
-                        <span>Hailuo AI</span>
-                      </div>
-                    </div>
-                  </div>
+            <!-- PÁGINAS HORIZONTAIS (TELA 1 E TELA 2) -->
+            <div class="phone-pages-track" id="phonePagesTrack">
+              <!-- TELA 1 -->
+              <div class="phone-screen phone-home">
+                <div style="font-size:12px;">ter., 1 de dez.</div>
+                <div style="font-size:46px;font-weight:300;line-height:1.05;">19:34</div>
+                <div style="font-size:11px;color:#ccc;margin-top:2px;">Adicionar clima</div>
 
-                  <!-- EMBLEMA CENTRAL K KORVIL -->
-                  <div style="text-align:center;">
-                    <div class="phone-ring">
-                      <div class="phone-ring-inner">
-                        <strong style="font-size:52px;font-family:Georgia,serif;">K</strong>
-                        <span style="letter-spacing:4px;font-size:10px;">KORVIL</span>
-                        <span style="font-size:18px;">♟</span>
-                      </div>
-                    </div>
-                    <div style="font-size:11px;color:#94a3b8;">Deslize para o lado (Tela 2) ou para cima (Apps)</div>
-                  </div>
+                <!-- ATALHOS SUPERIORES TELA 1 -->
+                <div style="display:flex;justify-content:center;gap:14px;margin-top:10px;font-size:10px;">
+                  <div class="phone-app-item" onclick="togglePhoneDrawer(true)"><div class="phone-app-ico">&gt;_</div><span>Terminal</span></div>
+                  <div class="phone-app-item" onclick="switchPage('forja', document.getElementById('nav-forja'))"><div class="phone-app-ico">⚡</div><span>Bolt</span></div>
+                  <div class="phone-app-item" onclick="switchPage('kai', document.getElementById('nav-kai'))"><div class="phone-app-ico">⌘</div><span>GitHub</span></div>
+                  <div class="phone-app-item" onclick="switchPage('kor', document.getElementById('nav-kor'))"><div class="phone-app-ico">✦</div><span>AI Studio</span></div>
+                </div>
 
-                  <div class="phone-top-widgets">
-                    <div class="phone-folder-card">
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('K-AI')">✦</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('K-B.D')">SQL</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('K-O.R')">◈</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Forja')">⚡</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('K-TP')">💪</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('K-Scan')">📷</div>
-                    </div>
-                    <div class="phone-folder-card" style="grid-template-columns:repeat(2,1fr);">
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Bolt')">⚡</div>
-                      <div class="mini-app-dot" onclick="openPhoneAppModal('Telegram')">✈</div>
-                    </div>
+                <div class="phone-ring">
+                  <div class="phone-ring-inner">
+                    <strong style="font-size:56px;font-family:Georgia,serif;">K</strong>
+                    <span style="letter-spacing:4px;font-size:11px;">KORVIL</span>
+                    <span style="font-size:20px;">♟</span>
                   </div>
                 </div>
 
-                <!-- SLIDE 2: SEGUNDA TELA DO VÍDEO (CODESPACES, KEEP, IFOOD, INFINITEPAY, REACT ARTIFACT, POUPATEMPO) -->
-                <div class="phone-page-slide">
-                  <div>
-                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;">
-                      <div class="phone-app-item" onclick="openPhoneAppModal('Codespaces')">
-                        <div class="phone-app-ico">🐙</div>
-                        <span>Codespaces</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('Notas do Keep')">
-                        <div class="phone-app-ico" style="background:#854d0e;">💡</div>
-                        <span>Notas do Keep</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('iFood')">
-                        <div class="phone-app-ico" style="background:#991b1b;">ifood</div>
-                        <span>iFood</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('InfinitePay')">
-                        <div class="phone-app-ico" style="background:#065f46;">◎</div>
-                        <span>InfinitePay</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('React Artifact')">
-                        <div class="phone-app-ico" style="background:#1e3a8a;">⚛</div>
-                        <span>React Artifact</span>
-                      </div>
-                      <div class="phone-app-item" onclick="openPhoneAppModal('Poupatempo SP.GOV.BR')">
-                        <div class="phone-app-ico" style="background:#1e293b;">SP</div>
-                        <span>Poupatempo</span>
-                      </div>
-                    </div>
+                <div style="font-size:10px;color:#94a3b8;">16:9 • Hailuo AI • ◀ Deslize para Tela 2 ▶</div>
 
-                    <!-- WIDGET POPULATES NO MOMENTO -->
-                    <div style="background:rgba(15,23,42,0.85);border:1px solid #1e293b;border-radius:16px;padding:12px;margin-top:18px;">
-                      <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">Populares no momento &gt;</div>
-                      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-                        <div style="height:54px;background:#1e293b;border-radius:10px;display:grid;place-items:center;font-size:10px;">S.O.K.</div>
-                        <div style="height:54px;background:#1e293b;border-radius:10px;display:grid;place-items:center;font-size:10px;">Forja</div>
-                        <div style="height:54px;background:#1e293b;border-radius:10px;display:grid;place-items:center;font-size:10px;">K-AI</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- BARRA DE PESQUISA GOOGLE INFERIOR DO VÍDEO -->
-                  <div style="background:#1e293b;border-radius:24px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-                    <span><strong style="color:#38bdf8;">G</strong> Pesquisar no KORVIL...</span>
-                    <span style="cursor:pointer;" onclick="togglePhoneLiveOverlay()">🎙️ 📷</span>
-                  </div>
+                <div style="position:absolute;bottom:56px;left:16px;right:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+                  <div class="phone-app-item" onclick="togglePhoneDrawer(true)"><div class="phone-app-ico">N</div><span>Apps</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">◉</div><span>Mensagens</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">G</div><span>Google</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">◎</div><span>Social</span></div>
                 </div>
-
               </div>
 
-              <!-- INDICADOR DE PÁGINA & DOCK INFERIOR -->
-              <div style="position:absolute;bottom:14px;left:14px;right:14px;z-index:20;">
-                <div style="display:flex;justify-content:center;gap:6px;margin-bottom:8px;">
-                  <span id="dotPage0" onclick="setPhoneSlide(0)" style="width:8px;height:8px;border-radius:50%;background:#16c7d7;cursor:pointer;"></span>
-                  <span id="dotPage1" onclick="setPhoneSlide(1)" style="width:8px;height:8px;border-radius:50%;background:#475569;cursor:pointer;"></span>
+              <!-- TELA 2 -->
+              <div class="phone-screen phone-home" style="background:radial-gradient(ellipse at 70% 35%, #072b36, #020509 70%);">
+                <div style="font-size:12px;color:#94a3b8;margin-bottom:10px;">KORVIL • Tela 2</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px;padding:0 12px;">
+                  <div class="phone-app-item" onclick="switchPage('sok', document.getElementById('nav-sok'))"><div class="phone-app-ico">&gt;_</div><span>Codespaces</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">📝</div><span>Notas Keep</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">🍔</div><span>iFood</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">∞</div><span>InfinitePay</span></div>
+                  <div class="phone-app-item" onclick="switchPage('kor', document.getElementById('nav-kor'))"><div class="phone-app-ico">⚛</div><span>React Artifact</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">🏛</div><span>Poupatempo</span></div>
+                  <div class="phone-app-item"><div class="phone-app-ico">📷</div><span>Galeria</span></div>
+                  <div class="phone-app-item" onclick="togglePhoneDrawer(true)"><div class="phone-app-ico">⊞</div><span>Todos Apps</span></div>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
-                  <div class="phone-app-item" onclick="togglePhoneDrawer(true)"><div class="phone-app-ico">⊞</div><span>Apps</span></div>
-                  <div class="phone-app-item" onclick="togglePhoneLiveOverlay()"><div class="phone-app-ico" style="background:#1d4ed8;">✦</div><span>K-AI Live</span></div>
-                  <div class="phone-app-item" onclick="openPhoneAppModal('Google')"><div class="phone-app-ico">G</div><span>Google</span></div>
-                  <div class="phone-app-item" onclick="togglePhoneNotif(true)"><div class="phone-app-ico">🔔</div><span>Painel</span></div>
+                <div style="margin:18px 16px 0;background:#1e293b;border-radius:20px;padding:8px 14px;font-size:11px;color:#cbd5e1;text-align:left;">
+                  G Pesquisar no KORVIL / Google
                 </div>
               </div>
             </div>
 
-            <!-- SOBREPOSIÇÃO INFERIOR K-AI LIVE (IDÊNTICA À BARRA DO GEMINI NO VÍDEO) -->
-            <div class="phone-live-overlay" id="phoneLiveOverlay">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:11px;background:#1e293b;padding:4px 10px;border-radius:14px;color:#38bdf8;cursor:pointer;" onclick="alert('Compartilhamento de tela ao vivo com o K-AI ativado!')">🖥️ Compartilhar tela com o Live</span>
-                <span style="cursor:pointer;font-size:12px;color:#94a3b8;" onclick="togglePhoneLiveOverlay()">✕</span>
-              </div>
-              <div style="background:#1e293b;padding:6px 10px;border-radius:10px;font-size:10px;color:#cbd5e1;display:flex;justify-content:space-between;">
-                <span>Modo K-AI Local ilimitado ativo</span>
-                <span style="color:#38bdf8;">Ver uso</span>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;background:#0f172a;padding:8px 12px;border-radius:18px;border:1px solid #334155;">
-                <span style="font-weight:bold;color:#38bdf8;">+</span>
-                <input type="text" id="phoneLiveInput" placeholder="Peça ao K-AI..." style="flex:1;background:transparent;border:none;color:#fff;font-size:12px;outline:none;" onkeydown="if(event.key==='Enter'){alert('K-AI Mobile: ' + this.value); this.value='';}">
-                <span>🎙️</span>
-              </div>
-            </div>
-
-            <!-- GAVETA DE APLICATIVOS (24 APPS) -->
-            <div class="phone-screen phone-drawer">
-              <div style="display:flex;gap:8px;align-items:center;">
-                <input type="text" id="phoneAppSearch" oninput="filterPhoneApps(this.value)" placeholder="⌕ Pesquisar nos 24 apps..." style="flex:1;background:#242a35;border:none;padding:10px 14px;border-radius:20px;font-size:12px;color:#fff;outline:none;">
-                <button onclick="togglePhoneDrawer(false)" style="background:#1e293b;color:#fff;border:none;padding:8px 12px;border-radius:16px;cursor:pointer;">✕</button>
+            <!-- GAVETA DE APLICATIVOS -->
+            <div class="phone-screen phone-drawer" id="phoneDrawer">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <div style="background:#242a35;padding:8px 12px;border-radius:20px;font-size:11.5px;color:#ccc;flex:1;display:flex;align-items:center;gap:6px;">
+                  <span>⌕</span>
+                  <input type="text" id="phoneAppSearch" placeholder="Pesquisar apps..." oninput="renderMobileApps(this.value)" style="background:transparent;border:none;outline:none;color:#fff;width:100%;font-size:11.5px;">
+                </div>
+                <button onclick="togglePhoneDrawer(false)" style="background:#1e293b;color:#fff;border:1px solid #334155;padding:6px 10px;border-radius:14px;font-size:11px;cursor:pointer;">✕</button>
               </div>
               <div class="phone-apps-grid" id="phoneAppsGrid"></div>
             </div>
 
-            <!-- MODAL INTERNO DE EDIÇÃO DE APP (COM PERSISTÊNCIA LOCALSTORAGE) -->
-            <div class="phone-modal" id="phoneAppModal">
-              <div class="phone-modal-card">
-                <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="color:#38bdf8;font-size:14px;" id="modalAppHeader">Detalhes do App</strong>
-                  <span style="cursor:pointer;" onclick="closePhoneAppModal()">✕</span>
-                </div>
-                <label>Nome do Aplicativo:</label>
-                <input type="text" id="modalAppName">
-                <label>Anotação / Função no KORVIL:</label>
-                <textarea id="modalAppNote" rows="3" placeholder="Escreva notas ou comandos vinculados a este app..."></textarea>
-                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">
-                  <button onclick="closePhoneAppModal()" style="background:#334155;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;">Cancelar</button>
-                  <button onclick="savePhoneAppModal()" style="background:#0284c7;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:bold;cursor:pointer;">Salvar</button>
+            <!-- BARRA FLUTUANTE K-AI LIVE NO CELULAR -->
+            <div class="phone-live-bar">
+              <span>✦ K-AI Live • Limite redefinido 13:02</span>
+              <span style="color:var(--cyan);font-weight:bold;cursor:pointer;" onclick="togglePhoneNotifShade()">Tela Live</span>
+            </div>
+
+            <!-- MODAL DE EDIÇÃO DE APP (PERSISTIDO EM LOCALSTORAGE) -->
+            <div class="phone-edit-modal" id="phoneEditModal">
+              <div class="phone-edit-card">
+                <strong style="font-size:13px;color:var(--cyan);">Editar Atalho KORVIL</strong>
+                <input type="text" id="editAppNameInput" placeholder="Nome do aplicativo">
+                <div style="display:flex;gap:8px;justify-content:flex-end;">
+                  <button onclick="closePhoneEditModal()" style="background:#334155;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;cursor:pointer;">Cancelar</button>
+                  <button onclick="savePhoneAppEdit()" style="background:#087d8b;color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:bold;cursor:pointer;">Salvar</button>
                 </div>
               </div>
             </div>
           </div>
 
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center;">
-            <button onclick="togglePhoneDrawer(true)" style="background:#087d8b;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:12px;">↑ Apps</button>
-            <button onclick="togglePhoneDrawer(false)" style="background:#263746;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:12px;">↓ Início</button>
-            <button onclick="setPhoneSlide(currentPhoneSlide === 0 ? 1 : 0)" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:12px;">⇄ Tela 1 / Tela 2</button>
-            <button onclick="togglePhoneNotif()" style="background:#1e293b;color:#fff;border:1px solid #334155;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:12px;">🔔 Notificações</button>
-            <button onclick="togglePhoneLiveOverlay()" style="background:#1d4ed8;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:bold;font-size:12px;">✦ K-AI Live</button>
+            <button onclick="setPhonePage(1)" style="background:#1e293b;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">◀ Tela 1</button>
+            <button onclick="setPhonePage(2)" style="background:#1e293b;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">Tela 2 ▶</button>
+            <button onclick="togglePhoneDrawer(true)" style="background:#087d8b;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">↑ Apps</button>
+            <button onclick="togglePhoneDrawer(false)" style="background:#263746;color:#fff;border:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:bold;">↓ Início</button>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 8: EXTENSÃO K LOJA -->
-      <section class="page-view" id="view-kloja">
-        <div class="win-page">
-          <h1 style="font-size:24px;margin-bottom:6px;">🛍️ K Loja — Extensões & Módulos KORVIL</h1>
-          <p style="font-size:13px;color:#555;margin-bottom:18px;">Instale ou ative pacotes funcionais diretamente no núcleo S.O.K.</p>
-          <div class="win-grid">
-            <div class="win-card">
-              <h3>Pacote K-TP (Treinamento Físico)</h3>
-              <p>Gestão de alunos, treinos e integração com Sharp Fitness.</p>
-              <button onclick="this.textContent='✓ Instalado no S.O.K.';this.style.background='#16a34a'" style="background:var(--win-blue);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;">Ativar Módulo</button>
-            </div>
-            <div class="win-card">
-              <h3>Pacote K-Scan Óptico</h3>
-              <p>Reconhecimento visual de documentos e leitura rápida.</p>
-              <button onclick="this.textContent='✓ Instalado no S.O.K.';this.style.background='#16a34a'" style="background:var(--win-blue);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;">Ativar Módulo</button>
-            </div>
-            <div class="win-card">
-              <h3>Conector Ollama Local</h3>
-              <p>Execução offline de modelos de linguagem no PC-ANGEL.</p>
-              <button onclick="this.textContent='✓ Sincronizado';this.style.background='#16a34a'" style="background:var(--win-blue);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;">Sincronizar</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 9: EXTENSÃO CONVERSA -->
-      <section class="page-view" id="view-conversa">
-        <div class="win-page" style="display:flex;flex-direction:column;height:100%;">
-          <h1 style="font-size:24px;margin-bottom:6px;">💬 Conversa — Canal Direto KORVIL</h1>
-          <p style="font-size:13px;color:#555;margin-bottom:14px;">Comunicação integrada entre PC-ANGEL, Moto G15 e agentes do S.O.K.</p>
-          <div class="win-card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
-            <div id="conversaMessages" style="flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px;font-size:13px;">
-              <div style="background:#eef4fa;padding:10px;border-radius:8px;"><strong>Moto G15 (KORVIL Mobile):</strong> Sincronizado com S.O.K. v3.0.</div>
-              <div style="background:#f3f4f6;padding:10px;border-radius:8px;"><strong>S.O.K. Núcleo:</strong> Pronto para receber mensagens, comandos ou notas rápidas.</div>
-            </div>
-            <div style="display:flex;gap:8px;margin-top:12px;">
-              <input type="text" id="conversaInput" placeholder="Enviar mensagem no canal KORVIL..." style="flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;outline:none;" onkeydown="if(event.key==='Enter') sendConversaMsg()">
-              <button onclick="sendConversaMsg()" style="background:var(--win-blue);color:#fff;border:none;padding:0 18px;border-radius:8px;cursor:pointer;font-weight:bold;">Enviar</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 10: PÁGINAS CLONADAS DO WINDOWS & SETORES -->
+      <!-- VIEW 8: EXTENSÕES & PÁGINAS CLONADAS DO WINDOWS -->
       <section class="page-view" id="view-winclone">
         <div class="win-page">
           <h1 id="winCloneTitle" style="font-size:24px;margin-bottom:16px;">Sistema</h1>
@@ -1677,15 +1769,15 @@
   <div class="taskbar">
     <div class="taskbar-icons">
       <div class="tb-btn" style="color:#0067c0;" onclick="switchPage('korvil', document.getElementById('nav-korvil'))">⊞</div>
-      <div class="search-bar" style="width:200px;border-bottom:1px solid #ccc;">🔍 Pesquisar</div>
+      <div class="search-bar" style="width:190px;border-bottom:1px solid #ccc;">🔍 <span>Pesquisar</span></div>
       <div class="tb-btn" onclick="switchPage('sok', document.getElementById('nav-sok'))">&gt;_</div>
       <div class="tb-btn" onclick="switchPage('kai', document.getElementById('nav-kai'))">✦</div>
       <div class="tb-btn" onclick="switchPage('kor', document.getElementById('nav-kor'))">◈</div>
       <div class="tb-btn" onclick="switchPage('forja', document.getElementById('nav-forja'))">⚡</div>
       <div class="tb-btn" onclick="switchPage('projetos', document.getElementById('nav-projetos'))">📱</div>
     </div>
-    <div style="text-align:right;font-size:11px;line-height:1.2;">
-      <div id="tbClock">11:21</div>
+    <div style="text-align:right;font-size:11px;line-height:1.2;" id="taskbarClock">
+      <div>14:30</div>
       <div>02/12/2026</div>
     </div>
   </div>
@@ -1714,29 +1806,30 @@
 
 <script>
   let isEditMode = false;
-  let currentPhoneSlide = 0;
   let editingAppIndex = null;
 
-  // CARREGAR ESTADO SALVO DO LOCALSTORAGE
-  function loadSavedSystemState() {
-    try {
-      const savedTexts = JSON.parse(localStorage.getItem('sok_edited_texts') || '{}');
-      document.querySelectorAll('.editable[data-key]').forEach(el => {
-        const key = el.getAttribute('data-key');
-        if (savedTexts[key]) el.textContent = savedTexts[key];
-      });
-
-      const savedPositions = JSON.parse(localStorage.getItem('sok_drag_positions') || '{}');
-      document.querySelectorAll('.draggable-item[data-drag-id]').forEach(el => {
-        const id = el.getAttribute('data-drag-id');
-        if (savedPositions[id]) {
-          el.style.transform = `translate(${savedPositions[id].x}px, ${savedPositions[id].y}px)`;
-          el.dataset.ox = savedPositions[id].x;
-          el.dataset.oy = savedPositions[id].y;
-        }
-      });
-    } catch (e) {}
+  // RELÓGIO E TIMER DO GRAVADOR DE TELA
+  function updateClock() {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mo = String(now.getMonth() + 1).padStart(2, '0');
+    const yr = now.getFullYear();
+    const clockEl = document.getElementById('taskbarClock');
+    if (clockEl) clockEl.innerHTML = `<div>${hh}:${mm}</div><div>${dd}/${mo}/${yr}</div>`;
   }
+  updateClock();
+  setInterval(updateClock, 30000);
+
+  let recSeconds = 78;
+  setInterval(() => {
+    recSeconds++;
+    const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+    const s = String(recSeconds % 60).padStart(2, '0');
+    const lbl = document.getElementById('recTimerLabel');
+    if (lbl) lbl.textContent = `${m}:${s}`;
+  }, 1000);
 
   // ALTERNAR PÁGINAS
   function switchPage(pageId, el) {
@@ -1747,19 +1840,9 @@
     const target = document.getElementById('view-' + pageId);
     if (target) {
       target.classList.add('active');
-      if (pageId === 'projetos') triggerPhoneSplash();
     } else {
       switchWinClone(pageId.toUpperCase());
     }
-  }
-
-  function switchSector(title, desc, el) {
-    document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
-    document.querySelectorAll('.sok-header, .round-item, .forja-tab, .nav-item').forEach(i => i.classList.remove('active'));
-    if (el) el.classList.add('active');
-    document.getElementById('winCloneTitle').textContent = 'Setor ' + title;
-    document.getElementById('winCloneSub').textContent = desc;
-    document.getElementById('view-winclone').classList.add('active');
   }
 
   function switchWinClone(title) {
@@ -1769,17 +1852,13 @@
     document.getElementById('view-winclone').classList.add('active');
   }
 
-  function runGlobalSearch(q) {
-    const low = q.trim().toLowerCase();
-    if (!low) return;
-    if (low.includes('projeto') || low.includes('celular') || low.includes('moto')) switchPage('projetos', document.getElementById('nav-projetos'));
-    else if (low.includes('ai') || low.includes('gemini')) switchPage('kai', document.getElementById('nav-kai'));
-    else if (low.includes('sql') || low.includes('b.d') || low.includes('banco')) switchPage('kbd', document.getElementById('nav-kbd'));
-    else if (low.includes('o.r') || low.includes('studio')) switchPage('kor', document.getElementById('nav-kor'));
-    else if (low.includes('forja') || low.includes('bolt')) switchPage('forja', document.getElementById('nav-forja'));
-    else if (low.includes('loja')) switchPage('kloja', document.getElementById('nav-kloja'));
-    else if (low.includes('conversa')) switchPage('conversa', document.getElementById('nav-conversa'));
-    else switchPage('sok', document.getElementById('nav-sok'));
+  // FILTRO RÁPIDO NA BARRA LATERAL
+  function filterSidebar(query) {
+    const q = query.toLowerCase().trim();
+    document.querySelectorAll('#sidebarNav .nav-item, #sidebarNav .round-item, #sidebarNav .forja-tab, #sidebarNav .sok-header').forEach(item => {
+      const txt = item.textContent.toLowerCase();
+      item.style.opacity = (!q || txt.includes(q)) ? '1' : '0.35';
+    });
   }
 
   // TERMINAL S.O.K.
@@ -1796,15 +1875,10 @@
     if (cmd === 'limpar' || cmd === 'cls') {
       out.innerHTML = '';
     } else if (cmd === 'status') {
-      out.innerHTML += `<div style="color:#4ade80;">[OK] S.O.K. operando como programa único. Módulos K-AI, K-B.D, K-O.R, Forja e Projetos Mobile online.</div>`;
-    } else if (cmd === 'reset') {
-      localStorage.removeItem('sok_edited_texts');
-      localStorage.removeItem('sok_drag_positions');
-      localStorage.removeItem('korvil_mobile_apps');
-      out.innerHTML += `<div style="color:#facc15;">[S.O.K.] Memória local resetada. Recarregue a página para restaurar padrões.</div>`;
+      out.innerHTML += `<div style="color:#4ade80;">[OK] S.O.K. operando como programa único. Módulos K-AI, K-B.D, K-O.R e Forja online.</div>`;
     } else if (cmd === 'k-ai') {
       switchPage('kai', document.getElementById('nav-kai'));
-    } else if (cmd === 'k-b.d' || cmd === 'sql') {
+    } else if (cmd === 'k-bd' || cmd === 'sql') {
       switchPage('kbd', document.getElementById('nav-kbd'));
     } else if (cmd === 'k-o.r' || cmd === 'kor') {
       switchPage('kor', document.getElementById('nav-kor'));
@@ -1812,12 +1886,8 @@
       switchPage('forja', document.getElementById('nav-forja'));
     } else if (cmd === 'projetos') {
       switchPage('projetos', document.getElementById('nav-projetos'));
-    } else if (cmd === 'kloja') {
-      switchPage('kloja', document.getElementById('nav-kloja'));
-    } else if (cmd === 'conversa') {
-      switchPage('conversa', document.getElementById('nav-conversa'));
     } else if (val.startsWith('K-:')) {
-      out.innerHTML += `<div style="color:#38bdf8;">[Linguagem K- executada] Bloco processado pelo núcleo S.O.K.</div>`;
+      out.innerHTML += `<div style="color:#38bdf8;">[Linguagem K- executada] Bloco "${val}" processado pelo núcleo S.O.K.</div>`;
     } else {
       out.innerHTML += `<div>[S.O.K.] Comando "${val}" executado no sistema.</div>`;
     }
@@ -1832,217 +1902,156 @@
     box.style.display = box.style.display === 'none' ? 'block' : 'none';
   }
 
-  function sendKaiPrompt() {
+  function scrollKaiTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function selectKaiTool(title, desc) {
+    const inp = document.getElementById('kaiPromptInput');
+    if (inp) {
+      inp.value = `${title}: ${desc}`;
+      inp.focus();
+    }
+    const log = document.getElementById('kaiChatLog');
+    if (log) {
+      log.innerHTML += `<p style="margin-bottom:6px;color:#0f172a;"><strong>Selecionado em K-AI:</strong> ${title} — <i>${desc}</i></p>`;
+      log.scrollTop = log.scrollHeight;
+    }
+  }
+
+  function sendKaiPrompt(customText) {
     const inp = document.getElementById('kaiPromptInput');
     const log = document.getElementById('kaiChatLog');
-    if (!inp.value.trim()) return;
-    log.innerHTML += `<p style="margin-bottom:8px;"><strong>Você:</strong> ${inp.value}</p>`;
-    log.innerHTML += `<p style="margin-bottom:12px;color:#1a73e8;"><strong>K-AI:</strong> Solicitação "${inp.value}" processada dentro do S.O.K. com contexto unificado!</p>`;
-    inp.value = '';
+    const text = customText || (inp ? inp.value.trim() : '');
+    if (!text) return;
+    log.innerHTML += `<p style="margin-bottom:8px;"><strong>Você:</strong> ${text}</p>`;
+    log.innerHTML += `<p style="margin-bottom:12px;color:#1a73e8;"><strong>K-AI:</strong> Solicitação "${text}" preparada dentro do S.O.K.!</p>`;
+    if (!customText && inp) inp.value = '';
     log.scrollTop = log.scrollHeight;
   }
 
   function resetKai() {
     document.getElementById('kaiChatLog').innerHTML = '';
+    document.getElementById('kaiPromptInput').value = '';
   }
 
-  // CONSOLE SQL K-B.D
-  function runSqlQuery() {
+  // K-B.D SQL
+  function runSqlConsole() {
     const q = document.getElementById('sqlQueryInput').value.trim();
-    const out = document.getElementById('sqlOutput');
-    if (!q) return;
-    const history = JSON.parse(localStorage.getItem('sok_sql_logs') || '[]');
-    history.push({ query: q, time: new Date().toLocaleTimeString() });
-    localStorage.setItem('sok_sql_logs', JSON.stringify(history));
-    document.getElementById('sqlMemCount').textContent = (512 + history.length) + ' registros';
-    out.innerHTML = `<div>&gt; ${q}</div><div style="color:#4ade80;margin-top:4px;">[OK] Consulta executada com sucesso (${history.length} operações salvas no armazenamento local do S.O.K.).</div>`;
+    const res = document.getElementById('sqlResultBox');
+    res.innerHTML = `<strong>Executado:</strong> <code>${q}</code><br><span style="color:#15803d;">✔ 3 registros retornados em 0.004s (base local K-B.D).</span>`;
   }
 
-  // K-O.R STUDIO
-  function runKorStudio() {
+  // K-O.R
+  function runKorPrompt() {
     const inp = document.getElementById('korPromptInput');
-    const res = document.getElementById('korResponseBox');
+    const out = document.getElementById('korRunOutput');
     if (!inp.value.trim()) return;
-    res.style.display = 'block';
-    res.innerHTML = `<strong>Hidrogênio K-O.R 4:</strong> Fluxo gerado para <em>"${inp.value}"</em> e salvo na sessão do K-O.R Studio.`;
-    localStorage.setItem('sok_last_kor', inp.value);
+    out.style.display = 'block';
+    out.innerHTML = `<strong>Hidrogênio K-O.R 4:</strong> Executado prompt "<em>${inp.value}</em>" com raciocínio elevado.`;
     inp.value = '';
   }
 
-  // FORJA BUILDER
-  function buildWithForja() {
-    const prompt = document.getElementById('forjaPromptInput').value.trim() || 'Aplicativo Web KORVIL';
-    const box = document.getElementById('forjaBuildResult');
-    box.style.display = 'block';
-    box.innerHTML = `<div style="color:#38bdf8;font-weight:bold;">⚡ Forja compilou: ${prompt}</div><div style="color:#cbd5e1;margin-top:4px;">Estrutura HTML/JS gerada e pronta para acoplar ao S.O.K.</div>`;
-    localStorage.setItem('sok_last_forja', prompt);
+  // FORJA
+  function runForjaBuild() {
+    const inp = document.getElementById('forjaPromptInput');
+    const status = document.getElementById('forjaBuildStatus');
+    const promptVal = inp.value.trim() || 'Projeto KORVIL PWA';
+    status.style.display = 'block';
+    status.innerHTML = `<strong>⚡ Forja S.O.K.:</strong> Build gerado para "<b>${promptVal}</b>". Estrutura pronta para exportação.`;
   }
 
-  // EXTENSÃO CONVERSA
-  function sendConversaMsg() {
-    const inp = document.getElementById('conversaInput');
-    const box = document.getElementById('conversaMessages');
-    if (!inp.value.trim()) return;
-    box.innerHTML += `<div style="background:#dbeafe;padding:10px;border-radius:8px;align-self:flex-end;"><strong>PC-ANGEL:</strong> ${inp.value}</div>`;
-    inp.value = '';
-    box.scrollTop = box.scrollHeight;
-  }
+  // SIMULADOR MOBILE EM PROJETOS (SPLASH, TELA 1/2, NOTIFICAÇÕES, GAVETA E EDIÇÃO)
+  setTimeout(() => {
+    const sp = document.getElementById('phoneSplash');
+    if (sp) sp.classList.add('hide');
+  }, 1600);
 
-  // ==========================================
-  // SIMULADOR MOBILE KORVIL (PROJETOS)
-  // ==========================================
   const defaultMobileApps = [
-    { name: "WhatsApp", icon: "◉", note: "Mensagens e grupos KORVIL" },
-    { name: "PocketPal", icon: "P", note: "LLM offline no Moto G15" },
-    { name: "Chrome", icon: "🌐", note: "Navegador principal" },
-    { name: "Meta AI", icon: "✿", note: "Assistente integrado" },
-    { name: "Agenda", icon: "▣", note: "Compromissos e treinos" },
-    { name: "AI Studio", icon: "S", note: "Prototipagem K-O.R" },
-    { name: "Asaas", icon: "A", note: "Cobranças e financeiro" },
-    { name: "Bolt", icon: "b", note: "Forja instantânea" },
-    { name: "CAIXA", icon: "X", note: "Banco e pagamentos" },
-    { name: "Calculadora", icon: "±", note: "Cálculos rápidos" },
-    { name: "Câmera", icon: "◎", note: "Captura K-Scan" },
-    { name: "Canva", icon: "C", note: "Design visual" },
-    { name: "CapCut", icon: "✂", note: "Edição de vídeos" },
-    { name: "ChatGPT", icon: "✳", note: "IA auxiliar" },
-    { name: "Code", icon: "⌘", note: "Editor de código mobile" },
-    { name: "Codespaces", icon: "🐙", note: "Ambiente GitHub na nuvem" },
-    { name: "Notas Keep", icon: "💡", note: "Anotações rápidas" },
-    { name: "iFood", icon: "🍔", note: "Delivery" },
-    { name: "InfinitePay", icon: "◎", note: "Maquininha e vendas" },
-    { name: "React Artifact", icon: "⚛", note: "Componentes interativos" },
-    { name: "Poupatempo", icon: "SP", note: "Serviços SP.GOV.BR" },
-    { name: "Hailuo AI", icon: "🦅", note: "Geração de vídeo IA" },
-    { name: "Sharp Fitness", icon: "💪", note: "Módulo K-TP" },
-    { name: "KORVIL OS", icon: "K", note: "Núcleo do sistema" }
+    ["WhatsApp","◉"],["PocketPal","P"],["Chrome","◉"],["Meta AI","✿"],
+    ["Agenda","▣"],["AI Studio","S"],["Ajuda do dispositivo","?"],["Amazon Music","♪"],
+    ["App Box","⇩"],["Apple App Store","A"],["Asaas","A"],["Assistente","●"],
+    ["Bolt","b"],["CAIXA","X"],["CAIXA Tem","C"],["Calculadora","±"],
+    ["Câmera","◎"],["Canva","C"],["CapCut","✂"],["Carteira","▱"],
+    ["ChatGPT","✳"],["Codespaces","⌘"],["Notas Keep","📝"],["KORVIL","K"]
   ];
+  let savedAppNames = JSON.parse(localStorage.getItem('korvil_mobile_apps_v1') || '{}');
 
-  let mobileApps = JSON.parse(localStorage.getItem('korvil_mobile_apps') || 'null') || defaultMobileApps;
-
-  function renderPhoneApps(filter = '') {
-    const phoneGrid = document.getElementById('phoneAppsGrid');
-    phoneGrid.innerHTML = '';
-    mobileApps.forEach((app, idx) => {
-      if (filter && !app.name.toLowerCase().includes(filter.toLowerCase())) return;
+  function renderMobileApps(filter = '') {
+    const grid = document.getElementById('phoneAppsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    const q = filter.toLowerCase().trim();
+    defaultMobileApps.forEach((app, idx) => {
+      const displayName = savedAppNames[idx] || app[0];
+      if (q && !displayName.toLowerCase().includes(q)) return;
       const div = document.createElement('div');
       div.className = 'phone-app-item';
-      div.innerHTML = `<div class="phone-app-ico">${app.icon}</div><span>${app.name}</span>`;
-      div.onclick = () => openPhoneAppModal(app.name, idx);
-      phoneGrid.appendChild(div);
+      div.innerHTML = `<div class="phone-app-ico">${app[1]}</div><span>${displayName}</span>`;
+      div.onclick = () => {
+        if (isEditMode) {
+          editingAppIndex = idx;
+          document.getElementById('editAppNameInput').value = displayName;
+          document.getElementById('phoneEditModal').classList.add('show');
+        } else {
+          const chatLog = document.getElementById('chatMessages');
+          if (chatLog) {
+            chatLog.innerHTML += `<div style="color:#38bdf8;"><strong>KORVIL Mobile:</strong> Abrindo ${displayName}...</div>`;
+            chatLog.scrollTop = chatLog.scrollHeight;
+          }
+        }
+      };
+      grid.appendChild(div);
     });
   }
-  renderPhoneApps();
+  renderMobileApps();
 
-  function filterPhoneApps(val) {
-    renderPhoneApps(val);
+  function closePhoneEditModal() {
+    document.getElementById('phoneEditModal').classList.remove('show');
+    editingAppIndex = null;
   }
 
-  function triggerPhoneSplash() {
-    const splash = document.getElementById('phoneSplash');
-    splash.classList.remove('hidden');
-    setTimeout(() => {
-      splash.classList.add('hidden');
-    }, 1100);
+  function savePhoneAppEdit() {
+    if (editingAppIndex === null) return;
+    const val = document.getElementById('editAppNameInput').value.trim();
+    if (val) {
+      savedAppNames[editingAppIndex] = val;
+      localStorage.setItem('korvil_mobile_apps_v1', JSON.stringify(savedAppNames));
+      renderMobileApps(document.getElementById('phoneAppSearch')?.value || '');
+    }
+    closePhoneEditModal();
   }
 
   function togglePhoneDrawer(open) {
     const phone = document.getElementById('korvil-phone');
+    if (!phone) return;
     if (open) phone.classList.add('open');
     else phone.classList.remove('open');
   }
 
-  function setPhoneSlide(index) {
-    currentPhoneSlide = index;
+  function setPhonePage(pageNum) {
     const track = document.getElementById('phonePagesTrack');
-    track.style.transform = `translateX(-${index * 50}%)`;
-    document.getElementById('dotPage0').style.background = index === 0 ? '#16c7d7' : '#475569';
-    document.getElementById('dotPage1').style.background = index === 1 ? '#16c7d7' : '#475569';
+    if (!track) return;
+    if (pageNum === 2) track.classList.add('page-2');
+    else track.classList.remove('page-2');
   }
 
-  function togglePhoneNotif(forceState) {
+  function togglePhoneNotifShade() {
     const shade = document.getElementById('phoneNotifShade');
-    if (typeof forceState === 'boolean') {
-      shade.classList.toggle('open', forceState);
-    } else {
-      shade.classList.toggle('open');
-    }
+    if (shade) shade.classList.toggle('show');
   }
 
-  function togglePhoneLiveOverlay() {
-    document.getElementById('phoneLiveOverlay').classList.toggle('active');
-  }
-
-  // MODAL INTERNO DE EDIÇÃO DE APPS DO CELULAR
-  function openPhoneAppModal(appName, idx = null) {
-    if (idx === null) {
-      idx = mobileApps.findIndex(a => a.name.toLowerCase() === appName.toLowerCase());
-    }
-    editingAppIndex = idx;
-    const appObj = idx >= 0 ? mobileApps[idx] : { name: appName, note: 'Atalho rápido da tela inicial KORVIL' };
-    document.getElementById('modalAppHeader').textContent = 'Configurar: ' + appObj.name;
-    document.getElementById('modalAppName').value = appObj.name;
-    document.getElementById('modalAppNote').value = appObj.note || '';
-    document.getElementById('phoneAppModal').classList.add('open');
-  }
-
-  function closePhoneAppModal() {
-    document.getElementById('phoneAppModal').classList.remove('open');
-  }
-
-  function savePhoneAppModal() {
-    const newName = document.getElementById('modalAppName').value.trim();
-    const newNote = document.getElementById('modalAppNote').value.trim();
-    if (editingAppIndex !== null && editingAppIndex >= 0 && newName) {
-      mobileApps[editingAppIndex].name = newName;
-      mobileApps[editingAppIndex].note = newNote;
-      localStorage.setItem('korvil_mobile_apps', JSON.stringify(mobileApps));
-      renderPhoneApps(document.getElementById('phoneAppSearch').value);
-    }
-    closePhoneAppModal();
-  }
-
-  // GESTOS DE TOQUE / ARRASTE NO CELULAR (CIMA/BAIXO E ESQUERDA/DIREITA)
-  (function initPhoneGestures() {
-    const homeArea = document.getElementById('phoneHomeArea');
-    let startX = 0, startY = 0, isDown = false;
-
-    homeArea.addEventListener('pointerdown', e => {
-      if (e.target.closest('input') || e.target.closest('button')) return;
-      isDown = true;
-      startX = e.clientX;
-      startY = e.clientY;
+  // MODO EDIÇÃO (RENOMEAR E MOVER ELEMENTOS COM PERSISTÊNCIA)
+  function restoreEditableTexts() {
+    const savedTexts = JSON.parse(localStorage.getItem('korvil_texts_v1') || '{}');
+    document.querySelectorAll('.editable[data-key]').forEach(el => {
+      const k = el.getAttribute('data-key');
+      if (savedTexts[k]) el.textContent = savedTexts[k];
     });
+  }
+  restoreEditableTexts();
 
-    homeArea.addEventListener('pointerup', e => {
-      if (!isDown) return;
-      isDown = false;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) {
-        if (dx < 0 && currentPhoneSlide === 0) setPhoneSlide(1);
-        else if (dx > 0 && currentPhoneSlide === 1) setPhoneSlide(0);
-      } else if (Math.abs(dy) > 45) {
-        if (dy < 0) togglePhoneDrawer(true);
-        else if (dy > 0 && startY < 110) togglePhoneNotif(true);
-      }
-    });
-  })();
-
-  // TIMER DO GRAVADOR DE TELA NA CENTRAL DE NOTIFICAÇÕES
-  let recSeconds = 60;
-  setInterval(() => {
-    recSeconds++;
-    const mins = String(Math.floor(recSeconds / 60)).padStart(2, '0');
-    const secs = String(recSeconds % 60).padStart(2, '0');
-    const el = document.getElementById('recTimer');
-    if (el) el.textContent = `${mins}:${secs}`;
-  }, 1000);
-
-  // ==========================================
-  // MODO EDIÇÃO (RENOMEAR E MOVER ELEMENTOS)
-  // ==========================================
   function toggleGlobalEdit() {
     isEditMode = !isEditMode;
     document.body.classList.toggle('edit-active', isEditMode);
@@ -2050,61 +2059,35 @@
     btn.textContent = isEditMode ? '✓ Modo Edição: ON' : '✎ Modo Edição: OFF';
     btn.classList.toggle('active', isEditMode);
 
+    const savedTexts = JSON.parse(localStorage.getItem('korvil_texts_v1') || '{}');
     document.querySelectorAll('.editable').forEach(el => {
       el.contentEditable = isEditMode;
+      if (!isEditMode && el.dataset.key) {
+        savedTexts[el.dataset.key] = el.textContent;
+      }
     });
-
     if (!isEditMode) {
-      const texts = {};
-      document.querySelectorAll('.editable[data-key]').forEach(el => {
-        texts[el.getAttribute('data-key')] = el.textContent;
-      });
-      localStorage.setItem('sok_edited_texts', JSON.stringify(texts));
+      localStorage.setItem('korvil_texts_v1', JSON.stringify(savedTexts));
     }
   }
 
-  // ARRASTAR ELEMENTOS NO MODO EDIÇÃO COM SALVAMENTO
+  // ARRASTAR ELEMENTOS NO MODO EDIÇÃO
   document.querySelectorAll('.draggable-item').forEach(el => {
-    let dragging = false, startX, startY;
+    let dragging = false, startX, startY, origX = 0, origY = 0;
     el.addEventListener('mousedown', e => {
       if (!isEditMode) return;
       dragging = true;
-      const ox = parseFloat(el.dataset.ox || 0);
-      const oy = parseFloat(el.dataset.oy || 0);
-      startX = e.clientX - ox;
-      startY = e.clientY - oy;
+      startX = e.clientX - origX;
+      startY = e.clientY - origY;
     });
     window.addEventListener('mousemove', e => {
       if (!dragging) return;
-      const ox = e.clientX - startX;
-      const oy = e.clientY - startY;
-      el.dataset.ox = ox;
-      el.dataset.oy = oy;
-      el.style.transform = `translate(${ox}px, ${oy}px)`;
+      origX = e.clientX - startX;
+      origY = e.clientY - startY;
+      el.style.transform = `translate(${origX}px, ${origY}px)`;
     });
-    window.addEventListener('mouseup', () => {
-      if (!dragging) return;
-      dragging = false;
-      const id = el.getAttribute('data-drag-id');
-      if (id) {
-        const saved = JSON.parse(localStorage.getItem('sok_drag_positions') || '{}');
-        saved[id] = { x: parseFloat(el.dataset.ox || 0), y: parseFloat(el.dataset.oy || 0) };
-        localStorage.setItem('sok_drag_positions', JSON.stringify(saved));
-      }
-    });
+    window.addEventListener('mouseup', () => dragging = false);
   });
-
-  // EXPORTAR ARQUIVO INDEX.HTML ATUALIZADO
-  function exportIndexHtml() {
-    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'index.html';
-    a.click();
-    URL.revokeObjectURL(url);
-  }
 
   // CHAT FLUTUANTE & CLONAGEM DE IMAGENS
   function toggleChatBody() {
@@ -2118,11 +2101,13 @@
   function cloneImageToPage() {
     const fileInput = document.getElementById('imgUpload');
     if (!fileInput.files || !fileInput.files[0]) {
+      const msgs = document.getElementById('chatMessages');
+      msgs.innerHTML += `<div style="color:#f87171;"><strong>S.O.K.:</strong> Selecione uma imagem primeiro.</div>`;
       return;
     }
     const reader = new FileReader();
     reader.onload = function(e) {
-      const activePage = document.querySelector('.page-view.active');
+      const activePage = document.querySelector('.page-view.active') || document.getElementById('contentArea');
       const box = document.createElement('div');
       box.className = 'cloned-overlay';
       box.innerHTML = `
@@ -2154,23 +2139,27 @@
     const low = txt.toLowerCase();
     if (low.includes('projeto')) switchPage('projetos', document.getElementById('nav-projetos'));
     else if (low.includes('k-ai') || low.includes('gemini')) switchPage('kai', document.getElementById('nav-kai'));
-    else if (low.includes('k-b.d') || low.includes('sql')) switchPage('kbd', document.getElementById('nav-kbd'));
-    else if (low.includes('k-o.r') || low.includes('studio')) switchPage('kor', document.getElementById('nav-kor'));
+    else if (low.includes('k-bd') || low.includes('sql')) switchPage('kbd', document.getElementById('nav-kbd'));
+    else if (low.includes('k-o.r') || low.includes('kor')) switchPage('kor', document.getElementById('nav-kor'));
     else if (low.includes('forja') || low.includes('bolt')) switchPage('forja', document.getElementById('nav-forja'));
     else if (low.includes('sok') || low.includes('terminal')) switchPage('sok', document.getElementById('nav-sok'));
-    else if (low.includes('loja')) switchPage('kloja', document.getElementById('nav-kloja'));
-    else if (low.includes('conversa')) switchPage('conversa', document.getElementById('nav-conversa'));
     msgs.innerHTML += `<div style="color:#38bdf8;"><strong>S.O.K.:</strong> Ação aplicada na tela.</div>`;
     inp.value = '';
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  // INICIALIZAÇÃO
-  loadSavedSystemState();
-  setTimeout(() => {
-    const splash = document.getElementById('phoneSplash');
-    if (splash) splash.classList.add('hidden');
-  }, 1200);
+  // EXPORTAR ARQUIVO INDEX.HTML ATUALIZADO
+  function exportCurrentHTML() {
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
 </script>
 </body>
-</html> Q
+</html>
+```
