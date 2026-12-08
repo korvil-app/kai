@@ -40,7 +40,7 @@
   button.primary{background:#059669; border-color:#059669; color:#fff; font-size:16px; padding:14px 22px; min-height:52px}
   button.danger{background:#b91c1c; border-color:#b91c1c; color:#fff}
   button.small{padding:6px 11px; font-size:12.5px; border-radius:8px}
-  main{flex:1; padding:14px; width:100%; max-width:1400px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+  main{flex:1; padding:10px; width:100%; max-width:1500px; margin:0 auto; display:flex; flex-direction:column; gap:10px}
   .hint{
     background:var(--panel); border:1px solid var(--line); border-radius:12px;
     padding:12px 14px; font-size:13.5px; line-height:1.55; color:var(--muted);
@@ -59,9 +59,19 @@
   #diag p b{color:#fff}
   #diag .tech{font-size:12px; color:var(--muted); margin-top:8px; overflow-wrap:anywhere}
   #diag button{margin-top:10px}
+  /* LADO A LADO: 2 por linha no celular, 3 no computador — nunca empilha à toa */
   .wall{
-    display:grid; gap:12px;
-    grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));
+    display:grid; gap:10px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:start;
+  }
+  .wall.single{grid-template-columns:1fr}
+  @media (min-width:1000px){
+    .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .wall.single{grid-template-columns:1fr}
+  }
+  @media (max-width:340px){
+    .wall{grid-template-columns:1fr}
   }
   .tile{
     background:#000; border:2px solid var(--line); border-radius:14px; overflow:hidden;
@@ -78,7 +88,7 @@
   .tile-head .dev{color:var(--muted); font-size:12px; overflow-wrap:anywhere}
   .tile-state{margin-left:auto; font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap}
   .tile-state.on{color:var(--ok)} .tile-state.err{color:var(--bad)}
-  .vbox{position:relative; background:#000; aspect-ratio:16/10}
+  .vbox{position:relative; background:#000; aspect-ratio:16/9}
   .vbox video{width:100%; height:100%; object-fit:cover; display:block; background:#000}
   .offmsg{
     position:absolute; inset:0; display:grid; place-items:center; text-align:center;
@@ -131,20 +141,19 @@
     <h2 id="diagTitle">Pedindo a câmera e o microfone deste aparelho…</h2>
     <p id="diagText">Assim que a página abre, o navegador mostra os pedidos de permissão da <b>câmera</b> e do <b>microfone</b>. Toque em <b>Permitir</b> nos pedidos — aceitou, já funciona na hora.</p>
     <p class="tech" id="diagTech"></p>
-    <button class="primary" id="btnRetry" type="button" style="display:none">📷 Tentar ligar a câmera e o microfone de novo</button>
+    <button class="primary" id="btnRetry" type="button" style="display:none">📷 Ligar TODAS as câmeras de novo</button>
   </div>
 
-  <button class="bigstart" id="btnAll" type="button">▶ Ligar câmera e microfone deste aparelho</button>
+  <button class="bigstart" id="btnAll" type="button">▶ Ligar TODAS as câmeras deste aparelho</button>
 
   <div class="hint">
-    <b>Como funciona:</b> ao abrir, o navegador pede a permissão da <b>câmera</b> e do <b>microfone</b> — aceite os dois pedidos e tudo já funciona na hora, sem configurar nada. Este arquivo é completo sozinho — <b>não precisa de internet para ligar a câmera deste aparelho</b>.
-    Abra o mesmo arquivo/link no <b>celular</b>, no <b>notebook</b> e onde a <b>webcam USB</b> estiver.
-    <b>Kai</b> = câmera do celular · <b>KBD</b> = webcam USB · <b>Core</b> = câmera do notebook.
-    A ligação <b>entre</b> aparelhos (ver um no outro) é um extra que usa a internet quando ela existe — sem internet, cada aparelho mostra as próprias câmeras normalmente.
+    <b>Várias câmeras por aparelho, lado a lado:</b> ao abrir, aceite <b>câmera + microfone</b> e a página liga <b>todas</b> as câmeras que encontrar neste aparelho de uma vez — no notebook, a interna + a webcam USB juntas; no celular, frontal + traseira quando o aparelho permite. Todas aparecem <b>lado a lado</b> na grade abaixo, leves (960×540) para abrir rápido.
+    Abra o mesmo link no <b>celular</b> e no <b>notebook</b>: as câmeras dos outros aparelhos entram na mesma grade, lado a lado.
+    Cada tela tem o <b>selo da sua IA</b>, e cada IA só aparece com a sua câmera: <b>K-A.I · Kai</b> = celular · <b>K-B.D · KBD</b> = webcam USB · <b>K-O.R · Core</b> = notebook.
   </div>
 
-  <div class="wall" id="wall"></div>
-  <div class="empty" id="emptyMsg">Nenhuma câmera ligada ainda.<br>Toque no botão verde <b>“Ligar câmera e microfone deste aparelho”</b> e depois em <b>Permitir</b> nos pedidos de câmera e de microfone.</div>
+  <div class="wall single" id="wall"></div>
+  <div class="empty" id="emptyMsg">Nenhuma câmera ligada ainda.<br>Toque no botão verde <b>“Ligar TODAS as câmeras deste aparelho”</b> e depois em <b>Permitir</b>.</div>
 
   <div id="log" aria-live="polite"></div>
 </main>
@@ -203,7 +212,7 @@ function log(msg){
   var t=document.createElement('span'); t.className='t'; t.textContent=now()+" ";
   p.appendChild(t); p.appendChild(document.createTextNode(msg));
   logBox.appendChild(p);
-  while(logBox.children.length>60) logBox.removeChild(logBox.firstChild);
+  while(logBox.children.length>30) logBox.removeChild(logBox.firstChild);
   logBox.scrollTop = logBox.scrollHeight;
 }
 function delay(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
@@ -267,7 +276,7 @@ function explicarBloqueio(err){
 }
 
 /* ---------- estado ---------- */
-var myPeer=null, myId=null, dirConn=null, isDirector=false, peerReady=false, peerTried=false;
+var myPeer=null, myId=null, dirConn=null, isDirector=false, peerReady=false, peerTried=false, peerAllowed=false;
 var peersKnown={};
 var callsOut={};
 var tiles={};
@@ -276,17 +285,23 @@ var micStream=null;       // microfone SÓ local: nunca entra na sala nem sai do
 var starting=false, wantOn=false;
 
 /* ---------- papéis (dono fixo de cada câmera) ---------- */
+/* Cada câmera é de UMA IA, e cada IA só aparece com a SUA câmera:
+   celular → K-A.I (Kai) · webcam USB → K-B.D (KBD) · notebook → K-O.R (Core) */
 function roleFor(label, index){
   var l=(label||"").toLowerCase();
   if(MY_KIND==='celular'){
-    if(/back|traseira|rear|environment|world/.test(l)) return {role:'extra', name:'Celular (traseira)'};
-    return {role:'kai', name:'Kai'};
+    /* Frontal e traseira são do mesmo aparelho (celular) = as duas são do K-A.I */
+    return {role:'kai', name:'K-A.I'};
   }
-  if(/usb|webcam|external|externa|logitech|brio|hd pro|c920|c922|integrated camera 2/.test(l)) return {role:'kbd', name:'KBD'};
-  if(/integrated|built.?in|facetime|interna|hd camera|notebook|laptop/.test(l)) return {role:'kor', name:'Core'};
-  return index===0 ? {role:'kor', name:'Core'} : {role:'kbd', name:'KBD'};
+  if(/usb|webcam|external|externa|logitech|brio|hd pro|c920|c922|integrated camera 2/.test(l)) return {role:'kbd', name:'K-B.D'};
+  if(/integrated|built.?in|facetime|interna|hd camera|notebook|laptop/.test(l)) return {role:'kor', name:'K-O.R'};
+  /* Sem nome claro: a 1ª do computador é a do notebook (K-O.R), a 2ª é a USB (K-B.D);
+     da 3ª em diante não ganha selo de IA nenhuma — cada IA só tem a sua câmera. */
+  if(index===0) return {role:'kor', name:'K-O.R'};
+  if(index===1) return {role:'kbd', name:'K-B.D'};
+  return {role:'extra', name:'Aparelho'};
 }
-function roleName(role){ return role==='kai'?'Kai':role==='kbd'?'KBD':role==='kor'?'Core':'Aparelho'; }
+function roleName(role){ return role==='kai'?'K-A.I · Kai':role==='kbd'?'K-B.D · KBD':role==='kor'?'K-O.R · Core':'Aparelho'; }
 function devName(role){
   return role==='kai'?'Câmera do celular':role==='kbd'?'Webcam USB':role==='kor'?'Câmera do notebook':'Câmera conectada';
 }
@@ -373,10 +388,11 @@ function dropTile(key){
 function updateCount(){
   var live=0, total=0;
   for(var k in tiles){ total++; if(tiles[k].stream && tiles[k].stream.getVideoTracks().some(function(tr){return tr.readyState==='live';})) live++; }
-  countStatus.textContent = total? (live+" de "+total+" câmera(s) ao vivo") : "Nenhuma câmera ligada";
+  countStatus.textContent = total? (live+" de "+total+" câmera(s) ao vivo — lado a lado") : "Nenhuma câmera ligada";
+  if(wall) wall.classList.toggle('single', total<=1);
   if(live>0){
-    setDiag('ok','✅ Câmera ligada neste aparelho',
-      'Está funcionando <b>sem precisar do Muse e sem internet</b> — direto neste arquivo. '+(navigator.onLine?'Com internet, os outros aparelhos que abrirem o mesmo arquivo aparecem aqui também.':'Você está <b>offline</b>: por enquanto só as câmeras deste aparelho aparecem; quando a internet voltar, a sala entre aparelhos tenta ligar sozinha.')+micNote(),
+    setDiag('ok','✅ '+live+' câmera(s) ligada(s) neste aparelho — lado a lado',
+      'Todas as câmeras encontradas neste aparelho ficam <b>lado a lado</b> na grade. '+(navigator.onLine?'Com internet, os outros aparelhos que abrirem o mesmo link entram na mesma grade.':'Você está <b>offline</b>: por enquanto só as deste aparelho aparecem.')+micNote(),
       false);
     btnAll.style.display='none'; btnOff.style.display='inline-block';
   }
@@ -444,7 +460,7 @@ async function trySimpleCamera(labelHint, index){
     }catch(e){
       lastErr=e;
       if(e && e.name==='NotAllowedError'){ micDenied=true; break; }
-      await delay(250);
+      await delay(60);
     }
   }
   /* Microfone negado ou inexistente: a câmera liga sozinha mesmo assim. */
@@ -456,7 +472,7 @@ async function trySimpleCamera(labelHint, index){
         if(micState!=='ligado') setMic(micDenied?'negado':'sem');
         return rid2;
       }
-    }catch(e){ lastErr=e; await delay(250); }
+    }catch(e){ lastErr=e; await delay(60); }
   }
   throw lastErr||new Error('sem câmera');
 }
@@ -464,19 +480,35 @@ async function openExtraCamera(dev, index){
   var id=dev.deviceId;
   if(!id) return;                                  // sem id não dá para pedir sem duplicar
   if(localCams[id]) return;                        // já aberta: nunca repete
+  /* Leve e rápido: 960×540 abre mais depressa e gasta menos internet na sala */
   var tries=[
-    {video:{deviceId:{exact:id}}, audio:false},
-    {video:{deviceId:{ideal:id}, width:{ideal:1280}, height:{ideal:720}}, audio:false},
+    {video:{deviceId:{exact:id}, width:{ideal:960}, height:{ideal:540}}, audio:false},
     {video:{deviceId:{ideal:id}}, audio:false}
   ];
   for(var i=0;i<tries.length;i++){
     try{
       var stream=await navigator.mediaDevices.getUserMedia(tries[i]);
-      registerLocalStream(stream, dev.label, index);
-      return;
-    }catch(e){ await delay(250); }
+      if(registerLocalStream(stream, dev.label, index)) return;
+      return; // era duplicada — register já parou o stream
+    }catch(e){ await delay(60); }
   }
-  log('Uma câmera extra foi reconhecida, mas não ligou agora. As outras continuam.');
+  log('Uma câmera extra foi reconhecida, mas não ligou agora. As outras continuam lado a lado.');
+}
+/* Celular: tenta a outra lente (frontal ↔ traseira) quando a lista
+   só mostrou 1 câmera. Se o aparelho não deixar as duas ao mesmo
+   tempo, esta tentativa falha em silêncio e a que está ligada fica. */
+async function openSecondLens(){
+  if(MY_KIND!=='celular') return;
+  if(Object.keys(localCams).length>=2) return;
+  var modes=['environment','user'];
+  for(var i=0;i<modes.length;i++){
+    try{
+      var stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:modes[i]}, width:{ideal:960}, height:{ideal:540}}, audio:false});
+      var before=Object.keys(localCams).length;
+      var rid=registerLocalStream(stream, modes[i]==='environment'?'camera traseira':'camera frontal', before);
+      if(rid && Object.keys(localCams).length>before){ log('K-A.I: segunda lente do celular ligada — frontal e traseira do K-A.I lado a lado.'); return; }
+    }catch(e){ /* aparelho não permite as duas juntas — mantém a atual */ }
+  }
 }
 async function startLocal(){
   if(starting) return;
@@ -488,22 +520,30 @@ async function startLocal(){
     return;
   }
   starting=true; wantOn=true;
-  setDiag('warn','Ligando a câmera e o microfone…','O navegador vai mostrar os pedidos de permissão da <b>câmera</b> e do <b>microfone</b> — toque em <b>Permitir</b> nos dois. Aceitou, já funciona na hora. Não feche a página.', false);
+  setDiag('warn','Ligando TODAS as câmeras…','Toque em <b>Permitir</b> para câmera e microfone. Aceitou, todas as câmeras deste aparelho abrem juntas, lado a lado.', false);
   try{
-    /* Passo 1: a câmera principal, do jeito simples — funciona no celular. */
+    /* Passo 1 (rápido): a câmera principal, do jeito simples. */
     if(!Object.keys(localCams).length){
       await trySimpleCamera('', 0);
     }
-    /* Passo 2: com a permissão dada, descobre as outras câmeras (ex.: USB no notebook). */
+    /* Passo 2 (várias por aparelho): lista TODAS as câmeras e liga
+       as que faltam EM PARALELO — interna + USB no notebook, sem repetir. */
     try{
       var devs=await navigator.mediaDevices.enumerateDevices();
-      var cams=devs.filter(function(d){ return d.kind==='videoinput'; });
-      if(cams.length>1){
-        log('Reconheci '+cams.length+' câmeras neste aparelho. Ligando as outras, sem repetir…');
-        for(var i=0;i<cams.length;i++){ await openExtraCamera(cams[i], i); await delay(200); }
+      var cams=devs.filter(function(d){ return d.kind==='videoinput' && d.deviceId; });
+      var faltam=cams.filter(function(d){ return !localCams[d.deviceId]; });
+      if(faltam.length){
+        log('Reconheci '+cams.length+' câmeras neste aparelho. Ligando todas lado a lado…');
+        await Promise.all(faltam.map(function(d){ return openExtraCamera(d, cams.indexOf(d)); }));
+        /* Segunda passada, uma por uma, só para a que o paralelo não conseguiu */
+        var restantes=faltam.filter(function(d){ return !localCams[d.deviceId]; });
+        for(var r=0;r<restantes.length;r++){ await openExtraCamera(restantes[r], cams.indexOf(restantes[r])); }
       }
+      /* Celular com 1 item na lista: tenta a outra lente também. */
+      if(Object.keys(localCams).length<2) await openSecondLens();
     }catch(e){ /* listar é opcional: a principal já está ligada */ }
     if(!Object.keys(localCams).length) throw new Error('nenhuma câmera abriu');
+    log('Total neste aparelho: '+Object.keys(localCams).length+' câmera(s) ao vivo, lado a lado.');
   }catch(e){
     var ex2=explicarBloqueio(e);
     setDiag('err','❌ '+ex2.titulo, ex2.texto, true, 'Erro: '+(e&&e.name?e.name:''));
@@ -511,6 +551,8 @@ async function startLocal(){
     btnAll.style.display='block';
   }
   starting=false; updateCount();
+  /* Leve: a sala entre aparelhos só carrega DEPOIS das câmeras locais */
+  if(!peerAllowed){ peerAllowed=true; setTimeout(tryStartPeer, 600); }
 }
 async function healCam(id){
   if(!wantOn) return;
@@ -614,7 +656,7 @@ function loadPeerJS(){
   });
 }
 function tryStartPeer(){
-  if(peerReady || peerTried || !navigator.onLine) return;
+  if(!peerAllowed || peerReady || peerTried || !navigator.onLine) return;
   peerTried=true;
   loadPeerJS().then(function(){
     initPeer();
