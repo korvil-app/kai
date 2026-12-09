@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Afinador</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #f4f5f7;
+        --panel: #ffffff;
+        --panel-2: #eceef2;
+        --ink: #14161c;
+        --ink-soft: #5a5f6e;
+        --line: #d9dce3;
+        --accent: #0e7a5f;
+        --accent-ink: #ffffff;
+        --flat: #d64545;
+        --sharp: #e08a1e;
+        --good: #0e7a5f;
+        --track: #d9dce3;
+        --needle: #14161c;
+        --glow: rgba(14, 122, 95, 0.16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0e13;
+          --panel: #151922;
+          --panel-2: #1d2230;
+          --ink: #eef0f5;
+          --ink-soft: #9aa1b3;
+          --line: #2a3040;
+          --accent: #2fbf9b;
+          --accent-ink: #06231b;
+          --flat: #ff6b6b;
+          --sharp: #ffb84d;
+          --good: #2fbf9b;
+          --track: #2a3040;
+          --needle: #eef0f5;
+          --glow: rgba(47, 191, 155, 0.18);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 20px 16px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      /* ---------- Painel principal ---------- */
+      .stage {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 22px 18px 18px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 70% 45% at 50% 0%, var(--glow), transparent 70%);
+        opacity: 0;
+        transition: opacity .35s ease;
+        pointer-events: none;
+      }
+      .stage.tuned::before { opacity: 1; }
+
+      .type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        background: var(--panel-2);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 13px;
+        min-height: 32px;
+      }
+      .type-badge .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--ink-soft);
+        flex: none;
+      }
+      .type-badge.live .dot { background: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) {
+        .type-badge.live .dot { animation: none; }
+      }
+
+      .note-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 6px;
+        margin: 10px 0 2px;
+        min-height: 118px;
+      }
+      .note-name {
+        font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+        font-size: 104px;
+        line-height: 1;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .note-acc { font-size: 44px; font-weight: 600; line-height: 1; align-self: flex-start; margin-top: 12px; }
+      .note-oct { font-size: 30px; color: var(--ink-soft); font-weight: 500; }
+      .note-idle { color: var(--ink-soft); }
+
+      .freq-line {
+        font-size: 15px;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+        min-height: 22px;
+      }
+      .freq-line strong { color: var(--ink); font-weight: 600; }
+
+      /* ---------- Medidor ---------- */
+      .meter-wrap { margin: 14px auto 4px; max-width: 440px; }
+      svg.meter { width: 100%; height: auto; display: block; }
+      .cents-read {
+        font-size: 30px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        min-height: 38px;
+        margin-top: 2px;
+      }
+      .cents-read small { font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+      .verdict {
+        font-size: 15px;
+        font-weight: 600;
+        min-height: 22px;
+        color: var(--ink-soft);
+      }
+      .verdict.good { color: var(--good); }
+      .verdict.flat { color: var(--flat); }
+      .verdict.sharp { color: var(--sharp); }
+
+      /* ---------- Nível do sinal ---------- */
+      .level-row {
+        display: flex; align-items: center; gap: 10px;
+        max-width: 440px; margin: 10px auto 0;
+      }
+      .level-row span { font-size: 12px; color: var(--ink-soft); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; flex: none; }
+      .level-track { flex: 1; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+      .level-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width .06s linear; }
+
+      /* ---------- Botão principal ---------- */
+      .mic-btn {
+        appearance: none;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        min-height: 56px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font: inherit;
+        font-size: 17px;
+        font-weight: 700;
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        transition: transform .08s ease, opacity .2s ease;
+      }
+      .mic-btn:active { transform: scale(.985); }
+      .mic-btn.on { background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); }
+      .mic-btn svg { width: 22px; height: 22px; flex: none; }
+      .mic-btn .rec-dot { width: 11px; height: 11px; border-radius: 50%; background: #e5484d; display: none; }
+      .mic-btn.on .rec-dot { display: block; animation: pulse 1.1s ease-in-out infinite; }
+      @media (prefers-reduced-motion: reduce) { .mic-btn.on .rec-dot { animation: none; } }
+
+      .hint { font-size: 13.5px; color: var(--ink-soft); text-align: center; margin: 0; line-height: 1.5; }
+      .error-box {
+        display: none;
+        background: var(--panel);
+        border: 1px solid var(--flat);
+        color: var(--flat);
+        border-radius: 14px;
+        padding: 12px 14px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .error-box.show { display: block; }
+
+      /* ---------- Painéis inferiores ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .card h2 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 12px; font-weight: 700; }
+      .ref-row { display: flex; align-items: center; gap: 10px; }
+      .ref-row button {
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2);
+        color: var(--ink); border-radius: 10px; width: 40px; min-height: 40px;
+        font-size: 20px; font-weight: 700; cursor: pointer; flex: none;
+      }
+      .ref-val { flex: 1; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .ref-val small { display: block; font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+      .tone-btn {
+        margin-top: 12px; width: 100%;
+        appearance: none; border: 1px solid var(--line); background: var(--panel-2);
+        color: var(--ink); border-radius: 10px; min-height: 44px;
+        font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+      }
+      .tone-btn.playing { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+      .history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+      .history li {
+        display: flex; align-items: baseline; gap: 10px;
+        font-variant-numeric: tabular-nums; font-size: 14.5px;
+      }
+      .history .h-note { font-weight: 700; font-size: 17px; min-width: 52px; }
+      .history .h-freq { color: var(--ink-soft); }
+      .history .h-cents { margin-left: auto; font-weight: 600; }
+      .history .h-cents.ok { color: var(--good); }
+      .history .h-cents.off { color: var(--sharp); }
+      .history .empty { color: var(--ink-soft); font-size: 14px; }
+
+      .strings { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+      .strings button {
+        appearance: none; cursor: pointer;
+        border: 1px solid var(--line); background: var(--panel-2); color: var(--ink);
+        border-radius: 12px; min-height: 52px;
+        font: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      }
+      .strings button b { font-size: 17px; }
+      .strings button span { font-size: 11px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+      .strings button.playing { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      .strings button.playing span { color: inherit; opacity: .75; }
+      .card p.note { font-size: 12.5px; color: var(--ink-soft); margin: 10px 0 0; line-height: 1.5; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="stage" id="stage" aria-live="polite">
+        <div class="type-badge" id="typeBadge"><span class="dot"></span><span id="typeText">Microfone desligado</span></div>
+
+        <div class="note-row">
+          <span class="note-name note-idle" id="noteName">–</span>
+          <span class="note-acc" id="noteAcc"></span>
+          <span class="note-oct" id="noteOct"></span>
+        </div>
+
+        <div class="freq-line" id="freqLine">Toque em <strong>Ligar o microfone</strong> e toque ou cante uma nota.</div>
+
+        <div class="meter-wrap">
+          <svg class="meter" viewBox="0 0 320 118" role="img" aria-label="Medidor de afinação em cents">
+            <path d="M 30 104 A 95 95 0 0 1 290 104" fill="none" stroke="var(--track)" stroke-width="10" stroke-linecap="round"/>
+            <path id="arcGood" d="" fill="none" stroke="var(--good)" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+            <g id="ticks" font-size="10" fill="var(--ink-soft)" font-family="inherit" text-anchor="middle"></g>
+            <g id="needleG" style="transform-origin:160px 104px;">
+              <line x1="160" y1="104" x2="160" y2="26" stroke="var(--needle)" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="160" cy="104" r="7" fill="var(--needle)"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="cents-read" id="centsRead">— <small>cents</small></div>
+        <div class="verdict" id="verdict">Aguardando som…</div>
+
+        <div class="level-row">
+          <span>Sinal</span>
+          <div class="level-track"><div class="level-fill" id="levelFill"></div></div>
+        </div>
+      </section>
+
+      <button class="mic-btn" id="micBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span id="micBtnText">Ligar o microfone</span>
+      </button>
+
+      <div class="error-box" id="errorBox" role="alert"></div>
+      <p class="hint">Funciona com qualquer som: voz cantada ou falada, violão, guitarra, piano, flauta, assobio, apito… Basta chegar perto do microfone e sustentar o som por um instante.</p>
+
+      <div class="grid">
+        <section class="card">
+          <h2>Nota de referência · Lá (A4)</h2>
+          <div class="ref-row">
+            <button type="button" id="refMinus" aria-label="Diminuir frequência de referência">−</button>
+            <div class="ref-val"><span id="refVal">440</span> Hz<small>padrão internacional</small></div>
+            <button type="button" id="refPlus" aria-label="Aumentar frequência de referência">+</button>
+          </div>
+          <button class="tone-btn" id="toneBtn" type="button">Ouvir o Lá de referência</button>
+        </section>
+
+        <section class="card">
+          <h2>Últimas notas detectadas</h2>
+          <ul class="history" id="history"><li class="empty">Nenhuma nota ainda. Toque ou cante algo.</li></ul>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>Cordas do violão / guitarra · afinação padrão</h2>
+        <div class="strings" id="strings"></div>
+        <p class="note">Toque numa corda para ouvir o tom certo e compare com o seu instrumento no microfone.</p>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var NOTE_NAMES = ["Dó", "Dó♯", "Ré", "Ré♯", "Mi", "Fá", "Fá♯", "Sol", "Sol♯", "Lá", "Lá♯", "Si"];
+        var NOTE_SHORT = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+
+        var els = {
+          stage: document.getElementById("stage"),
+          typeBadge: document.getElementById("typeBadge"),
+          typeText: document.getElementById("typeText"),
+          noteName: document.getElementById("noteName"),
+          noteAcc: document.getElementById("noteAcc"),
+          noteOct: document.getElementById("noteOct"),
+          freqLine: document.getElementById("freqLine"),
+          centsRead: document.getElementById("centsRead"),
+          verdict: document.getElementById("verdict"),
+          levelFill: document.getElementById("levelFill"),
+          micBtn: document.getElementById("micBtn"),
+          micBtnText: document.getElementById("micBtnText"),
+          errorBox: document.getElementById("errorBox"),
+          needleG: document.getElementById("needleG"),
+          arcGood: document.getElementById("arcGood"),
+          ticks: document.getElementById("ticks"),
+          refVal: document.getElementById("refVal"),
+          toneBtn: document.getElementById("toneBtn"),
+          history: document.getElementById("history")
+        };
+
+        var refA4 = 440;
+
+        /* ---------- Geometria do medidor ---------- */
+        var CX = 160, CY = 104, R = 95;
+        function polar(angleDeg, r) {
+          var a = (angleDeg - 90) * Math.PI / 180;
+          return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+        }
+        function centsToAngle(c) {
+          c = Math.max(-50, Math.min(50, c));
+          return c * 1.5; /* -75° .. +75° */
+        }
+        function arcPath(fromC, toC) {
+          var p1 = polar(centsToAngle(fromC), R), p2 = polar(centsToAngle(toC), R);
+          return "M " + p1[0].toFixed(1) + " " + p1[1].toFixed(1) +
+                 " A " + R + " " + R + " 0 0 1 " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+        }
+        els.arcGood.setAttribute("d", arcPath(-6, 6));
+        (function buildTicks() {
+          var marks = [-50, -25, 0, 25, 50];
+          var svgNS = "http://www.w3.org/2000/svg";
+          marks.forEach(function (c) {
+            var ang = centsToAngle(c);
+            var p1 = polar(ang, R - 12), p2 = polar(ang, R - 20);
+            var line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", p1[0]); line.setAttribute("y1", p1[1]);
+            line.setAttribute("x2", p2[0]); line.setAttribute("y2", p2[1]);
+            line.setAttribute("stroke", "var(--ink-soft)"); line.setAttribute("stroke-width", c === 0 ? "2.5" : "1.5");
+            els.ticks.appendChild(line);
+            var tp = polar(ang, R - 32);
+            var t = document.createElementNS(svgNS, "text");
+            t.setAttribute("x", tp[0]); t.setAttribute("y", tp[1] + 3);
+            t.textContent = (c > 0 ? "+" : "") + c;
+            els.ticks.appendChild(t);
+          });
+        })();
+
+        var needleAngle = 0, needleTarget = 0;
+        function needleLoop() {
+          needleAngle += (needleTarget - needleAngle) * 0.22;
+          els.needleG.style.transform = "rotate(" + needleAngle.toFixed(2) + "deg)";
+          requestAnimationFrame(needleLoop);
+        }
+        requestAnimationFrame(needleLoop);
+
+        /* ---------- Áudio ---------- */
+        var audioCtx = null, analyser = null, micStream = null, rafId = null;
+        var running = false;
+        var buf = null;
+
+        function showError(msg) {
+          els.errorBox.textContent = msg;
+          els.errorBox.classList.add("show");
+        }
+        function hideError() { els.errorBox.classList.remove("show"); }
+
+        els.micBtn.addEventListener("click", function () {
+          if (running) stopMic(); else startMic();
+        });
+
+        function startMic() {
+          hideError();
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showError("Este navegador não dá acesso ao microfone. Tente abrir a página no Chrome ou no Safari atualizados.");
+            return;
+          }
+          navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          }).then(function (stream) {
+            micStream = stream;
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            var src = audioCtx.createMediaStreamSource(stream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 4096;
+            buf = new Float32Array(analyser.fftSize);
+            src.connect(analyser);
+            running = true;
+            els.micBtn.classList.add("on");
+            els.micBtnText.textContent = "Desligar o microfone";
+            els.typeBadge.classList.add("live");
+            els.typeText.textContent = "Ouvindo… toque ou cante";
+            resetDetection();
+            loop();
+          }).catch(function (err) {
+            if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+              showError("O microfone foi bloqueado. Permita o acesso ao microfone nas configurações do navegador e toque em “Ligar o microfone” de novo.");
+            } else if (err && err.name === "NotFoundError") {
+              showError("Nenhum microfone foi encontrado neste aparelho.");
+            } else {
+              showError("Não consegui abrir o microfone. Verifique se outro aplicativo não está usando ele e tente de novo.");
+            }
+          });
+        }
+
+        function stopMic() {
+          running = false;
+          if (rafId) cancelAnimationFrame(rafId);
+          if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; }
+          els.micBtn.classList.remove("on");
+          els.micBtnText.textContent = "Ligar o microfone";
+          els.typeBadge.classList.remove("live");
+          els.typeText.textContent = "Microfone desligado";
+          els.levelFill.style.width = "0%";
+          needleTarget = 0;
+          setIdleDisplay();
+        }
+
+        function setIdleDisplay() {
+          els.noteName.textContent = "–";
+          els.noteName.classList.add("note-idle");
+          els.noteAcc.textContent = "";
+          els.noteOct.textContent = "";
+          els.freqLine.innerHTML = "Toque em <strong>Ligar o microfone</strong> e toque ou cante uma nota.";
+          els.centsRead.innerHTML = "— <small>cents</small>";
+          els.verdict.textContent = "Aguardando som…";
+          els.verdict.className = "verdict";
+          els.stage.classList.remove("tuned");
+        }
+
+        /* ---------- Detecção de altura (autocorrelação) ---------- */
+        function autoCorrelate(buffer, sampleRate) {
+          var SIZE = buffer.length;
+          var rms = 0;
+          for (var i = 0; i < SIZE; i++) rms += buffer[i] * buffer[i];
+          rms = Math.sqrt(rms / SIZE);
+          if (rms < 0.012) return { freq: -1, rms: rms, clarity: 0 };
+
+          var r1 = 0, r2 = SIZE - 1, thres = 0.2;
+          for (var j = 0; j < SIZE / 2; j++) if (Math.abs(buffer[j]) < thres) { r1 = j; break; }
+          for (var k = 1; k < SIZE / 2; k++) if (Math.abs(buffer[SIZE - k]) < thres) { r2 = SIZE - k; break; }
+          var b = buffer.slice(r1, r2);
+          var n = b.length;
+          if (n < 64) return { freq: -1, rms: rms, clarity: 0 };
+
+          var c = new Array(n).fill(0);
+          for (var lag = 0; lag < n; lag++)
+            for (var m = 0; m < n - lag; m++) c[lag] += b[m] * b[m + lag];
+
+          var d = 0;
+          while (d < n - 1 && c[d] > c[d + 1]) d++;
+          var maxval = -1, maxpos = -1;
+          for (var p = d; p < n; p++) if (c[p] > maxval) { maxval = c[p]; maxpos = p; }
+          if (maxpos <= 0 || c[0] <= 0) return { freq: -1, rms: rms, clarity: 0 };
+
+          var clarity = maxval / c[0];
+          var T0 = maxpos;
+          var x1 = c[T0 - 1] || 0, x2 = c[T0], x3 = c[T0 + 1] || 0;
+          var a = (x1 + x3 - 2 * x2) / 2, bb = (x3 - x1) / 2;
+          if (a) T0 = T0 - bb / (2 * a);
+          var freq = sampleRate / T0;
+          if (freq < 25 || freq > 5000) return { freq: -1, rms: rms, clarity: clarity };
+          return { freq: freq, rms: rms, clarity: clarity };
+        }
+
+        /* ---------- Classificação do som ---------- */
+        var freqHistory = [];       /* últimos valores p/ estabilidade e vibrato */
+        var typeVotes = { voz: 0, instrumento: 0, outro: 0 };
+        var currentType = null;
+        var lastTypeChange = 0;
+
+        function classify(freq, clarity, rms, centroid) {
+          var now = performance.now();
+          freqHistory.push({ t: now, f: freq });
+          while (freqHistory.length && now - freqHistory[0].t > 900) freqHistory.shift();
+
+          var vote = "outro";
+          if (clarity > 0.55) {
+            /* Estabilidade da altura nos últimos ~900ms */
+            var fs = freqHistory.map(function (e) { return e.f; });
+            var mean = fs.reduce(function (s, v) { return s + v; }, 0) / fs.length;
+            var dev = Math.sqrt(fs.reduce(function (s, v) { return s + (v - mean) * (v - mean); }, 0) / fs.length) / mean;
+            /* Vibrato: oscilação regular da altura */
+            var crossings = 0;
+            for (var i = 1; i < fs.length; i++) {
+              if ((fs[i - 1] - mean) * (fs[i] - mean) < 0) crossings++;
+            }
+            var hasVibrato = crossings >= 4 && dev > 0.002 && dev < 0.03;
+            var inVocalRange = freq >= 70 && freq <= 1100;
+            if (inVocalRange && (hasVibrato || (centroid > 300 && centroid < 3500 && dev > 0.0015))) {
+              vote = "voz";
+            } else {
+              vote = "instrumento";
+            }
+          }
+          typeVotes[vote] += 2;
+          for (var key in typeVotes) if (key !== vote && typeVotes[key] > 0) typeVotes[key] -= 1;
+
+          var best = "outro", bestV = -1;
+          for (var k2 in typeVotes) if (typeVotes[k2] > bestV) { bestV = typeVotes[k2]; best = k2; }
+          if (best !== currentType && now - lastTypeChange > 700) {
+            currentType = best;
+            lastTypeChange = now;
+            var labels = {
+              voz: "Som de voz",
+              instrumento: "Som de instrumento",
+              outro: "Outro som"
+            };
+            els.typeText.textContent = labels[best] + " detectado";
+          }
+          return { dev: 0 };
+        }
+
+        function spectralCentroid() {
+          var freqData = new Uint8Array(analyser.frequencyBinCount);
+          analyser.getByteFrequencyData(freqData);
+          var sum = 0, weighted = 0;
+          var nyq = audioCtx.sampleRate / 2;
+          for (var i = 0; i < freqData.length; i++) {
+            var f = i / freqData.length * nyq;
+            sum += freqData[i];
+            weighted += f * freqData[i];
+          }
+          return sum > 0 ? weighted / sum : 0;
+        }
+
+        /* ---------- Loop principal ---------- */
+        var smoothFreq = 0;
+        var silenceFrames = 0;
+        var lastNoteKey = null, lastNoteTime = 0, stableCount = 0;
+
+        function resetDetection() {
+          smoothFreq = 0; silenceFrames = 0;
+          lastNoteKey = null; stableCount = 0;
+          freqHistory = [];
+          typeVotes = { voz: 0, instrumento: 0, outro: 0 };
+          currentType = null;
+        }
+
+        function loop() {
+          if (!running) return;
+          rafId = requestAnimationFrame(loop);
+          analyser.getFloatTimeDomainData(buf);
+          var res = autoCorrelate(buf, audioCtx.sampleRate);
+
+          var level = Math.min(100, Math.round(res.rms * 320));
+          els.levelFill.style.width = level + "%";
+
+          if (res.freq === -1 || res.clarity < 0.45) {
+            silenceFrames++;
+            if (silenceFrames === 25) {
+              needleTarget = needleTarget * 0.4;
+              els.verdict.textContent = res.rms >= 0.012 ? "Som sem nota definida — ruído ou percussão" : "Aguardando som…";
+              els.verdict.className = "verdict";
+              els.stage.classList.remove("tuned");
+              if (res.rms >= 0.012 && currentType !== "outro") {
+                currentType = "outro";
+                els.typeText.textContent = "Outro som detectado";
+              }
+            }
+            return;
+          }
+          silenceFrames = 0;
+
+          if (smoothFreq === 0) smoothFreq = res.freq;
+          else {
+            var ratio = res.freq / smoothFreq;
+            if (ratio > 0.94 && ratio < 1.06) smoothFreq += (res.freq - smoothFreq) * 0.35;
+            else smoothFreq = res.freq;
+          }
+
+          var centroid = spectralCentroid();
+          classify(smoothFreq, res.clarity, res.rms, centroid);
+          showNote(smoothFreq);
+        }
+
+        function freqToNote(f) {
+          var n = Math.round(12 * Math.log2(f / refA4)) + 69;
+          var exact = 12 * Math.log2(f / refA4) + 69;
+          var cents = Math.round((exact - n) * 100);
+          var name = NOTE_NAMES[((n % 12) + 12) % 12];
+          var short = NOTE_SHORT[((n % 12) + 12) % 12];
+          var oct = Math.floor(n / 12) - 1;
+          var targetFreq = refA4 * Math.pow(2, (n - 69) / 12);
+          return { n: n, name: name, short: short, oct: oct, cents: cents, targetFreq: targetFreq };
+        }
+
+        function showNote(f) {
+          var info = freqToNote(f);
+          needleTarget = centsToAngle(info.cents);
+
+          var base = info.name.replace("♯", "");
+          var acc = info.name.indexOf("♯") >= 0 ? "♯" : "";
+          els.noteName.textContent = base;
+          els.noteName.classList.remove("note-idle");
+          els.noteAcc.textContent = acc;
+          els.noteOct.textContent = info.oct;
+          els.freqLine.innerHTML = "<strong>" + f.toFixed(1) + " Hz</strong> · nota alvo " +
+            info.short + info.oct + " = " + info.targetFreq.toFixed(1) + " Hz";
+
+          var c = info.cents;
+          els.centsRead.innerHTML = (c > 0 ? "+" : "") + c + " <small>cents</small>";
+          var v = els.verdict;
+          if (Math.abs(c) <= 5) {
+            v.textContent = "Afinado ✓";
+            v.className = "verdict good";
+            els.stage.classList.add("tuned");
+          } else if (c < 0) {
+            v.textContent = c < -25 ? "Muito grave — aperte / suba a nota" : "Um pouco grave — suba a nota";
+            v.className = "verdict flat";
+            els.stage.classList.remove("tuned");
+          } else {
+            v.textContent = c > 25 ? "Muito agudo — afrouxe / desça a nota" : "Um pouco agudo — desça a nota";
+            v.className = "verdict sharp";
+            els.stage.classList.remove("tuned");
+          }
+
+          /* Histórico: registra quando a nota fica estável */
+          var key = info.n;
+          var now = performance.now();
+          if (key === lastNoteKey) {
+            stableCount++;
+            if (stableCount === 18) addHistory(info, f);
+          } else {
+            lastNoteKey = key;
+            stableCount = 0;
+            lastNoteTime = now;
+          }
+        }
+
+        var historyItems = [];
+        function addHistory(info, f) {
+          var last = historyItems[0];
+          if (last && last.n === info.n && Math.abs(last.cents - info.cents) < 8) return;
+          historyItems.unshift({ n: info.n, label: info.name + info.oct, freq: f, cents: info.cents, type: currentType });
+          if (historyItems.length > 6) historyItems.pop();
+          renderHistory();
+        }
+        function renderHistory() {
+          if (!historyItems.length) return;
+          var typeLabel = { voz: "voz", instrumento: "instrumento", outro: "som" };
+          els.history.innerHTML = historyItems.map(function (h) {
+            var cls = Math.abs(h.cents) <= 5 ? "ok" : "off";
+            var centsTxt = (h.cents > 0 ? "+" : "") + h.cents + "¢";
+            var tipo = h.type ? " · " + typeLabel[h.type] : "";
+            return "<li><span class='h-note'>" + h.label + "</span>" +
+              "<span class='h-freq'>" + h.freq.toFixed(1) + " Hz" + tipo + "</span>" +
+              "<span class='h-cents " + cls + "'>" + centsTxt + "</span></li>";
+          }).join("");
+        }
+
+        /* ---------- Referência A4 e tons ---------- */
+        var toneOsc = null, toneGain = null, toneBtnTimer = null;
+        function ensureCtx() {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          return audioCtx;
+        }
+        function playTone(freq, btn, ms) {
+          ensureCtx();
+          stopTone();
+          toneOsc = audioCtx.createOscillator();
+          toneGain = audioCtx.createGain();
+          toneOsc.type = "sine";
+          toneOsc.frequency.value = freq;
+          var t = audioCtx.currentTime;
+          toneGain.gain.setValueAtTime(0, t);
+          toneGain.gain.linearRampToValueAtTime(0.22, t + 0.03);
+          toneGain.gain.setValueAtTime(0.22, t + (ms - 250) / 1000);
+          toneGain.gain.linearRampToValueAtTime(0, t + ms / 1000);
+          toneOsc.connect(toneGain); toneGain.connect(audioCtx.destination);
+          toneOsc.start(); toneOsc.stop(t + ms / 1000 + 0.05);
+          if (btn) btn.classList.add("playing");
+          toneBtnTimer = setTimeout(function () {
+            if (btn) btn.classList.remove("playing");
+            toneOsc = null;
+          }, ms);
+        }
+        function stopTone() {
+          if (toneBtnTimer) clearTimeout(toneBtnTimer);
+          if (toneOsc) { try { toneOsc.stop(); } catch (e) {} toneOsc = null; }
+          document.querySelectorAll(".playing").forEach(function (b) { b.classList.remove("playing"); });
+        }
+
+        els.toneBtn.addEventListener("click", function () {
+          if (toneOsc) { stopTone(); return; }
+          playTone(refA4, els.toneBtn, 1800);
+        });
+
+        document.getElementById("refMinus").addEventListener("click", function () {
+          if (refA4 > 415) { refA4--; els.refVal.textContent = refA4; }
+        });
+        document.getElementById("refPlus").addEventListener("click", function () {
+          if (refA4 < 466) { refA4++; els.refVal.textContent = refA4; }
+        });
+
+        /* ---------- Cordas ---------- */
+        var STRINGS = [
+          { label: "E", name: "Mi", sub: "6ª · 82 Hz", freq: 82.41 },
+          { label: "A", name: "Lá", sub: "5ª · 110 Hz", freq: 110.00 },
+          { label: "D", name: "Ré", sub: "4ª · 147 Hz", freq: 146.83 },
+          { label: "G", name: "Sol", sub: "3ª · 196 Hz", freq: 196.00 },
+          { label: "B", name: "Si", sub: "2ª · 247 Hz", freq: 246.94 },
+          { label: "E", name: "Mi", sub: "1ª · 330 Hz", freq: 329.63 }
+        ];
+        var stringsEl = document.getElementById("strings");
+        STRINGS.forEach(function (s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = "<b>" + s.label + "</b><span>" + s.sub + "</span>";
+          b.setAttribute("aria-label", "Ouvir corda " + s.name + ", " + s.sub);
+          b.addEventListener("click", function () {
+            if (b.classList.contains("playing")) { stopTone(); return; }
+            var scale = refA4 / 440;
+            playTone(s.freq * scale, b, 2000);
+          });
+          stringsEl.appendChild(b);
+        });
+
+        setIdleDisplay();
+      })();
+    </script>
+  </body>
+</html>
