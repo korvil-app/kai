@@ -1,0 +1,17 @@
+{
+ "ia": "K-A.I",
+ "meus_comandos": [
+  "criar ideia",
+  "arquitetar projeto",
+  "melhorar ideia"
+ ],
+ "chamo": {
+  "voz": "K-ONVERSA",
+  "visao": "K-O.R",
+  "clonar": "K-LONE",
+  "concluir": "Ômega",
+  "fonte": "Alfa",
+  "sistema": "S.O.K."
+ },
+ "regra": "não duplicar função de outra IA; chamar o comando dela"
+}
