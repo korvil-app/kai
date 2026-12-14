@@ -206,6 +206,14 @@ a{color:var(--accent)}
 .ed-bar input{flex:1;min-width:160px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;min-height:44px}
 .ed-bar button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:14px;padding:9px 13px;font-size:13.5px;min-height:44px}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K-A.I">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 
@@ -587,7 +595,8 @@ function codeName(lang,code,promptText){
 }
 function fullDoc(code){
   if(/<html[\s>]/i.test(code))return code;
-  return "<!doctype html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>\n"+code+"\n</body></html>";
+  return "<!doctype html>\n<html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{font-family:system-ui,sans-serif;margin:16px}</style></head><body>\n"+code+"\n<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body></html>";
 }
 var pvCurrent=null;
 function openPreview(name,code){
