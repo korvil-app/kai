@@ -1,4 +1,4 @@
-const CACHE='kai-korvil-2026-12-14-2';const CORE=["./", "./index.html", "./manifest.json", "./icon.svg", "./kai.html", "./kai-app.html", "./k-ai-os-final.html"];
+const CACHE='kai-app-korvil-2026-12-14-2';const CORE=["./", "./index.html", "./manifest.json", "./icon.svg", "./kai.html", "./kai-app.html", "./k-ai-os-final.html"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(CORE.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
