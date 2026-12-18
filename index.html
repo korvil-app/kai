@@ -4,4 +4,4 @@ addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;b.styl
 if(location.search.indexOf('instalar')>=0){b.textContent='Toque para instalar o app';b.style.fontSize='17px';}});
 b.onclick=function(){if(p){p.prompt();p.userChoice.then(function(){b.style.display='none';});}};
 addEventListener('appinstalled',function(){b.style.display='none';});})();</script>
-<script src="sistema/commit-tempo-real.js"></script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="kai"></script></body></html>
+<script src="sistema/commit-tempo-real.js"></script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="kai"></script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="kai"></script><script>(function(){var f=document.querySelector('iframe');if(!f)return;f.addEventListener('load',function(){try{var d=f.contentDocument;if(!d||d.querySelector('script[data-ia="kai"]'))return;var s=d.createElement('script');s.src='https://korvil-app.github.io/konversa/vozes/vozes.js';s.dataset.ia='kai';d.body.appendChild(s);}catch(e){}});})();</script></body></html>
