@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00E5CC" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="K-AI" />
+  <title>K-AI — Home & Notificações</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./k-ai-icon.png" />
+  <link rel="apple-touch-icon" href="./k-ai-icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body, #root {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #05070a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .home-wallpaper {
+      background:
+        radial-gradient(circle at 50% 34%, rgba(0, 229, 204, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 78%, rgba(0, 229, 204, 0.08), transparent 45%),
+        linear-gradient(180deg, #06090e 0%, #090d14 55%, #050709 100%);
+    }
+    .app-icon-shell {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: #090c10;
+      border: 1.5px solid rgba(0, 229, 204, 0.45);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(0, 229, 204, 0.18);
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .app-icon-shell:active {
+      transform: scale(0.93);
+      border-color: #00E5CC;
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.85),
+        0 0 26px rgba(0, 229, 204, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const STORAGE_KEY = 'kai_scheduled_notifications_v1';
+    const K_AI_ICON_PATH = './k-ai-icon.png';
+
+    function formatTimeNow() {
+      const now = new Date();
+      return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function formatDateNow() {
+      const now = new Date();
+      return now.toLocaleDateString('pt-BR', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short'
+      });
+    }
+
+    function App() {
+      const [clock, setClock] = useState(formatTimeNow);
+      const [dateLabel, setDateLabel] = useState(formatDateNow);
+      const [deferredPrompt, setDeferredPrompt] = useState(null);
+      const [isInstalled, setIsInstalled] = useState(false);
+      const [panelOpen, setPanelOpen] = useState(false);
+      const [iconFallback, setIconFallback] = useState(false);
+
+      const [schedules, setSchedules] = useState(() => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return saved ? JSON.parse(saved) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      const [title, setTitle] = useState('Lembrete K-AI');
+      const [body, setBody] = useState('Notificação agendada pelo app próprio.');
+      const [time, setTime] = useState('20:00');
+      const [repeatMode, setRepeatMode] = useState('once');
+      const [intervalMinutes, setIntervalMinutes] = useState(30);
+      const [statusMsg, setStatusMsg] = useState('');
+
+      const triggeredRef = useRef({});
+
+      useEffect(() => {
+        const timer = setInterval(() => {
+          setClock(formatTimeNow());
+          setDateLabel(formatDateNow());
+        }, 1000);
+        return () => clearInterval(timer);
+      }, []);
+
+      useEffect(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
+        } catch (err) {
+          console.error('Erro ao salvar agendamentos:', err);
+        }
+      }, [schedules]);
+
+      useEffect(() => {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch((err) => {
+            console.warn('Falha ao registrar Service Worker:', err);
+          });
+        }
+
+        const checkStandalone =
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true;
+        setIsInstalled(checkStandalone);
+
+        const handleBeforeInstall = (e) => {
+          e.preventDefault();
+          setDeferredPrompt(e);
+        };
+
+        const handleAppInstalled = () => {
+          setIsInstalled(true);
+          setDeferredPrompt(null);
+          setStatusMsg('K-AI instalado na tela inicial.');
+        };
+
+        window.addEventListener('beforeinstallprompt', handleBeforeInstall);
+        window.addEventListener('appinstalled', handleAppInstalled);
+
+        return () => {
+          window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
+          window.removeEventListener('appinstalled', handleAppInstalled);
+        };
+      }, []);
+
+      const fireNotification = async (item) => {
+        if (!('Notification' in window)) {
+          setStatusMsg(`Alerta: ${item.title} — ${item.body}`);
+          return;
+        }
+
+        if (Notification.permission === 'default') {
+          await Notification.requestPermission();
+        }
+
+        if (Notification.permission === 'granted') {
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.ready;
+              await reg.showNotification(item.title, {
+                body: item.body,
+                icon: K_AI_ICON_PATH,
+                badge: K_AI_ICON_PATH,
+                vibrate: [180, 80, 180],
+                tag: `kai-${item.id}`
+              });
+              return;
+            }
+          } catch {
+            // Fallback para notificação direta da página
+          }
+          new Notification(item.title, {
+            body: item.body,
+            icon: K_AI_ICON_PATH
+          });
+        } else {
+          setStatusMsg(`Permissão bloqueada: ${item.title}`);
+        }
+      };
+
+      useEffect(() => {
+        const checker = setInterval(() => {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          const currentHM = `${hh}:${mm}`;
+          const minuteStamp = `${now.toISOString().slice(0, 16)}`;
+
+          setSchedules((prev) =>
+            prev.map((item) => {
+              if (!item.active) return item;
+
+              const key = `${item.id}-${minuteStamp}`;
+              if (item.time === currentHM && !triggeredRef.current[key]) {
+                triggeredRef.current[key] = true;
+                fireNotification(item);
+
+                if (item.repeatMode === 'once') {
+                  return { ...item, active: false };
+                }
+              }
+              return item;
+            })
+          );
+        }, 5000);
+
+        return () => clearInterval(checker);
+      }, []);
+
+      const handleInstallApp = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const choice = await deferredPrompt.userChoice;
+          if (choice.outcome === 'accepted') {
+            setStatusMsg('Instalação iniciada no celular.');
+          } else {
+            setStatusMsg('Instalação cancelada.');
+          }
+          setDeferredPrompt(null);
+          return;
+        }
+
+        setStatusMsg(
+          isInstalled
+            ? 'K-AI já está instalado na tela inicial.'
+            : 'Use o menu do navegador (⋮) > "Instalar aplicativo" ou "Adicionar à tela inicial".'
+        );
+      };
+
+      const handleAddSchedule = (e) => {
+        e.preventDefault();
+        if (!title.trim() || !time) return;
+
+        const newItem = {
+          id: Date.now(),
+          title: title.trim(),
+          body: body.trim() || 'Notificação K-AI',
+          time,
+          repeatMode,
+          intervalMinutes: Number(intervalMinutes) || 30,
+          active: true
+        };
+
+        setSchedules((prev) => [newItem, ...prev]);
+        setStatusMsg(`Agendado para ${time}.`);
+      };
+
+      const toggleSchedule = (id) => {
+        setSchedules((prev) =>
+          prev.map((item) => (item.id === id ? { ...item, active: !item.active } : item))
+        );
+      };
+
+      const deleteSchedule = (id) => {
+        setSchedules((prev) => prev.filter((item) => item.id !== id));
+      };
+
+      return (
+        <div className="home-wallpaper relative w-full min-h-screen flex flex-col justify-between select-none">
+          {/* Barra superior simples estilo tela inicial */}
+          <header className="w-full px-5 pt-3 pb-2 flex items-center justify-between text-xs text-slate-300/90">
+            <span className="font-semibold tracking-wide text-[#00E5CC]">{clock}</span>
+            <span className="capitalize text-slate-400">{dateLabel}</span>
+            <button
+              type="button"
+              onClick={handleInstallApp}
+              className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#00E5CC]/15 text-[#00E5CC] border border-[#00E5CC]/40 active:scale-95 transition"
+            >
+              {isInstalled ? 'Instalado' : 'Instalar App'}
+            </button>
+          </header>
+
+          {/* Centro da tela limpo para destacar a home */}
+          <main className="flex-1 flex flex-col items-center justify-center px-4 text-center pointer-events-none">
+            <div className="text-5xl font-light tracking-tight text-white/95 drop-shadow">
+              {clock}
+            </div>
+            <div className="mt-1 text-xs uppercase tracking-[0.22em] text-[#00E5CC]/80">
+              K-AI HOME
+            </div>
+          </main>
+
+          {/* Área inferior: ÚNICO ícone de app centralizado na parte inferior */}
+          <footer className="w-full pb-7 pt-3 flex flex-col items-center justify-end">
+            <button
+              type="button"
+              onClick={() => setPanelOpen((prev) => !prev)}
+              aria-label="Abrir aplicativo K-AI"
+              className="group flex flex-col items-center gap-2 focus:outline-none"
+            >
+              <div className="app-icon-shell flex items-center justify-center">
+                {!iconFallback ? (
+                  <img
+                    src={K_AI_ICON_PATH}
+                    alt="K-AI"
+                    onError={() => setIconFallback(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <span className="text-lg font-bold tracking-wider text-[#00E5CC]">
+                    K-AI
+                  </span>
+                )}
+              </div>
+              <span className="text-xs font-medium text-white drop-shadow">
+                K-AI
+              </span>
+            </button>
+
+            {statusMsg && (
+              <div className="mt-3 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-[#00E5CC]/30 text-[11px] text-[#00E5CC]">
+                {statusMsg}
+              </div>
+            )}
+
+            {/* Barra de navegação inferior discreta */}
+            <div className="mt-4 w-32 h-1 rounded-full bg-white/30" />
+          </footer>
+
+          {/* Painel do K-AI aberto ao tocar no ícone inferior */}
+          {panelOpen && (
+            <div className="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end justify-center p-3">
+              <div className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl bg-[#0b1017] border border-[#00E5CC]/35 p-4 shadow-2xl">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src={K_AI_ICON_PATH}
+                      alt="K-AI"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                      className="w-9 h-9 rounded-xl object-cover border border-[#00E5CC]/40"
+                    />
+                    <div>
+                      <h1 className="text-sm font-semibold text-white">K-AI</h1>
+                      <p className="text-[11px] text-slate-400">App & Notificações Locais</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setPanelOpen(false)}
+                    className="px-2.5 py-1 rounded-lg text-xs bg-slate-800 text-slate-200 hover:bg-slate-700"
+                  >
+                    Fechar
+                  </button>
+                </div>
+
+                <div className="mt-3 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleInstallApp}
+                    className="flex-1 py-2 px-3 rounded-xl text-xs font-semibold bg-[#00E5CC] text-slate-950 hover:opacity-95 transition"
+                  >
+                    {isInstalled ? 'App Instalado' : 'Instalar no Celular'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if ('Notification' in window) {
+                        const perm = await Notification.requestPermission();
+                        setStatusMsg(`Permissão de notificação: ${perm}`);
+                      }
+                    }}
+                    className="py-2 px-3 rounded-xl text-xs font-medium bg-slate-800 text-slate-200 border border-slate-700"
+                  >
+                    Ativar Alerta
+                  </button>
+                </div>
+
+                <form onSubmit={handleAddSchedule} className="mt-4 space-y-2.5">
+                  <div>
+                    <label className="block text-[11px] text-slate-400 mb-1">Título</label>
+                    <input
+                      type="text"
+                      value={title}
+                      onChange={(e) => setTitle(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#00E5CC]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] text-slate-400 mb-1">Mensagem</label>
+                    <input
+                      type="text"
+                      value={body}
+                      onChange={(e) => setBody(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#00E5CC]"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">Horário</label>
+                      <input
+                        type="time"
+                        value={time}
+                        onChange={(e) => setTime(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#00E5CC]"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-[11px] text-slate-400 mb-1">Repetição</label>
+                      <select
+                        value={repeatMode}
+                        onChange={(e) => setRepeatMode(e.target.value)}
+                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-[#00E5CC]"
+                      >
+                        <option value="once">Uma vez</option>
+                        <option value="daily">Diariamente</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-2.5 rounded-xl text-xs font-semibold bg-[#00E5CC]/20 text-[#00E5CC] border border-[#00E5CC]/40 hover:bg-[#00E5CC]/30 transition"
+                  >
+                    Salvar Agendamento
+                  </button>
+                </form>
+
+                <div className="mt-4 space-y-2">
+                  <div className="text-[11px] font-medium text-slate-400">
+                    Agendamentos ({schedules.length})
+                  </div>
+                  {schedules.length === 0 ? (
+                    <p className="text-xs text-slate-500 py-2">Nenhum lembrete salvo.</p>
+                  ) : (
+                    schedules.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-medium text-white truncate">
+                            {item.time} — {item.title}
+                          </div>
+                          <div className="text-[11px] text-slate-400 truncate">
+                            {item.body} • {item.repeatMode === 'daily' ? 'Diário' : 'Uma vez'}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => toggleSchedule(item.id)}
+                            className={`px-2 py-1 rounded-lg text-[11px] ${
+                              item.active
+                                ? 'bg-[#00E5CC]/20 text-[#00E5CC]'
+                                : 'bg-slate-800 text-slate-400'
+                            }`}
+                          >
+                            {item.active ? 'On' : 'Off'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => deleteSchedule(item.id)}
+                            className="px-2 py-1 rounded-lg text-[11px] bg-rose-950/70 text-rose-300"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

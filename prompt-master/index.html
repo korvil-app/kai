@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kai — Prompt Masters do KORVIL</title>
+<style>body{background:radial-gradient(1000px 600px at 50% -10%,#062a4d,#030812);color:#e8f6ff;font-family:system-ui;margin:0;padding:22px;line-height:1.55}
+h1{color:#37e6ff}a{color:#8be9ff}button{font-size:16px;padding:11px 16px;margin:4px;border-radius:12px;border:1px solid #37e6ff;background:#081a33;color:#fff;cursor:pointer}
+.card{background:#061426cc;border:1px solid #37e6ff55;border-radius:16px;padding:16px;margin:14px 0}</style></head>
+<body><h1>Kai (K-A.I) — dono de todos os prompts</h1>
+<p>O Kai captura e testa prompts e ideias do dono e de qualquer pessoa (clientes, alunos) usando qualquer app/lugar do KORVIL, de cada IA e de tudo feito/adicionado — principalmente Alfa e Estruturário, as criações primárias. Cria prompts novos, evolui os existentes e cria o prompt master de cada IA; cada prompt master de IA cria os outros prompts, funções e criações daquela IA, no loop automático: K-B.D transforma em comandos/códigos multilinguagem + K-O.D → Forja cria → Ômega executa/finaliza → volta Alfa/Estruturário → clientes só com seleção do dono no Ômega.</p>
+<p>A fonte primária do <strong>Prompt Master Universal</strong> fica no Alfa, sem duplicar aqui:</p>
+<button onclick="location.href='https://korvil-app.github.io/alfa/prompt-master/'">Abrir Prompt Master Universal no Alfa</button>
+<button onclick="copiarUniversal()">Copiar prompt universal completo</button>
+<span id="estado"></span>
+<div class="card"><h2>Prompt master de cada IA</h2><ul><li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kai.md">K-A.I — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kbd.md">K-B.D — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kor.md">K-O.R — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/sistemak.md">SISTEMA K — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/ktp.md">K-TP — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kafortunado.md">K-AFORTUNADO — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kalma.md">K-ALMA — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/sok.md">S.O.K. — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/alfa.md">Alfa — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/omega.md">Ômega — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/forja.md">Forja — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kloja.md">K.L — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/komfome.md">K-OMFOME — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/konversa.md">K-ONVERSA — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/keditor.md">K-EDITOR — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/klone.md">K-LONE — prompt master</a></li>
+<li><a href="https://korvil-app.github.io/alfa/prompt-master/prompts-masters/kod.md">K-O.D — prompt master</a></li></ul></div>
+<div class="card"><h2>Loop automático</h2><p><a href="https://korvil-app.github.io/alfa/prompt-master/loop/loop.html">Rodar o loop no navegador</a> · códigos em Node, Python, HTML/JS, K-O.D e demais linguagens na pasta loop do Alfa.</p></div>
+<script>
+async function copiarUniversal(){try{const r=await fetch('https://korvil-app.github.io/alfa/prompt-master/PROMPT-MASTER-UNIVERSAL.txt');
+const t=await r.text();await navigator.clipboard.writeText(t);
+document.getElementById('estado').textContent='Copiado completo ✓';}
+catch(e){document.getElementById('estado').textContent='Sem internet para buscar no Alfa — abra a página do Alfa.';}}
+</script></body></html>

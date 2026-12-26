@@ -1,0 +1,10 @@
+{
+ "ia": "K-A.I",
+ "automacoes": [
+  {
+   "nome": "gerar 1 ideia nova por dia a partir dos projetos",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}

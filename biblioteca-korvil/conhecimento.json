@@ -1,0 +1,18 @@
+{
+  "ia": "Kai / K-A.I",
+  "nicho": "pensamento, texto e ideias",
+  "regra": "conteúdo mora só neste repositório; outras IAs só linkam",
+  "pesquisa": "pesquisar na internet e passar na hora; salvar só o importante com fonte e data",
+  "funcoes": [
+    "Chat inteligente com memória da conversa",
+    "Projetos e pastas de conversa",
+    "Canvas de texto editável",
+    "Raciocínio passo a passo",
+    "Prompt Master personalizado",
+    "Modo estudo com perguntas e quiz",
+    "Resumo e reescrita de textos",
+    "Ideias, nomes e conceitos",
+    "Planejamento de tarefas",
+    "Chamar a IA dona de cada função"
+  ]
+}
