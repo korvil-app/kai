@@ -1,0 +1,59 @@
+{
+  "ia": "Kai / K-A.I",
+  "repo": "kai",
+  "nicho": "pensamento, texto e ideias",
+  "comandos": [
+    {
+      "nome": "Chat inteligente com memória da conversa",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Projetos e pastas de conversa",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Canvas de texto editável",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Raciocínio passo a passo",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Prompt Master personalizado",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Modo estudo com perguntas e quiz",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Resumo e reescrita de textos",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Ideias, nomes e conceitos",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Planejamento de tarefas",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Chamar a IA dona de cada função",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}

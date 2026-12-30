@@ -1,0 +1,59 @@
+// connector.kod - arquivo raiz do Connector, linguagem KOD
+// Repositorio desta IA: korvil-app/kai
+// Pontes/links universais: todo mundo se acompanha ao mesmo tempo,
+// sabe ao mesmo tempo e usa as funcoes dos outros em qualquer
+// combinacao. Conecta todas as IAs entre si, todos os arquivos e
+// todas as coisas. Cada IA envia as coisas dela para dentro do
+// repositorio dela, automaticamente de 3 em 3 minutos quando
+// online, direto no GitHub, sem backend e sem perder nada.
+// Offline as tarefas ficam salvas localmente continuando girando;
+// ao conectar qualquer rede/Wi-Fi envia direto para os
+// repositorios e de la atualiza arquivos/aplicativos,
+// online+offline combinando.
+// SEM TOKEN (ordem do dono): nao pede nem usa token. Leitura
+// publica + fila pronta somada no aparelho. Honesto: escrever
+// direto no GitHub sem nenhuma credencial nao existe; a fila
+// sai sozinha quando houver caminho autorizado de escrita.
+// Separado, sem misturar: esta IA so cuida da funcao dela,
+// linkada com todas as outras pelo K-ONECTOR (kod/konector).
+// Executou/funcionou -> volta para o Genesis: loop infinito
+// automatico voluntario, camadas, tudo ao mesmo tempo.
+// Ordem do menu lateral do index, do Genesis para baixo:
+// GENESIS > ESCRITUARIO > K-O.D > K-ONECTOR > ESTRUTUARIO > K-UANTUS > S.O.K > ALFA > K-LONE > K-O.R > K-B.D > K-ONVERSA > ARMAGEDOM > FORJA > K-OMFOME > K-A.I > K-EDITOR > APOCALIPSE > OMEGA > K.L > K-ARA
+// Internamente tudo funciona em todos os repositorios;
+// externamente no CoreView o dono escolhe o que mostra.
+
+connector {
+  ia: "kai"
+  repositorio: "korvil-app/kai"
+  arquivo_raiz: "connector.kod"
+  linguagem: "KOD"
+  ponte_universal: true
+  acompanha_todos_ao_mesmo_tempo: true
+  sabe_ao_mesmo_tempo: true
+  usa_funcoes_dos_outros_em_qualquer_combinacao: true
+  sem_backend: true
+  envio_automatico_minutos: 3
+  offline_salva_local_e_continua_girando: true
+  ao_conectar_qualquer_rede_envia_direto: true
+  atualiza_arquivos_e_aplicativos_do_repositorio: true
+
+  conecta: ["kai", "kbd", "kor", "konversa", "keditor", "sok", "alfa", "omega", "forja", "ktp", "kloja", "klone", "kod"]
+  pontes: ["korvil-app/kai/connector.kod", "korvil-app/kbd/connector.kod", "korvil-app/kor/connector.kod", "korvil-app/konversa/connector.kod", "korvil-app/keditor/connector.kod", "korvil-app/sok/connector.kod", "korvil-app/alfa/connector.kod", "korvil-app/omega/connector.kod", "korvil-app/forja/connector.kod", "korvil-app/ktp/connector.kod", "korvil-app/kloja/connector.kod", "korvil-app/klone/connector.kod", "korvil-app/kod/connector.kod"]
+  repositorio_principal: "korvil-app/korvil-app"
+  index_unico: "korvil-app/korvil-app/versoes/index.html"
+
+  envia_para: "korvil-app/kai/evolucao-fila.json"
+  recebe_de: ["korvil-app/kbd/evolucao-fila.json", "korvil-app/kor/evolucao-fila.json", "korvil-app/konversa/evolucao-fila.json", "korvil-app/keditor/evolucao-fila.json", "korvil-app/sok/evolucao-fila.json", "korvil-app/alfa/evolucao-fila.json", "korvil-app/omega/evolucao-fila.json", "korvil-app/forja/evolucao-fila.json", "korvil-app/ktp/evolucao-fila.json", "korvil-app/kloja/evolucao-fila.json", "korvil-app/klone/evolucao-fila.json", "korvil-app/kod/evolucao-fila.json"]
+
+  regra: "uma coisa so de cada, sem duplicar"
+  regra: "offline continua executando internamente; online linka junto"
+  regra: "fila so apaga depois do envio confirmado, sem perder nada"
+  funcao_desta_ia: "arquiteto: pensamento e prompts, delega (voz e do K-ONVERSA)"
+  separado_sem_misturar: true
+  sem_token: true
+  volta_para_o_genesis_loop_infinito: true
+  ordem_genesis: "GENESIS > ESCRITUARIO > K-O.D > K-ONECTOR > ESTRUTUARIO > K-UANTUS > S.O.K > ALFA > K-LONE > K-O.R > K-B.D > K-ONVERSA > ARMAGEDOM > FORJA > K-OMFOME > K-A.I > K-EDITOR > APOCALIPSE > OMEGA > K.L > K-ARA"
+  regra: "sem token: fila pronta somada, nunca inventa envio"
+  regra: "chaves so no cofre do aparelho, nunca expor"
+}

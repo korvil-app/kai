@@ -1,0 +1,2772 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Programa Universal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#0b0d11; --bg2:#11141a; --panel:#151922; --panel2:#1b2029;
+        --line:#262d3a; --line2:#333c4d;
+        --ink:#eef1f6; --ink2:#a7b0c0; --ink3:#6d7789;
+        --amber:#ffb224; --amber-ink:#1a1206;
+        --teal:#3fd4c8; --red:#ff5d5d; --green:#4ade80; --violet:#a78bfa;
+        --radius:16px;
+        --shadow:0 10px 30px rgba(0,0,0,.35);
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --bg:#eef0f3; --bg2:#e6e9ee; --panel:#ffffff; --panel2:#f4f6f9;
+          --line:#d7dce4; --line2:#c2cad6;
+          --ink:#141922; --ink2:#4b5568; --ink3:#7c8698;
+          --amber:#e8930c; --amber-ink:#ffffff;
+          --teal:#0d9488; --red:#dc2626; --green:#16a34a; --violet:#7c3aed;
+          --shadow:0 10px 26px rgba(20,25,34,.10);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height:1.45;
+      }
+      .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; }
+      main{ max-width:1180px; margin:0 auto; padding:18px 16px 40px; }
+      h1,h2,h3{ margin:0; line-height:1.15; }
+      p{ margin:0; }
+      button{
+        font:inherit; font-weight:600; cursor:pointer; border:1px solid var(--line2);
+        background:var(--panel2); color:var(--ink); border-radius:12px; padding:8px 14px;
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        transition:transform .08s ease, background .15s ease, border-color .15s ease;
+      }
+      button:active{ transform:scale(.97); }
+      button.primary{ background:var(--amber); border-color:var(--amber); color:var(--amber-ink); }
+      button.teal{ background:var(--teal); border-color:var(--teal); color:#062a27; }
+      @media (prefers-color-scheme: light){ button.teal{ color:#fff; } }
+      button.danger{ background:var(--red); border-color:var(--red); color:#fff; }
+      button.ghost{ background:transparent; }
+      button:disabled{ opacity:.45; cursor:not-allowed; }
+      button.on{ background:var(--amber); border-color:var(--amber); color:var(--amber-ink); }
+      select, input[type="text"], input[type="number"]{
+        font:inherit; background:var(--panel2); color:var(--ink);
+        border:1px solid var(--line2); border-radius:12px; padding:8px 10px;
+      }
+      input[type="range"]{ accent-color:var(--amber); min-height:2.25rem; }
+      input[type="checkbox"]{ width:22px; height:22px; accent-color:var(--amber); }
+      label.chk{ display:inline-flex; align-items:center; gap:10px; padding:6px 4px; min-height:2.25rem; cursor:pointer; }
+      video{ background:#000; border-radius:12px; }
+      .hidden{ display:none !important; }
+
+      /* ---------- Hub ---------- */
+      .intro{ margin:6px 0 18px; }
+      .intro h1{ font-size:clamp(1.5rem, 4.5vw, 2.3rem); font-weight:800; letter-spacing:-.02em; }
+      .intro p{ color:var(--ink2); margin-top:6px; max-width:60ch; }
+      .universal-card{
+        display:block; width:100%; text-align:left; border-radius:20px; padding:20px;
+        background:linear-gradient(135deg, #1a1408, #0f2a28 60%, #131022);
+        border:1px solid #4a3a14; color:#f5f0e6; box-shadow:var(--shadow);
+      }
+      @media (prefers-color-scheme: light){
+        .universal-card{ background:linear-gradient(135deg,#2a1e05,#0d3330 60%,#1d1838); }
+      }
+      .universal-card .uc-top{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+      .universal-card h2{ font-size:clamp(1.3rem,3.5vw,1.8rem); font-weight:800; }
+      .universal-card p{ color:#cfd4cd; margin-top:6px; max-width:62ch; }
+      .uc-badge{ background:var(--amber); color:#1a1206; font-weight:800; font-size:.75rem; padding:4px 10px; border-radius:999px; letter-spacing:.06em; }
+      .uc-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+      .uc-chips span{ border:1px solid rgba(255,255,255,.28); color:#e8e6da; border-radius:999px; padding:5px 11px; font-size:.82rem; font-weight:600; }
+      .cat{ margin-top:28px; }
+      .cat h2{ font-size:1.05rem; font-weight:800; letter-spacing:.02em; display:flex; align-items:center; gap:10px; }
+      .cat h2::after{ content:""; flex:1; height:1px; background:var(--line); }
+      .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(158px, 1fr)); gap:12px; margin-top:14px; }
+      .tool{
+        text-align:left; align-items:flex-start; flex-direction:column; justify-content:flex-start;
+        background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+        padding:16px; min-height:132px; box-shadow:none; gap:0;
+      }
+      .tool:hover{ border-color:var(--line2); background:var(--panel2); }
+      .tool .ic{
+        width:44px; height:44px; border-radius:12px; display:grid; place-items:center;
+        background:var(--bg2); border:1px solid var(--line); color:var(--amber); margin-bottom:12px;
+      }
+      .tool .ic svg{ width:24px; height:24px; }
+      .tool b{ font-size:1rem; display:block; }
+      .tool small{ color:var(--ink2); display:block; margin-top:4px; font-weight:500; line-height:1.35; }
+      .foot{ margin-top:34px; color:var(--ink3); font-size:.85rem; }
+
+      /* ---------- Module shell ---------- */
+      .modbar{ display:flex; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+      .modbar h2{ font-size:1.35rem; font-weight:800; letter-spacing:-.01em; }
+      .modbar .sub{ color:var(--ink2); font-size:.92rem; width:100%; }
+      .backbtn{ padding:8px 14px; }
+      .panel{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+      .panel h3{ font-size:1rem; font-weight:700; margin-bottom:10px; }
+      .row{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+      .row + .row{ margin-top:12px; }
+      .stack{ display:flex; flex-direction:column; gap:12px; }
+      .grow{ flex:1 1 160px; }
+      .status{ color:var(--ink2); font-size:.92rem; }
+      .status b{ color:var(--ink); }
+      .big-read{ font-family:"IBM Plex Mono", monospace; font-weight:700; }
+      .hint{ color:var(--ink3); font-size:.85rem; }
+      .err{ color:var(--red); font-weight:600; }
+      .ok{ color:var(--green); font-weight:600; }
+
+      /* Tuner */
+      .tuner-note{ font-size:clamp(3.4rem, 14vw, 5.5rem); font-weight:800; text-align:center; line-height:1; letter-spacing:-.02em; }
+      .tuner-freq{ text-align:center; font-size:1.3rem; margin-top:4px; }
+      .gauge{ position:relative; height:54px; margin:18px auto 4px; max-width:520px; }
+      .gauge .track{ position:absolute; left:0; right:0; top:24px; height:6px; border-radius:3px; background:var(--line); }
+      .gauge .zone{ position:absolute; top:24px; height:6px; left:44%; width:12%; background:var(--green); border-radius:3px; opacity:.55; }
+      .gauge .needle{ position:absolute; top:6px; width:4px; height:42px; border-radius:2px; background:var(--amber); left:50%; margin-left:-2px; transition:left .07s linear; }
+      .gauge .lbl{ position:absolute; top:36px; font-size:.72rem; color:var(--ink3); transform:translateX(-50%); }
+      .cents{ text-align:center; font-size:1.05rem; margin-top:8px; }
+      .srcbadge{ display:inline-block; padding:5px 12px; border-radius:999px; border:1px solid var(--line2); font-weight:700; font-size:.85rem; }
+      .strings{ display:grid; grid-template-columns:repeat(auto-fit,minmax(86px,1fr)); gap:8px; }
+
+      /* Metronome */
+      .bpm-big{ font-size:clamp(3rem,12vw,4.6rem); text-align:center; }
+      .beatdots{ display:flex; gap:10px; justify-content:center; margin:12px 0; }
+      .beatdots i{ width:18px; height:18px; border-radius:50%; background:var(--line2); display:block; }
+      .beatdots i.hit{ background:var(--amber); transform:scale(1.25); }
+      .beatdots i.accent{ border:2px solid var(--amber); }
+
+      /* Beats */
+      .seq{ overflow-x:auto; padding-bottom:6px; }
+      .seq-grid{ display:grid; gap:6px; min-width:560px; }
+      .seq-row{ display:grid; grid-template-columns:76px repeat(16, 1fr); gap:6px; align-items:center; }
+      .seq-row .rname{ font-weight:700; font-size:.85rem; color:var(--ink2); }
+      .step{ height:38px; border-radius:9px; border:1px solid var(--line); background:var(--panel2); padding:0; min-height:38px; }
+      .step.grp{ border-color:var(--line2); }
+      .step.sel{ background:var(--amber); border-color:var(--amber); }
+      .step.playing{ outline:2px solid var(--teal); outline-offset:1px; }
+      .seq-mini .seq-row{ grid-template-columns:58px repeat(8, 1fr); }
+      .seq-mini .seq-grid{ min-width:0; }
+      .seq-mini .step{ height:30px; min-height:30px; border-radius:7px; }
+
+      /* Piano */
+      .piano{ position:relative; display:flex; user-select:none; touch-action:none; height:190px; max-width:640px; margin:0 auto; }
+      .wkey{ flex:1; background:linear-gradient(#fdfdfd,#e8e8e8); border:1px solid #b9bec7; border-radius:0 0 8px 8px; position:relative; cursor:pointer; padding:0; min-height:0; }
+      .wkey small{ position:absolute; bottom:8px; left:0; right:0; text-align:center; color:#5a6270; font-weight:700; font-size:.75rem; }
+      .wkey.press{ background:linear-gradient(#ffe1a1,#ffc85e); }
+      .bkey{ position:absolute; top:0; width:9%; max-width:44px; height:58%; background:linear-gradient(#3a3f47,#101216); border:1px solid #000; border-radius:0 0 6px 6px; z-index:2; cursor:pointer; padding:0; min-height:0; transform:translateX(-50%); }
+      .bkey.press{ background:linear-gradient(#8a6a1f,#5c430c); }
+
+      /* Tracks / lists */
+      .track{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+      .track audio{ flex:1 1 200px; height:40px; }
+      .track .tname{ font-weight:700; }
+      .dl-list{ display:flex; flex-direction:column; gap:8px; }
+      .dl-list a{ color:var(--teal); font-weight:600; padding:10px 4px; min-height:2.25rem; display:inline-flex; align-items:center; }
+
+      /* Cameras */
+      .camgrid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+      .camtile{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:10px; }
+      .camtile video{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+      .camtile .cap{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px; flex-wrap:wrap; }
+      .camtile .cap b{ font-size:.9rem; }
+      .stage{ position:relative; }
+      .stage video{ width:100%; max-height:62vh; display:block; }
+      .captions-overlay{
+        position:absolute; left:0; right:0; bottom:0; padding:14px;
+        background:linear-gradient(transparent, rgba(0,0,0,.78)); color:#fff;
+        font-size:clamp(1.05rem, 3.4vw, 1.5rem); font-weight:700; text-align:center;
+        border-radius:0 0 12px 12px; min-height:3.2em; display:flex; align-items:flex-end; justify-content:center;
+      }
+      .motionbar{ height:16px; background:var(--bg2); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+      .motionbar i{ display:block; height:100%; width:0%; background:var(--teal); transition:width .1s linear; }
+      .motionbar i.hot{ background:var(--red); }
+      .gallery{ display:grid; grid-template-columns:repeat(auto-fill, minmax(120px,1fr)); gap:10px; }
+      .gallery figure{ margin:0; }
+      .gallery img{ width:100%; border-radius:10px; display:block; aspect-ratio:4/3; object-fit:cover; }
+      .gallery figcaption{ font-size:.75rem; color:var(--ink3); margin-top:4px; }
+      canvas.wave{ width:100%; height:130px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; display:block; }
+      .pred{ display:flex; justify-content:space-between; gap:10px; padding:9px 12px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; }
+      .thumb-strip{ display:flex; gap:8px; flex-wrap:wrap; }
+      .thumb-strip img{ width:74px; height:52px; object-fit:cover; border-radius:8px; border:1px solid var(--line2); }
+
+      /* Universal dashboard */
+      .udash{ display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:12px; }
+      .upanel{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:14px; }
+      .upanel h3{ font-size:.95rem; font-weight:800; display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+      .upanel h3 .dot{ width:9px; height:9px; border-radius:50%; background:var(--ink3); }
+      .upanel h3 .dot.live{ background:var(--green); box-shadow:0 0 0 4px rgba(74,222,128,.18); }
+      .upanel video{ width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+      .u-note{ font-size:2.6rem; font-weight:800; text-align:center; line-height:1; }
+      .u-freq{ text-align:center; margin-top:2px; }
+      @media (max-width:560px){
+        .grid{ grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); }
+        .tool{ min-height:120px; padding:13px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <!-- ================= HUB ================= -->
+      <div id="view-hub">
+        <div class="intro">
+          <h1>Tudo de som, câmera e vídeo. Num programa só.</h1>
+          <p>Cada ferramenta funciona sozinha, no seu próprio módulo. E no <b>Modo Universal</b> elas rodam todas juntas, ao mesmo tempo, na mesma tela.</p>
+        </div>
+
+        <button class="universal-card" data-go="universal">
+          <div class="uc-top">
+            <span class="uc-badge">MODO UNIVERSAL</span>
+            <h2>Tudo junto, de uma vez</h2>
+          </div>
+          <p>Câmera com filtro, scanner, detector de movimento, afinador, BPM do ambiente, metrônomo, batida, teclado, acordes, gravador com efeitos de voz, legendas ao vivo, karaokê e editor — tudo simultâneo, compartilhando o mesmo microfone e a mesma câmera.</p>
+          <div class="uc-chips">
+            <span>Câmera + filtro</span><span>Scanner</span><span>Movimento</span><span>Afinador</span><span>BPM do ambiente</span><span>Metrônomo</span><span>Batidas</span><span>Teclado</span><span>Acordes</span><span>Gravador + efeitos</span><span>Legendas</span><span>Karaokê</span><span>Editor rápido</span>
+          </div>
+        </button>
+
+        <section class="cat">
+          <h2>Som e afinação</h2>
+          <div class="grid">
+            <button class="tool" data-go="afinador"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v10"/><path d="M8 7a4 4 0 0 0 8 0"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></span><span><b>Afinador Universal</b><small>Qualquer som, voz ou instrumento: nota, Hz e desvio em tempo real.</small></span></button>
+            <button class="tool" data-go="editor-audio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2l2-7 3 14 3-10 2 3h6"/></svg></span><span><b>Editor de Áudio</b><small>Corta, ajusta o volume, normaliza e exporta em WAV.</small></span></button>
+            <button class="tool" data-go="voz"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></span><span><b>Conversor de Voz</b><small>Grave e ouça grave, agudo, robô, eco ou ao contrário.</small></span></button>
+            <button class="tool" data-go="karaoke"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M11 18V5l10-2v13"/></svg></span><span><b>Karaokê</b><small>Tira a voz do centro da música pra você cantar por cima.</small></span></button>
+            <button class="tool" data-go="limpeza"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l2-6 3 12 3-9 2 3h5"/><path d="M18 4l4 4M22 4l-4 4" stroke="var(--red)"/></svg></span><span><b>Limpeza de Áudio</b><small>Reduz ruído de fundo e eco de gravações e arquivos.</small></span></button>
+          </div>
+        </section>
+
+        <section class="cat">
+          <h2>Ritmo e sincronização</h2>
+          <div class="grid">
+            <button class="tool" data-go="metronomo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3h6l2 18H7L9 3z"/><path d="M12 21L17 8"/><circle cx="17" cy="8" r="1.6"/></svg></span><span><b>Metrônomo</b><small>BPM, compasso, acento e tap tempo com clique preciso.</small></span></button>
+            <button class="tool" data-go="bpm"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-3M8 17V7M12 19V5M16 17V7M20 14v-3"/></svg></span><span><b>Detector de BPM</b><small>Ouve a música pelo microfone e descobre o ritmo sozinho.</small></span></button>
+            <button class="tool" data-go="cameras"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="12" height="12" rx="2"/><path d="M14 10l8-3v10l-8-3"/></svg></span><span><b>Multi Câmeras</b><small>Várias câmeras juntas na mesma tela, gravando sincronizadas.</small></span></button>
+            <button class="tool" data-go="sincronizador"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="M18 9a4 4 0 0 1 0 6M20.5 6.5a8 8 0 0 1 0 11"/></svg></span><span><b>Sincronizador Áudio × Vídeo</b><small>Casa o som com a imagem: ajuste o atraso até ficar perfeito.</small></span></button>
+          </div>
+        </section>
+
+        <section class="cat">
+          <h2>Criação musical</h2>
+          <div class="grid">
+            <button class="tool" data-go="batidas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="17" y="4" width="4" height="4" rx="1"/><rect x="3" y="11" width="4" height="4" rx="1"/><rect x="10" y="11" width="4" height="4" rx="1"/><rect x="17" y="11" width="4" height="4" rx="1"/><rect x="3" y="18" width="4" height="4" rx="1"/><rect x="10" y="18" width="4" height="4" rx="1"/><rect x="17" y="18" width="4" height="4" rx="1"/></svg></span><span><b>Criador de Batidas</b><small>Sequenciador de 16 passos: bumbo, caixa, chimbal e palmas.</small></span></button>
+            <button class="tool" data-go="teclado"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v7M12 6v7M17 6v7"/></svg></span><span><b>Sintetizador</b><small>Teclado virtual com 4 formas de onda e controle de oitava.</small></span></button>
+            <button class="tool" data-go="acordes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="17" r="3"/><path d="M10 17V4l11-2v12"/><circle cx="18" cy="14" r="3"/></svg></span><span><b>Acordes e Melodia</b><small>Gera progressões de acordes e melodias em qualquer tom.</small></span></button>
+            <button class="tool" data-go="gravador"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/></svg></span><span><b>Gravador Multipista</b><small>Grave várias faixas, misture os volumes e baixe o mix em WAV.</small></span></button>
+          </div>
+        </section>
+
+        <section class="cat">
+          <h2>Câmeras e visão</h2>
+          <div class="grid">
+            <button class="tool" data-go="scanner"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M3 12h18"/></svg></span><span><b>Scanner</b><small>Aponta a câmera: identifica objetos com IA e lê QR Code.</small></span></button>
+            <button class="tool" data-go="movimento"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span><span><b>Detector de Movimento</b><small>Vigia a câmera, apita e fotografa quando algo se mexe.</small></span></button>
+            <button class="tool" data-go="estudio"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-3v10l-7-3"/></svg></span><span><b>Estúdio de Câmera</b><small>Filtros ao vivo, foto, vídeo e replay em câmera lenta ou rápida.</small></span></button>
+            <button class="tool" data-go="legendas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 12h4M6 15.5h7M14 12h4M16 15.5h2"/></svg></span><span><b>Legendas ao Vivo</b><small>Sua fala vira legenda na tela, em tempo real, sobre a câmera.</small></span></button>
+            <button class="tool" data-go="gestos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 12V6a1.5 1.5 0 0 1 3 0V5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 3 12.5V11a1.5 1.5 0 0 1 3 0"/></svg></span><span><b>Gestos da Mão</b><small>A câmera lê sua mão: conta os dedos e reconhece gestos ao vivo.</small></span></button>
+          </div>
+        </section>
+
+        <section class="cat">
+          <h2>Vídeo</h2>
+          <div class="grid">
+            <button class="tool" data-go="editor-video"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M2 15h20M7 4v16M17 4v16"/></svg></span><span><b>Editor de Vídeo</b><small>Estilo K-EDITOR: corta, junta dois vídeos, põe texto e música.</small></span></button>
+            <button class="tool" data-go="video-fotos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></span><span><b>Vídeo com Fotos</b><small>Junta suas fotos com música e gera um vídeo pronto pra baixar.</small></span></button>
+          </div>
+        </section>
+
+        <p class="foot">Microfone e câmera são usados só no seu aparelho, na hora — nada é enviado pra nenhum servidor.</p>
+      </div>
+
+      <!-- ================= AFINADOR ================= -->
+      <section id="view-afinador" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Afinador Universal</h2>
+          <p class="sub">Qualquer som: voz, instrumento ou ambiente. Ligue o microfone e toque/cante perto do aparelho.</p></div>
+        <div class="panel">
+          <div class="tuner-note" id="tn-note">—</div>
+          <div class="tuner-freq big-read" id="tn-freq">0.0 Hz</div>
+          <div class="gauge"><div class="track"></div><div class="zone"></div><div class="needle" id="tn-needle"></div>
+            <span class="lbl" style="left:0%">-50</span><span class="lbl" style="left:50%">afinado</span><span class="lbl" style="left:100%">+50</span></div>
+          <div class="cents big-read" id="tn-cents">aguardando som…</div>
+          <div style="text-align:center;margin-top:10px"><span class="srcbadge" id="tn-src">Tipo de som: —</span></div>
+          <div class="row" style="justify-content:center;margin-top:16px">
+            <button class="primary" id="tn-toggle">Ligar o microfone</button>
+          </div>
+          <p class="status" id="tn-status" style="text-align:center;margin-top:10px"></p>
+        </div>
+        <div class="panel">
+          <h3>Lá de referência (A4)</h3>
+          <div class="row"><input type="range" id="tn-ref" min="415" max="466" step="1" value="440" class="grow" />
+          <span class="big-read" id="tn-refval">440 Hz</span></div>
+          <h3 style="margin-top:16px">Cordas do violão / guitarra — toque pra comparar</h3>
+          <div class="strings" id="tn-strings"></div>
+        </div>
+      </section>
+
+      <!-- ================= METRÔNOMO ================= -->
+      <section id="view-metronomo" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Metrônomo</h2>
+          <p class="sub">Clique preciso gerado por áudio, com acento no primeiro tempo e tap tempo.</p></div>
+        <div class="panel">
+          <div class="bpm-big big-read"><span id="mt-bpm">100</span> <span style="font-size:1.2rem;color:var(--ink2)">BPM</span></div>
+          <div class="beatdots" id="mt-dots"></div>
+          <div class="row"><input type="range" id="mt-slider" min="30" max="240" value="100" class="grow" /></div>
+          <div class="row">
+            <button id="mt-minus">−1</button><button id="mt-plus">+1</button>
+            <button id="mt-tap" class="grow">TAP — bata aqui no ritmo</button>
+          </div>
+          <div class="row">
+            <label class="grow">Compasso
+              <select id="mt-beats" style="width:100%">
+                <option value="2">2 tempos</option><option value="3">3 tempos</option>
+                <option value="4" selected>4 tempos</option><option value="5">5 tempos</option><option value="6">6 tempos</option>
+              </select></label>
+            <label class="grow">Volume <input type="range" id="mt-vol" min="0" max="100" value="70" style="width:100%" /></label>
+          </div>
+          <div class="row"><button class="primary grow" id="mt-toggle">Iniciar</button></div>
+          <div class="row">
+            <button data-bpm="60">60</button><button data-bpm="80">80</button><button data-bpm="100">100</button>
+            <button data-bpm="120">120</button><button data-bpm="140">140</button><button data-bpm="180">180</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DETECTOR DE BPM ================= -->
+      <section id="view-bpm" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Detector de BPM</h2>
+          <p class="sub">Toque uma música perto do aparelho: ele ouve as batidas e calcula o ritmo. Funciona melhor com batida marcada (bateria, eletrônica, funk).</p></div>
+        <div class="panel">
+          <div class="bpm-big big-read"><span id="bp-val">—</span> <span style="font-size:1.2rem;color:var(--ink2)">BPM</span></div>
+          <div class="motionbar"><i id="bp-energy"></i></div>
+          <p class="status" id="bp-status" style="margin-top:10px">Parado. Toque em ouvir e deixe a música tocar por alguns segundos.</p>
+          <p class="status">Batidas detectadas: <b id="bp-count">0</b> · Confiança: <b id="bp-conf">—</b></p>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="bp-toggle">Ouvir a música</button>
+            <button id="bp-reset">Zerar</button>
+          </div>
+          <div class="row"><label class="grow">Sensibilidade <input type="range" id="bp-sens" min="1" max="10" value="5" style="width:100%" /></label></div>
+        </div>
+      </section>
+
+      <!-- ================= BATIDAS ================= -->
+      <section id="view-batidas" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Criador de Batidas</h2>
+          <p class="sub">Toque nas casas pra montar o ritmo. Os sons são sintetizados na hora — bumbo, caixa, chimbal e palmas de verdade.</p></div>
+        <div class="panel">
+          <div class="seq"><div class="seq-grid" id="bt-grid"></div></div>
+          <div class="row" style="margin-top:14px">
+            <button class="primary" id="bt-toggle">Tocar</button>
+            <button id="bt-clear">Limpar</button>
+            <button id="bt-random">Aleatório</button>
+            <label>BPM <span class="big-read" id="bt-bpmval">110</span></label>
+            <input type="range" id="bt-bpm" min="50" max="180" value="110" class="grow" />
+          </div>
+          <div class="row">
+            <span class="status">Prontos:</span>
+            <button data-preset="rock">Rock</button><button data-preset="funk">Funk</button>
+            <button data-preset="house">House</button><button data-preset="trap">Trap</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TECLADO / SINTETIZADOR ================= -->
+      <section id="view-teclado" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Sintetizador</h2>
+          <p class="sub">Toque nas teclas (ou use as teclas A–K do computador). Troque a forma de onda pra mudar o timbre.</p></div>
+        <div class="panel">
+          <div class="row">
+            <label class="grow">Forma de onda
+              <select id="sy-wave" style="width:100%">
+                <option value="triangle" selected>Triângulo (suave)</option>
+                <option value="sine">Senoide (pura)</option>
+                <option value="square">Quadrada (retrô)</option>
+                <option value="sawtooth">Serra (áspera)</option>
+              </select></label>
+            <label class="grow">Volume <input type="range" id="sy-vol" min="0" max="100" value="60" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button id="sy-octdown">Oitava −</button>
+            <span class="big-read" id="sy-octlabel">Oitava 4</span>
+            <button id="sy-octup">Oitava +</button>
+            <span class="status">Última nota: <b id="sy-last">—</b></span>
+          </div>
+          <div class="piano" id="sy-piano" style="margin-top:8px"></div>
+        </div>
+      </section>
+
+      <!-- ================= ACORDES E MELODIA ================= -->
+      <section id="view-acordes" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Gerador de Acordes e Melodia</h2>
+          <p class="sub">Escolha o tom, gere uma progressão que funciona e uma melodia por cima. Toque tudo com um botão.</p></div>
+        <div class="panel">
+          <div class="row">
+            <label class="grow">Tom
+              <select id="ac-key" style="width:100%"></select></label>
+            <label class="grow">Modo
+              <select id="ac-mode" style="width:100%">
+                <option value="major" selected>Maior (alegre)</option><option value="minor">Menor (melancólico)</option>
+              </select></label>
+            <label class="grow">Andamento <span class="big-read" id="ac-bpmval">92</span> BPM
+              <input type="range" id="ac-bpm" min="50" max="160" value="92" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="ac-gen">Gerar progressão + melodia</button>
+            <button class="teal" id="ac-play" disabled>Tocar tudo</button>
+            <button id="ac-playchords" disabled>Só os acordes</button>
+          </div>
+          <h3 style="margin-top:16px">Progressão</h3>
+          <div class="row" id="ac-chords"><span class="status">Nada gerado ainda.</span></div>
+          <h3 style="margin-top:14px">Melodia</h3>
+          <p class="big-read" id="ac-melody" style="font-size:1.02rem;line-height:1.7">—</p>
+        </div>
+      </section>
+
+      <!-- ================= GRAVADOR MULTIPISTA ================= -->
+      <section id="view-gravador" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Gravador Multipista</h2>
+          <p class="sub">Grave uma faixa, depois outra por cima ouvindo a primeira. Ajuste o volume de cada uma e baixe o mix pronto em WAV.</p></div>
+        <div class="panel">
+          <div class="row">
+            <button class="danger" id="gr-rec">● Gravar faixa</button>
+            <button id="gr-playall" disabled>Tocar tudo junto</button>
+            <button id="gr-stopall" disabled>Parar</button>
+            <button class="teal" id="gr-mix" disabled>Baixar mix (WAV)</button>
+          </div>
+          <p class="status" id="gr-status" style="margin-top:10px">Nenhuma faixa ainda. Grave a primeira: voz, instrumento, o que for.</p>
+          <div class="stack" id="gr-tracks" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- ================= EDITOR DE ÁUDIO ================= -->
+      <section id="view-editor-audio" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Editor de Áudio</h2>
+          <p class="sub">Abra um arquivo de áudio, corte o trecho que interessa, ajuste o volume e exporte em WAV.</p></div>
+        <div class="panel">
+          <div class="row"><input type="file" id="ea-file" accept="audio/*" class="grow" /></div>
+          <canvas class="wave" id="ea-wave" width="900" height="130" style="margin-top:12px"></canvas>
+          <p class="status" id="ea-info" style="margin-top:8px">Nenhum arquivo carregado.</p>
+          <div class="row">
+            <label class="grow">Início (s) <input type="number" id="ea-start" min="0" step="0.1" value="0" style="width:100%" /></label>
+            <label class="grow">Fim (s) <input type="number" id="ea-end" min="0" step="0.1" value="0" style="width:100%" /></label>
+            <label class="grow">Volume <input type="range" id="ea-vol" min="0" max="200" value="100" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="ea-play" disabled>Ouvir o trecho</button>
+            <button id="ea-normalize" disabled>Normalizar volume</button>
+            <button class="teal" id="ea-export" disabled>Exportar WAV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CONVERSOR DE VOZ ================= -->
+      <section id="view-voz" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Conversor de Voz</h2>
+          <p class="sub">Grave sua voz e transforme: grave, aguda, robô, eco, monstro ou ao contrário. Baixe o resultado em WAV.</p></div>
+        <div class="panel">
+          <div class="row">
+            <button class="danger" id="vz-rec">● Gravar</button>
+            <span class="status" id="vz-status">Nada gravado ainda.</span>
+          </div>
+          <div class="row" id="vz-fx">
+            <button data-fx="normal">Normal</button><button data-fx="grave">Grave</button>
+            <button data-fx="agudo">Agudo</button><button data-fx="monstro">Monstro</button>
+            <button data-fx="robo">Robô</button><button data-fx="eco">Eco</button>
+            <button data-fx="reverso">Ao contrário</button>
+          </div>
+          <div class="row"><button class="teal" id="vz-dl" disabled>Baixar efeito atual (WAV)</button></div>
+          <p class="hint">Toque num efeito pra ouvir na hora. O download sai com o último efeito escolhido.</p>
+        </div>
+      </section>
+
+      <!-- ================= KARAOKÊ ================= -->
+      <section id="view-karaoke" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Karaokê — Tirar a Voz</h2>
+          <p class="sub">Carregue uma música: ele cancela a voz que fica no centro da mixagem estéreo e deixa a base pra você cantar. Funciona melhor em gravações de estúdio.</p></div>
+        <div class="panel">
+          <div class="row"><input type="file" id="kk-file" accept="audio/*" class="grow" /></div>
+          <p class="status" id="kk-info" style="margin-top:8px">Nenhuma música carregada.</p>
+          <div class="row">
+            <button class="primary" id="kk-playorig" disabled>Ouvir original</button>
+            <button class="teal" id="kk-playkara" disabled>Ouvir sem a voz</button>
+            <button id="kk-stop" disabled>Parar</button>
+            <button id="kk-dl" disabled>Baixar versão karaokê (WAV)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= MULTI CÂMERAS ================= -->
+      <section id="view-cameras" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Multi Câmeras</h2>
+          <p class="sub">Todas as câmeras do aparelho juntas na mesma tela. Marque as que quer abrir e grave todas sincronizadas — um botão começa e para todas ao mesmo tempo.</p></div>
+        <div class="panel">
+          <div class="row"><button class="primary" id="mc-scan">Procurar câmeras</button>
+          <span class="status" id="mc-status">Toque em procurar pra listar as câmeras deste aparelho.</span></div>
+          <div class="stack" id="mc-list" style="margin-top:10px"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="teal" id="mc-open" disabled>Abrir selecionadas</button>
+            <button class="danger" id="mc-rec" disabled>● Gravar todas</button>
+            <button id="mc-close" disabled>Fechar câmeras</button>
+          </div>
+        </div>
+        <div class="camgrid" id="mc-grid"></div>
+        <div class="panel hidden" id="mc-dlpanel"><h3>Gravações</h3><div class="dl-list" id="mc-dls"></div></div>
+      </section>
+
+      <!-- ================= SCANNER ================= -->
+      <section id="view-scanner" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Scanner</h2>
+          <p class="sub">Aponte a câmera pra qualquer coisa: a IA identifica o objeto, e o modo QR lê códigos na hora.</p></div>
+        <div class="panel">
+          <div class="stage"><video id="sc-video" playsinline muted></video></div>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="sc-toggle">Ligar a câmera</button>
+            <button class="teal" id="sc-id" disabled>Identificar o que é</button>
+            <button id="sc-qr" disabled>Ler QR Code</button>
+          </div>
+          <p class="status" id="sc-status" style="margin-top:10px">Câmera desligada.</p>
+          <div class="stack" id="sc-results" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- ================= DETECTOR DE MOVIMENTO ================= -->
+      <section id="view-movimento" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Detector de Movimento</h2>
+          <p class="sub">Deixe a câmera vigiando: quando algo se mexer, ele avisa, apita (se quiser) e tira foto do momento.</p></div>
+        <div class="panel">
+          <div class="stage"><video id="mv-video" playsinline muted></video></div>
+          <div style="margin-top:12px"><div class="motionbar"><i id="mv-bar"></i></div></div>
+          <p class="status" id="mv-status" style="margin-top:8px">Câmera desligada.</p>
+          <div class="row" style="margin-top:10px">
+            <button class="primary" id="mv-toggle">Ligar a câmera</button>
+            <label class="grow">Sensibilidade <input type="range" id="mv-sens" min="2" max="40" value="12" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <label class="chk"><input type="checkbox" id="mv-beep" checked /> Apitar ao detectar</label>
+            <label class="chk"><input type="checkbox" id="mv-photo" checked /> Fotografar ao detectar</label>
+          </div>
+          <h3 style="margin-top:14px">Capturas</h3>
+          <div class="gallery" id="mv-gallery"><p class="hint">Nenhuma captura ainda.</p></div>
+        </div>
+      </section>
+
+      <!-- ================= ESTÚDIO DE CÂMERA ================= -->
+      <section id="view-estudio" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Estúdio de Câmera</h2>
+          <p class="sub">Filtros ao vivo, foto com um toque e gravação de vídeo. Depois da gravação, reveja em câmera lenta ou rápida.</p></div>
+        <div class="panel">
+          <div class="stage"><video id="es-video" playsinline muted></video></div>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="es-toggle">Ligar a câmera</button>
+            <label class="grow">Filtro
+              <select id="es-filter" style="width:100%">
+                <option value="none">Normal</option><option value="grayscale(1)">Preto e branco</option>
+                <option value="sepia(.8)">Sépia</option><option value="contrast(1.5) saturate(1.4)">Vivo</option>
+                <option value="hue-rotate(90deg)">Psicodélico</option><option value="invert(1)">Negativo</option>
+                <option value="brightness(1.5)">Claro</option><option value="brightness(.6) contrast(1.3)">Noturno</option>
+              </select></label>
+            <button id="es-flip" disabled>Trocar câmera</button>
+          </div>
+          <div class="row">
+            <button class="teal" id="es-photo" disabled>Tirar foto</button>
+            <button class="danger" id="es-rec" disabled>● Gravar vídeo</button>
+          </div>
+          <div id="es-result" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- ================= LEGENDAS AO VIVO ================= -->
+      <section id="view-legendas" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Legendas ao Vivo</h2>
+          <p class="sub">Fale e sua voz vira legenda na tela, sobre a imagem da câmera, em tempo real (português do Brasil).</p></div>
+        <div class="panel">
+          <div class="stage">
+            <video id="lg-video" playsinline muted></video>
+            <div class="captions-overlay"><span id="lg-cap">…</span></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="lg-toggle">Começar (câmera + legenda)</button>
+            <button id="lg-copy" disabled>Copiar transcrição</button>
+          </div>
+          <p class="status" id="lg-status" style="margin-top:10px">Parado.</p>
+          <h3 style="margin-top:14px">Transcrição completa</h3>
+          <p id="lg-full" class="status" style="white-space:pre-wrap">—</p>
+        </div>
+      </section>
+
+      <!-- ================= VÍDEO COM FOTOS ================= -->
+      <section id="view-video-fotos" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Criador de Vídeo com Fotos</h2>
+          <p class="sub">Escolha as fotos, o tempo de cada uma e uma música de fundo: ele monta o vídeo com transições suaves e você baixa pronto.</p></div>
+        <div class="panel">
+          <div class="row"><label class="grow">Fotos <input type="file" id="vf-photos" accept="image/*" multiple style="width:100%" /></label></div>
+          <div class="thumb-strip" id="vf-thumbs" style="margin-top:10px"></div>
+          <div class="row" style="margin-top:12px">
+            <label class="grow">Música de fundo (opcional) <input type="file" id="vf-music" accept="audio/*" style="width:100%" /></label>
+            <label>Segundos por foto
+              <select id="vf-dur"><option value="2">2s</option><option value="3" selected>3s</option><option value="4">4s</option><option value="5">5s</option></select></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="vf-gen" disabled>Gerar vídeo</button>
+            <span class="status" id="vf-status">Escolha pelo menos 2 fotos.</span>
+          </div>
+          <div id="vf-result" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- ================= LIMPEZA DE ÁUDIO ================= -->
+      <section id="view-limpeza" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Limpeza de Áudio</h2>
+          <p class="sub">Reduz o ruído de fundo (ventilador, chiado, zumbido) e o eco de sala em gravações e arquivos de áudio. Ajuste a força e compare antes/depois.</p></div>
+        <div class="panel">
+          <div class="row"><input type="file" id="lz-file" accept="audio/*" class="grow" /></div>
+          <p class="status" id="lz-info" style="margin-top:8px">Nenhum arquivo carregado.</p>
+          <div class="row">
+            <label class="grow">Redução de ruído <input type="range" id="lz-noise" min="0" max="100" value="60" style="width:100%" /></label>
+            <label class="grow">Redução de eco <input type="range" id="lz-echo" min="0" max="100" value="40" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="lz-process" disabled>Limpar o áudio</button>
+            <button id="lz-playorig" disabled>Ouvir original</button>
+            <button id="lz-playclean" disabled>Ouvir limpo</button>
+            <button id="lz-stop" disabled>Parar</button>
+            <button class="teal" id="lz-dl" disabled>Baixar limpo (WAV)</button>
+          </div>
+          <p class="hint">Como funciona: ele mede o nível do ruído nos trechos quietos e abaixa tudo que está perto desse nível (porta de ruído), corta os graves de zumbido e subtrai o reflexo atrasado que forma o eco.</p>
+        </div>
+      </section>
+
+      <!-- ================= SINCRONIZADOR ÁUDIO × VÍDEO ================= -->
+      <section id="view-sincronizador" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Sincronizador Áudio × Vídeo</h2>
+          <p class="sub">Carregue um vídeo e um áudio gravados separados (ex.: vídeo da câmera + áudio do celular) e ajuste o atraso até som e imagem casarem perfeitamente.</p></div>
+        <div class="panel">
+          <div class="row">
+            <label class="grow">Vídeo <input type="file" id="sv-video-file" accept="video/*" style="width:100%" /></label>
+            <label class="grow">Áudio <input type="file" id="sv-audio-file" accept="audio/*" style="width:100%" /></label>
+          </div>
+          <div class="stage" style="margin-top:12px"><video id="sv-video" playsinline></video></div>
+          <audio id="sv-audio"></audio>
+          <div class="row" style="margin-top:12px">
+            <button class="primary" id="sv-play" disabled>Tocar junto</button>
+            <button id="sv-mute-video" disabled>Usar som do vídeo: não</button>
+            <span class="status" id="sv-status">Carregue os dois arquivos.</span>
+          </div>
+          <div class="row">
+            <label class="grow">Atraso do áudio: <b class="big-read" id="sv-offval">0 ms</b>
+              <input type="range" id="sv-offset" min="-2000" max="2000" step="10" value="0" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button data-off="-100">−100ms</button><button data-off="-10">−10ms</button>
+            <button data-off="10">+10ms</button><button data-off="100">+100ms</button>
+            <span class="hint">Positivo = áudio começa depois. Negativo = áudio adiantado. Ele corrige a deriva sozinho durante a reprodução.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GESTOS DA MÃO ================= -->
+      <section id="view-gestos" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Detector de Gestos da Mão</h2>
+          <p class="sub">A IA acompanha 21 pontos da sua mão em tempo real: conta quantos dedos estão levantados e reconhece gestos como palma aberta, punho fechado, joinha, sinal de paz e apontar.</p></div>
+        <div class="panel">
+          <div class="stage">
+            <video id="gs-video" playsinline muted></video>
+            <canvas id="gs-canvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+          </div>
+          <div style="text-align:center;margin-top:14px">
+            <div style="font-size:2rem;font-weight:800" id="gs-gesture">—</div>
+            <p class="status">Dedos levantados: <b class="big-read" id="gs-fingers">—</b> · Mão: <b id="gs-hand">—</b></p>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:10px">
+            <button class="primary" id="gs-toggle">Ligar a câmera</button>
+          </div>
+          <p class="status" id="gs-status" style="text-align:center;margin-top:8px">Câmera desligada. Na primeira vez, a IA da mão carrega pela internet.</p>
+        </div>
+      </section>
+
+      <!-- ================= EDITOR DE VÍDEO ================= -->
+      <section id="view-editor-video" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Editor de Vídeo</h2>
+          <p class="sub">Estilo K-EDITOR: carregue um ou dois vídeos pra juntar, corte o trecho, escreva um texto por cima e troque a trilha por uma música. Depois exporte o vídeo pronto.</p></div>
+        <div class="panel">
+          <div class="row">
+            <label class="grow">Vídeo 1 <input type="file" id="ev-v1" accept="video/*" style="width:100%" /></label>
+            <label class="grow">Vídeo 2 (opcional, entra depois) <input type="file" id="ev-v2" accept="video/*" style="width:100%" /></label>
+          </div>
+          <div class="stage" style="margin-top:12px"><video id="ev-preview" playsinline controls></video></div>
+          <p class="status" id="ev-info" style="margin-top:8px">Nenhum vídeo carregado.</p>
+          <div class="row">
+            <label class="grow">Cortar do vídeo 1 — início (s) <input type="number" id="ev-start" min="0" step="0.1" value="0" style="width:100%" /></label>
+            <label class="grow">Fim (s) <input type="number" id="ev-end" min="0" step="0.1" value="0" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <label class="grow">Texto por cima do vídeo <input type="text" id="ev-text" placeholder="Ex.: Meu vídeo novo" style="width:100%" /></label>
+            <label>Posição
+              <select id="ev-pos"><option value="bottom">Embaixo</option><option value="top">Em cima</option><option value="center">No meio</option></select></label>
+          </div>
+          <div class="row">
+            <label class="grow">Música de fundo (substitui o som original) <input type="file" id="ev-music" accept="audio/*" style="width:100%" /></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="ev-export" disabled>Exportar vídeo editado</button>
+            <span class="status" id="ev-status"></span>
+          </div>
+          <div id="ev-result" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- ================= MODO UNIVERSAL ================= -->
+      <section id="view-universal" class="hidden">
+        <div class="modbar"><button class="backbtn" data-go="hub">← Voltar</button><h2>Modo Universal</h2>
+          <p class="sub">Todas as ferramentas rodando juntas, ao mesmo tempo, nesta tela: um único microfone e uma única câmera alimentam tudo de uma vez — câmera com filtro, scanner, movimento, afinador, BPM, metrônomo, batidas, teclado, acordes, gravador com efeitos, legendas, karaokê e editor rápido.</p></div>
+        <div class="row" style="margin-bottom:14px">
+          <button class="primary" id="u-toggle" style="font-size:1.05rem;padding:12px 22px">Ativar tudo</button>
+          <span class="status" id="u-status">Tudo desligado. Toque em “Ativar tudo” pra ligar câmera, microfone e ritmos de uma vez.</span>
+        </div>
+        <div class="udash">
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-cam"></span>Câmera ao vivo</h3>
+            <video id="u-video" playsinline muted></video>
+            <div class="row" style="margin-top:10px">
+              <label class="grow">Filtro
+                <select id="u-filter" style="width:100%">
+                  <option value="none">Normal</option><option value="grayscale(1)">Preto e branco</option>
+                  <option value="sepia(.8)">Sépia</option><option value="contrast(1.5) saturate(1.4)">Vivo</option>
+                  <option value="hue-rotate(90deg)">Psicodélico</option><option value="invert(1)">Negativo</option>
+                </select></label>
+              <button id="u-photo" disabled>Foto rápida</button>
+            </div>
+            <div id="u-photoresult" style="margin-top:8px"></div>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-mic"></span>Afinador</h3>
+            <div class="u-note" id="u-note">—</div>
+            <div class="u-freq big-read" id="u-freq">0.0 Hz</div>
+            <div class="gauge" style="margin-top:10px"><div class="track"></div><div class="zone"></div><div class="needle" id="u-needle"></div></div>
+            <p class="cents big-read" id="u-cents" style="font-size:.95rem">aguardando…</p>
+            <p style="text-align:center"><span class="srcbadge" id="u-src">Tipo de som: —</span></p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-bpm"></span>Ritmo do ambiente (BPM)</h3>
+            <div class="bpm-big big-read" style="font-size:3rem"><span id="u-bpm">—</span></div>
+            <div class="motionbar"><i id="u-energy"></i></div>
+            <p class="status" style="margin-top:8px">Batidas ouvidas: <b id="u-beats">0</b></p>
+            <p class="hint">Deixe uma música tocando perto do aparelho e ele estima o BPM sozinho, enquanto o resto continua rodando.</p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-metro"></span>Metrônomo</h3>
+            <div class="bpm-big big-read" style="font-size:3rem"><span id="u-mbpm">100</span> <span style="font-size:1rem;color:var(--ink2)">BPM</span></div>
+            <div class="beatdots" id="u-dots"></div>
+            <input type="range" id="u-mslider" min="30" max="240" value="100" style="width:100%" />
+            <div class="row"><button id="u-mtap" class="grow">TAP</button><button class="primary grow" id="u-mtoggle">Iniciar</button></div>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-beats"></span>Batidas</h3>
+            <div class="seq seq-mini"><div class="seq-grid" id="u-grid"></div></div>
+            <div class="row" style="margin-top:10px">
+              <button class="primary" id="u-btoggle">Tocar batida</button>
+              <label>BPM <span class="big-read" id="u-bbpmval">110</span></label>
+              <input type="range" id="u-bbpm" min="50" max="180" value="110" class="grow" />
+            </div>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-rec"></span>Gravador rápido</h3>
+            <p class="status">Grave usando o mesmo microfone do afinador — sem desligar nada.</p>
+            <div class="row" style="margin-top:10px">
+              <button class="danger" id="u-rec" disabled>● Gravar</button>
+              <span class="status" id="u-recstatus">Microfone desligado.</span>
+            </div>
+            <div class="stack" id="u-tracks" style="margin-top:10px"></div>
+            <h3 style="margin-top:14px;font-size:.9rem">Efeitos na última gravação</h3>
+            <div class="row">
+              <button data-ufx="grave" disabled>Grave</button><button data-ufx="agudo" disabled>Agudo</button>
+              <button data-ufx="robo" disabled>Robô</button><button data-ufx="eco" disabled>Eco</button>
+            </div>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-scan"></span>Scanner rápido</h3>
+            <p class="status">Identifica o que a câmera compartilhada está vendo, sem parar nada.</p>
+            <div class="row" style="margin-top:10px"><button class="teal" id="u-scan" disabled>Identificar o que é</button></div>
+            <div class="stack" id="u-scanres" style="margin-top:10px"></div>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-move"></span>Detector de movimento</h3>
+            <div class="motionbar"><i id="u-movbar"></i></div>
+            <p class="status" id="u-movstatus" style="margin-top:8px">Câmera desligada.</p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-synth"></span>Teclado rápido</h3>
+            <div class="piano" id="u-piano" style="height:130px"></div>
+            <p class="hint" style="margin-top:8px">Toque e toque junto com a batida e o metrônomo.</p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-chords"></span>Acordes e melodia</h3>
+            <div class="row">
+              <label class="grow">Tom
+                <select id="u-key" style="width:100%">
+                  <option value="0">Dó maior</option><option value="7">Sol maior</option>
+                  <option value="5">Fá maior</option><option value="9">Lá menor</option><option value="4">Mi maior</option>
+                </select></label>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button id="u-genchords">Gerar</button>
+              <button class="primary" id="u-playchords" disabled>Tocar acordes + melodia</button>
+            </div>
+            <p class="big-read" id="u-chordnames" style="margin-top:10px;font-size:.98rem">—</p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-cap"></span>Legendas ao vivo</h3>
+            <p class="status" id="u-cap" style="min-height:2.6em;font-weight:700;color:var(--ink)">…</p>
+            <div class="row"><button id="u-captoggle" disabled>Ligar legenda</button></div>
+            <p class="hint" style="margin-top:6px">Usa o reconhecimento de fala do navegador (Chrome).</p>
+          </div>
+          <div class="upanel">
+            <h3><span class="dot" id="u-dot-files"></span>Karaokê + Editor rápido</h3>
+            <label>Música pra tirar a voz
+              <input type="file" id="u-kkfile" accept="audio/*" style="width:100%" /></label>
+            <div class="row" style="margin-top:8px">
+              <button id="u-kkplay" disabled>Ouvir sem a voz</button>
+              <button id="u-kkstop" disabled>Parar</button>
+              <button id="u-kkdl" disabled>Baixar karaokê</button>
+            </div>
+            <label style="display:block;margin-top:14px">Áudio pra cortar e exportar
+              <input type="file" id="u-edfile" accept="audio/*" style="width:100%" /></label>
+            <div class="row" style="margin-top:8px">
+              <label class="grow">Início (s) <input type="number" id="u-edstart" min="0" step="0.1" value="0" style="width:100%" /></label>
+              <label class="grow">Fim (s) <input type="number" id="u-edend" min="0" step="0.1" value="0" style="width:100%" /></label>
+            </div>
+            <div class="row"><button id="u-edplay" disabled>Ouvir trecho</button><button class="teal" id="u-edexp" disabled>Exportar WAV</button></div>
+            <p class="status" id="u-filestatus" style="margin-top:8px">Funciona junto com tudo: pode deixar a batida tocando enquanto edita.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+    "use strict";
+    const $ = (s, r) => (r || document).querySelector(s);
+    const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+
+    /* ---------- cleanup registry: tudo para ao trocar de tela ---------- */
+    let cleanups = [];
+    function onCleanup(fn){ cleanups.push(fn); }
+    function runCleanups(){ const list = cleanups; cleanups = []; list.forEach(fn => { try{ fn(); }catch(e){} }); }
+    function stopStream(stream){ if(stream) stream.getTracks().forEach(t => { try{ t.stop(); }catch(e){} }); }
+
+    /* ---------- navegação ---------- */
+    const VIEWS = ["hub","afinador","metronomo","bpm","batidas","teclado","acordes","gravador","editor-audio","voz","karaoke","limpeza","cameras","sincronizador","scanner","movimento","estudio","legendas","gestos","video-fotos","editor-video","universal"];
+    function go(view){
+      runCleanups();
+      VIEWS.forEach(v => { const el = $("#view-" + v); if(el) el.classList.toggle("hidden", v !== view); });
+      window.scrollTo(0, 0);
+    }
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-go]");
+      if(b) go(b.getAttribute("data-go"));
+    });
+
+    /* ---------- áudio compartilhado ---------- */
+    let AC = null;
+    function audioCtx(){
+      if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if(AC.state === "suspended") AC.resume();
+      return AC;
+    }
+    function download(url, name){
+      const a = document.createElement("a"); a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function errMsg(e){
+      if(!e) return "erro desconhecido";
+      if(e.name === "NotAllowedError") return "permissão negada — permita o microfone/câmera nas configurações do navegador e tente de novo.";
+      if(e.name === "NotFoundError" || e.name === "OverconstrainedError") return "nenhum dispositivo encontrado neste aparelho.";
+      return e.message || e.name || String(e);
+    }
+
+    /* ---------- WAV encoder ---------- */
+    function encodeWAV(audioBuffer){
+      const nCh = Math.min(2, audioBuffer.numberOfChannels);
+      const sr = audioBuffer.sampleRate, len = audioBuffer.length;
+      const chans = []; for(let c = 0; c < nCh; c++) chans.push(audioBuffer.getChannelData(c));
+      const bytes = 44 + len * nCh * 2;
+      const buf = new ArrayBuffer(bytes), v = new DataView(buf);
+      const wstr = (off, s) => { for(let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+      wstr(0, "RIFF"); v.setUint32(4, bytes - 8, true); wstr(8, "WAVE"); wstr(12, "fmt ");
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, nCh, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * nCh * 2, true); v.setUint16(32, nCh * 2, true);
+      v.setUint16(34, 16, true); wstr(36, "data"); v.setUint32(40, len * nCh * 2, true);
+      let off = 44;
+      for(let i = 0; i < len; i++) for(let c = 0; c < nCh; c++){
+        let s = Math.max(-1, Math.min(1, chans[c][i]));
+        v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2;
+      }
+      return new Blob([buf], { type: "audio/wav" });
+    }
+    async function renderProcessed(buffer, fn){
+      const off = new OfflineAudioContext(Math.min(2, buffer.numberOfChannels), buffer.length, buffer.sampleRate);
+      const src = off.createBufferSource(); src.buffer = buffer;
+      fn(src, off);
+      src.connect(off.destination); src.start();
+      return off.startRendering();
+    }
+
+    /* ---------- notas ---------- */
+    const NOTE_NAMES = ["Dó","Dó#","Ré","Ré#","Mi","Fá","Fá#","Sol","Sol#","Lá","Lá#","Si"];
+    function freqToNote(f, ref){
+      const n = Math.round(12 * Math.log2(f / ref)) + 69;
+      const cents = Math.floor(100 * (12 * Math.log2(f / ref) + 69 - n));
+      return { name: NOTE_NAMES[((n % 12) + 12) % 12] + (Math.floor(n / 12) - 1), midi: n, cents };
+    }
+    function midiFreq(m, ref){ return ref * Math.pow(2, (m - 69) / 12); }
+
+    /* ---------- detecção de altura (autocorrelação) ---------- */
+    function autoCorrelate(buf, sr){
+      const SIZE = buf.length;
+      let rms = 0; for(let i = 0; i < SIZE; i++) rms += buf[i] * buf[i];
+      rms = Math.sqrt(rms / SIZE);
+      if(rms < 0.008) return { freq: -1, rms, clarity: 0 };
+      let r1 = 0, r2 = SIZE - 1; const th = 0.2;
+      for(let i = 0; i < SIZE / 2; i++) if(Math.abs(buf[i]) < th){ r1 = i; break; }
+      for(let i = 1; i < SIZE / 2; i++) if(Math.abs(buf[SIZE - i]) < th){ r2 = SIZE - i; break; }
+      const b = buf.slice(r1, r2); const N = b.length;
+      const c = new Float32Array(N);
+      for(let i = 0; i < N; i++) for(let j = 0; j < N - i; j++) c[i] += b[j] * b[j + i];
+      let d = 0; while(d < N - 1 && c[d] > c[d + 1]) d++;
+      let maxv = -1, maxp = -1;
+      for(let i = d; i < N; i++) if(c[i] > maxv){ maxv = c[i]; maxp = i; }
+      let T0 = maxp;
+      if(T0 > 0 && T0 < N - 1){
+        const x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
+        const a = (x1 + x3 - 2 * x2) / 2, bb = (x3 - x1) / 2;
+        if(a) T0 = T0 - bb / (2 * a);
+      }
+      const clarity = (c[0] > 0 && maxp > 0) ? maxv / c[0] : 0;
+      return { freq: T0 > 0 ? sr / T0 : -1, rms, clarity };
+    }
+
+    /* Classificação provável do tipo de som */
+    function classifySource(freq, clarity, history){
+      if(freq < 0) return "—";
+      const recent = history.slice(-14);
+      let jitter = 0;
+      if(recent.length > 3){
+        const mean = recent.reduce((a, b) => a + b, 0) / recent.length;
+        jitter = Math.sqrt(recent.reduce((a, b) => a + (b - mean) * (b - mean), 0) / recent.length) / mean;
+      }
+      if(clarity < 0.55) return "Outro som";
+      if(freq >= 75 && freq <= 420 && jitter > 0.004 && jitter < 0.09) return "Voz (provável)";
+      if(jitter <= 0.004) return "Instrumento (provável)";
+      if(freq > 420 && jitter < 0.02) return "Instrumento (provável)";
+      return "Outro som";
+    }
+
+    /* Motor do afinador reutilizável (módulo e Modo Universal) */
+    function createTuner(els, getRef){
+      let stream = null, analyser = null, raf = 0, buf = null, hist = [];
+      function loop(){
+        raf = requestAnimationFrame(loop);
+        if(!analyser) return;
+        analyser.getFloatTimeDomainData(buf);
+        const r = autoCorrelate(buf, audioCtx().sampleRate);
+        if(r.freq > 30 && r.freq < 5000){
+          hist.push(r.freq); if(hist.length > 30) hist.shift();
+          const nt = freqToNote(r.freq, getRef());
+          els.note.textContent = nt.name;
+          els.freq.textContent = r.freq.toFixed(1) + " Hz";
+          els.cents.textContent = (nt.cents > 0 ? "+" : "") + nt.cents + " cents" +
+            (Math.abs(nt.cents) <= 5 ? " · afinado ✓" : nt.cents < 0 ? " · um pouco baixo" : " · um pouco alto");
+          els.needle.style.left = (50 + Math.max(-50, Math.min(50, nt.cents))) + "%";
+          els.needle.style.background = Math.abs(nt.cents) <= 5 ? "var(--green)" : "var(--amber)";
+          if(els.src) els.src.textContent = "Tipo de som: " + classifySource(r.freq, r.clarity, hist);
+        } else {
+          els.note.textContent = "—"; els.freq.textContent = "0.0 Hz";
+          els.cents.textContent = "aguardando som…"; els.needle.style.left = "50%";
+          if(els.src) els.src.textContent = "Tipo de som: —";
+        }
+      }
+      return {
+        attach(s){
+          const src = audioCtx().createMediaStreamSource(s);
+          analyser = audioCtx().createAnalyser(); analyser.fftSize = 2048;
+          buf = new Float32Array(analyser.fftSize);
+          src.connect(analyser); stream = s; loop();
+        },
+        async start(){
+          const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+          this.attach(s); return s;
+        },
+        stop(){ cancelAnimationFrame(raf); analyser = null; hist = []; },
+        get stream(){ return stream; },
+        get analyser(){ return analyser; }
+      };
+    }
+
+    /* ================= AFINADOR (módulo) ================= */
+    (function(){
+      let ref = 440, myStream = null;
+      const els = { note: $("#tn-note"), freq: $("#tn-freq"), cents: $("#tn-cents"), needle: $("#tn-needle"), src: $("#tn-src") };
+      const tuner = createTuner(els, () => ref);
+      const btn = $("#tn-toggle"), status = $("#tn-status");
+      $("#tn-ref").addEventListener("input", e => { ref = +e.target.value; $("#tn-refval").textContent = ref + " Hz"; });
+      const STRINGS = [["E2","Mi grave (6ª)"],["A2","Lá (5ª)"],["D3","Ré (4ª)"],["G3","Sol (3ª)"],["B3","Si (2ª)"],["E4","Mi agudo (1ª)"]];
+      const NOTE2MIDI = {C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11};
+      STRINGS.forEach(([nm, label]) => {
+        const m = nm.match(/^([A-G]#?)(\d)$/); const midi = NOTE2MIDI[m[1]] + (parseInt(m[2]) + 1) * 12;
+        const b = document.createElement("button"); b.innerHTML = "<b>" + label.split(" ")[0] + "</b>&nbsp;" + label;
+        b.addEventListener("click", () => {
+          const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = midiFreq(midi, ref);
+          g.gain.setValueAtTime(0.0001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.8);
+          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1.9);
+        });
+        $("#tn-strings").appendChild(b);
+      });
+      btn.addEventListener("click", async () => {
+        if(myStream){ tuner.stop(); stopStream(myStream); myStream = null; btn.textContent = "Ligar o microfone"; btn.classList.add("primary"); status.textContent = ""; return; }
+        try{
+          btn.disabled = true; status.textContent = "Pedindo permissão do microfone…";
+          myStream = await tuner.start();
+          btn.textContent = "Desligar"; status.innerHTML = "<span class='ok'>Microfone ligado.</span> Toque ou cante uma nota por vez, perto do aparelho.";
+          onCleanup(() => { tuner.stop(); stopStream(myStream); myStream = null; btn.textContent = "Ligar o microfone"; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+        btn.disabled = false;
+      });
+    })();
+
+    /* ---------- Motor do metrônomo reutilizável ---------- */
+    function createMetronome(els, opts){
+      let bpm = opts.bpm || 100, beats = opts.beats || 4, playing = false;
+      let timer = null, nextTime = 0, beat = 0, taps = [];
+      function click(accent, when){
+        const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "square"; o.frequency.value = accent ? 1560 : 1040;
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime((opts.vol ? opts.vol() : 0.7), when + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + 0.07);
+        o.connect(g); g.connect(ctx.destination); o.start(when); o.stop(when + 0.09);
+      }
+      function scheduler(){
+        const ctx = audioCtx();
+        while(nextTime < ctx.currentTime + 0.12){
+          const b = beat, t = nextTime;
+          click(b === 0, t);
+          const delay = Math.max(0, (t - ctx.currentTime) * 1000);
+          setTimeout(() => { if(playing || true) drawDots(b); }, delay);
+          nextTime += 60 / bpm; beat = (beat + 1) % beats;
+        }
+      }
+      function drawDots(b){
+        if(!els.dots) return;
+        Array.from(els.dots.children).forEach((d, i) => d.classList.toggle("hit", i === b));
+      }
+      function buildDots(){
+        if(!els.dots) return;
+        els.dots.innerHTML = "";
+        for(let i = 0; i < beats; i++){ const d = document.createElement("i"); if(i === 0) d.className = "accent"; els.dots.appendChild(d); }
+      }
+      buildDots();
+      return {
+        setBpm(v){ bpm = Math.max(30, Math.min(240, Math.round(v))); if(els.bpm) els.bpm.textContent = bpm; if(els.slider) els.slider.value = bpm; },
+        getBpm(){ return bpm; },
+        setBeats(n){ beats = n; beat = 0; buildDots(); },
+        tap(){
+          const now = performance.now();
+          taps = taps.filter(t => now - t < 2500); taps.push(now);
+          if(taps.length > 1){
+            const intervals = []; for(let i = 1; i < taps.length; i++) intervals.push(taps[i] - taps[i - 1]);
+            this.setBpm(60000 / (intervals.reduce((a, b) => a + b, 0) / intervals.length));
+          }
+        },
+        toggle(){
+          if(playing){ this.stop(); return false; }
+          audioCtx(); playing = true; beat = 0; nextTime = audioCtx().currentTime + 0.06;
+          timer = setInterval(scheduler, 25); scheduler();
+          if(els.toggle) els.toggle.textContent = "Parar";
+          return true;
+        },
+        stop(){
+          playing = false; if(timer) clearInterval(timer); timer = null;
+          if(els.toggle) els.toggle.textContent = opts.startLabel || "Iniciar";
+          if(els.dots) Array.from(els.dots.children).forEach(d => d.classList.remove("hit"));
+        },
+        get playing(){ return playing; }
+      };
+    }
+
+    /* ================= METRÔNOMO (módulo) ================= */
+    (function(){
+      const metro = createMetronome(
+        { bpm: $("#mt-bpm"), dots: $("#mt-dots"), slider: $("#mt-slider"), toggle: $("#mt-toggle") },
+        { bpm: 100, beats: 4, vol: () => $("#mt-vol").value / 100 });
+      $("#mt-slider").addEventListener("input", e => metro.setBpm(+e.target.value));
+      $("#mt-minus").addEventListener("click", () => metro.setBpm(metro.getBpm() - 1));
+      $("#mt-plus").addEventListener("click", () => metro.setBpm(metro.getBpm() + 1));
+      $("#mt-tap").addEventListener("click", () => metro.tap());
+      $("#mt-beats").addEventListener("change", e => metro.setBeats(+e.target.value));
+      $("#mt-toggle").addEventListener("click", () => metro.toggle());
+      $$("#view-metronomo [data-bpm]").forEach(b => b.addEventListener("click", () => metro.setBpm(+b.getAttribute("data-bpm"))));
+      onCleanup(() => {}); // metrônomo continua se sair? não: para junto
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")) metro.stop(); });
+    })();
+
+    /* ---------- Motor detector de BPM por energia ---------- */
+    function createBpmDetector(analyser, els, sensEl){
+      let raf = 0, buf = null, onsets = [], lastOnset = 0, running = false, ema = 0.02;
+      function loop(){
+        if(!running) return;
+        raf = requestAnimationFrame(loop);
+        analyser.getFloatTimeDomainData(buf);
+        let e = 0; for(let i = 0; i < buf.length; i++) e += buf[i] * buf[i];
+        e = e / buf.length;
+        ema = ema * 0.96 + e * 0.04;
+        const sens = sensEl ? +sensEl.value : 5;
+        const th = ema * (2.6 - sens * 0.18) + 0.0004;
+        if(els.energy) els.energy.style.width = Math.min(100, e * 2600) + "%";
+        const now = performance.now();
+        if(e > th && now - lastOnset > 240){
+          if(lastOnset) { onsets.push(now - lastOnset); if(onsets.length > 16) onsets.shift(); }
+          lastOnset = now;
+          if(onsets.length >= 3){
+            const sorted = [...onsets].sort((a, b) => a - b);
+            const med = sorted[Math.floor(sorted.length / 2)];
+            let bpm = 60000 / med;
+            while(bpm < 55) bpm *= 2; while(bpm > 190) bpm /= 2;
+            if(els.val) els.val.textContent = Math.round(bpm);
+            if(els.count) els.count.textContent = onsets.length + 1;
+            if(els.conf){
+              const spread = sorted[sorted.length - 1] - sorted[0];
+              els.conf.textContent = spread < med * 0.25 ? "alta" : spread < med * 0.5 ? "média" : "baixa — deixe tocar mais";
+            }
+          }
+        }
+      }
+      return {
+        start(a){ analyser = a; buf = new Float32Array(a.fftSize); running = true; loop(); },
+        stop(){ running = false; cancelAnimationFrame(raf); },
+        reset(){ onsets = []; lastOnset = 0; if(els.val) els.val.textContent = "—"; if(els.count) els.count.textContent = "0"; if(els.conf) els.conf.textContent = "—"; }
+      };
+    }
+
+    /* ================= DETECTOR DE BPM (módulo) ================= */
+    (function(){
+      let stream = null, analyser = null;
+      const det = createBpmDetector(null, { val: $("#bp-val"), count: $("#bp-count"), conf: $("#bp-conf"), energy: $("#bp-energy") }, $("#bp-sens"));
+      const btn = $("#bp-toggle"), status = $("#bp-status");
+      $("#bp-reset").addEventListener("click", () => det.reset());
+      btn.addEventListener("click", async () => {
+        if(stream){ det.stop(); stopStream(stream); stream = null; btn.textContent = "Ouvir a música"; status.textContent = "Parado."; return; }
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+          const src = audioCtx().createMediaStreamSource(stream);
+          analyser = audioCtx().createAnalyser(); analyser.fftSize = 1024;
+          src.connect(analyser); det.start(analyser);
+          btn.textContent = "Parar"; status.innerHTML = "<span class='ok'>Ouvindo…</span> deixe a música tocar.";
+          onCleanup(() => { det.stop(); stopStream(stream); stream = null; btn.textContent = "Ouvir a música"; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+    })();
+    </script>
+    <script>
+    "use strict";
+    /* ---------- Motor de batidas reutilizável ---------- */
+    function drumSound(type, when, dest){
+      const ctx = audioCtx();
+      if(type === "kick"){
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(150, when);
+        o.frequency.exponentialRampToValueAtTime(40, when + 0.12);
+        g.gain.setValueAtTime(0.9, when); g.gain.exponentialRampToValueAtTime(0.001, when + 0.24);
+        o.connect(g); g.connect(dest || ctx.destination); o.start(when); o.stop(when + 0.26);
+      } else if(type === "snare" || type === "clap"){
+        const len = ctx.sampleRate * 0.18, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+        for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource(); src.buffer = b;
+        const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = type === "clap" ? 1200 : 1600;
+        const g = ctx.createGain(); g.gain.value = type === "clap" ? 0.55 : 0.6;
+        src.connect(f); f.connect(g); g.connect(dest || ctx.destination); src.start(when);
+        if(type === "snare"){
+          const o = ctx.createOscillator(), g2 = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = 190;
+          g2.gain.setValueAtTime(0.4, when); g2.gain.exponentialRampToValueAtTime(0.001, when + 0.09);
+          o.connect(g2); g2.connect(dest || ctx.destination); o.start(when); o.stop(when + 0.1);
+        }
+      } else if(type === "hat"){
+        const len = ctx.sampleRate * 0.05, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+        for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource(); src.buffer = b;
+        const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 7000;
+        const g = ctx.createGain(); g.gain.value = 0.32;
+        src.connect(f); f.connect(g); g.connect(dest || ctx.destination); src.start(when);
+      }
+    }
+    const BEAT_ROWS = [["kick","Bumbo"],["snare","Caixa"],["hat","Chimbal"],["clap","Palmas"]];
+    function createSequencer(gridEl, steps){
+      const state = BEAT_ROWS.map(() => new Array(steps).fill(false));
+      const cells = [];
+      gridEl.innerHTML = "";
+      BEAT_ROWS.forEach(([type, name], r) => {
+        const row = document.createElement("div"); row.className = "seq-row";
+        const lbl = document.createElement("span"); lbl.className = "rname"; lbl.textContent = name; row.appendChild(lbl);
+        cells.push([]);
+        for(let s = 0; s < steps; s++){
+          const c = document.createElement("button"); c.className = "step" + (s % 4 === 0 ? " grp" : "");
+          c.setAttribute("aria-label", name + " passo " + (s + 1));
+          c.addEventListener("click", () => {
+            state[r][s] = !state[r][s]; c.classList.toggle("sel", state[r][s]);
+            if(state[r][s]) drumSound(type, audioCtx().currentTime);
+          });
+          row.appendChild(c); cells[r].push(c);
+        }
+        gridEl.appendChild(row);
+      });
+      let playing = false, timer = null, nextTime = 0, step = 0, bpm = 110;
+      function scheduler(){
+        const ctx = audioCtx();
+        while(nextTime < ctx.currentTime + 0.12){
+          const st = step, t = nextTime;
+          BEAT_ROWS.forEach(([type], r) => { if(state[r][st]) drumSound(type, t); });
+          const delay = Math.max(0, (t - ctx.currentTime) * 1000);
+          setTimeout(() => {
+            cells.forEach(row => row.forEach((c, i) => c.classList.toggle("playing", i === st)));
+          }, delay);
+          nextTime += 60 / bpm / 4; step = (step + 1) % steps;
+        }
+      }
+      return {
+        setPattern(p){ p.forEach((rowArr, r) => rowArr.forEach((v, s) => { if(s < steps){ state[r][s] = !!v; cells[r][s].classList.toggle("sel", !!v); } })); },
+        clear(){ state.forEach((rowArr, r) => rowArr.forEach((_, s) => { state[r][s] = false; cells[r][s].classList.remove("sel"); })); },
+        random(){
+          const dens = [0.32, 0.22, 0.5, 0.14];
+          state.forEach((rowArr, r) => rowArr.forEach((_, s) => {
+            state[r][s] = Math.random() < dens[r]; cells[r][s].classList.toggle("sel", state[r][s]);
+          }));
+          state[0][0] = true; cells[0][0].classList.add("sel");
+          state[1][4 % steps] = true; if(steps > 12) state[1][12] = true;
+          cells[1][4 % steps].classList.add("sel"); if(steps > 12) cells[1][12].classList.add("sel");
+        },
+        setBpm(v){ bpm = v; },
+        toggle(){
+          if(playing){ this.stop(); return false; }
+          audioCtx(); playing = true; step = 0; nextTime = audioCtx().currentTime + 0.06;
+          timer = setInterval(scheduler, 25); scheduler(); return true;
+        },
+        stop(){ playing = false; if(timer) clearInterval(timer); timer = null;
+          cells.forEach(row => row.forEach(c => c.classList.remove("playing"))); },
+        get playing(){ return playing; }
+      };
+    }
+    const PRESETS = {
+      rock:  [[1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]],
+      funk:  [[1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,0,0],[0,0,0,0, 1,0,0,1, 0,0,1,0, 0,0,1,0],[1,1,0,1, 1,0,1,1, 0,1,1,0, 1,0,1,1],[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0]],
+      house: [[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],[0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1]],
+      trap:  [[1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],[0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],[1,0,1,1, 0,1,1,0, 1,1,0,1, 1,0,1,1],[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0]]
+    };
+
+    /* ================= BATIDAS (módulo) ================= */
+    (function(){
+      const seq = createSequencer($("#bt-grid"), 16);
+      seq.setPattern(PRESETS.funk);
+      const btn = $("#bt-toggle");
+      btn.addEventListener("click", () => { btn.textContent = seq.toggle() ? "Parar" : "Tocar"; });
+      $("#bt-clear").addEventListener("click", () => seq.clear());
+      $("#bt-random").addEventListener("click", () => seq.random());
+      $("#bt-bpm").addEventListener("input", e => { seq.setBpm(+e.target.value); $("#bt-bpmval").textContent = e.target.value; });
+      $$("#view-batidas [data-preset]").forEach(b => b.addEventListener("click", () => seq.setPattern(PRESETS[b.getAttribute("data-preset")])));
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")){ seq.stop(); btn.textContent = "Tocar"; } });
+    })();
+
+    /* ================= SINTETIZADOR ================= */
+    (function(){
+      let octave = 4;
+      const piano = $("#sy-piano");
+      const WHITE = [["C","Dó"],["D","Ré"],["E","Mi"],["F","Fá"],["G","Sol"],["A","Lá"],["B","Si"]];
+      const BLACK = { 0:["C#","Dó#"], 1:["D#","Ré#"], 3:["F#","Fá#"], 4:["Sol#","Sol#"], 5:["A#","Lá#"] };
+      const SEMI = { C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11 };
+      const active = new Map();
+      function playNote(keyEl, name, oct){
+        const ctx = audioCtx();
+        const midi = SEMI[name] + (oct + 1) * 12;
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+        o.type = $("#sy-wave").value; o.frequency.value = midiFreq(midi, 440);
+        o2.type = "sine"; o2.frequency.value = midiFreq(midi, 440) / 2;
+        const vol = $("#sy-vol").value / 100 * 0.5;
+        g.gain.setValueAtTime(0.0001, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.015);
+        g.gain.exponentialRampToValueAtTime(vol * 0.6, ctx.currentTime + 0.25);
+        const g2 = ctx.createGain(); g2.gain.value = 0.35;
+        o.connect(g); o2.connect(g2); g2.connect(g); g.connect(ctx.destination);
+        o.start(); o2.start();
+        const id = name + oct;
+        active.set(id, { o, o2, g });
+        $("#sy-last").textContent = NOTE_NAMES[SEMI[name]] + oct;
+        keyEl.classList.add("press");
+        return id;
+      }
+      function stopNote(id, keyEl){
+        const n = active.get(id); if(!n) return;
+        const ctx = audioCtx(), t = ctx.currentTime;
+        n.g.gain.cancelScheduledValues(t);
+        n.g.gain.setValueAtTime(Math.max(n.g.gain.value, 0.0001), t);
+        n.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+        n.o.stop(t + 0.2); n.o2.stop(t + 0.2);
+        active.delete(id); if(keyEl) keyEl.classList.remove("press");
+      }
+      function bindKey(el, name, octFn){
+        let pid = null;
+        el.addEventListener("pointerdown", e => { e.preventDefault(); pid = playNote(el, name, octFn()); });
+        ["pointerup","pointerleave","pointercancel"].forEach(ev => el.addEventListener(ev, () => { if(pid){ stopNote(pid, el); pid = null; } }));
+      }
+      function build(){
+        piano.innerHTML = "";
+        [0, 1].forEach(off => {
+          WHITE.forEach(([name], wi) => {
+            const w = document.createElement("button"); w.className = "wkey";
+            w.innerHTML = "<small>" + NOTE_NAMES[SEMI[name]] + "</small>";
+            bindKey(w, name, () => octave + off);
+            piano.appendChild(w);
+          });
+        });
+        [0, 1].forEach(off => {
+          WHITE.forEach((_, wi) => {
+            if(!(wi in BLACK)) return;
+            const [name] = BLACK[wi];
+            const b = document.createElement("button"); b.className = "bkey";
+            const totalWhite = 14, idx = off * 7 + wi;
+            b.style.left = ((idx + 1) / totalWhite * 100) + "%";
+            b.style.width = (100 / totalWhite * 0.62) + "%";
+            bindKey(b, name, () => octave + off);
+            piano.appendChild(b);
+          });
+        });
+      }
+      build();
+      $("#sy-octdown").addEventListener("click", () => { octave = Math.max(1, octave - 1); $("#sy-octlabel").textContent = "Oitava " + octave; });
+      $("#sy-octup").addEventListener("click", () => { octave = Math.min(7, octave + 1); $("#sy-octlabel").textContent = "Oitava " + octave; });
+      const KEYMAP = { a:"C", w:"C#", s:"D", e:"D#", d:"E", f:"F", t:"F#", g:"G", y:"G#", h:"A", u:"A#", j:"B", k:"C" };
+      const held = {};
+      document.addEventListener("keydown", e => {
+        if($("#view-teclado").classList.contains("hidden") || e.repeat) return;
+        const name = KEYMAP[e.key.toLowerCase()]; if(!name) return;
+        held[e.key] = playNote(document.createElement("span"), name, octave + (e.key.toLowerCase() === "k" ? 1 : 0));
+      });
+      document.addEventListener("keyup", e => { if(held[e.key]){ stopNote(held[e.key], null); delete held[e.key]; } });
+    })();
+
+    /* ================= ACORDES E MELODIA ================= */
+    (function(){
+      const KEYS = [["C","Dó"],["D","Ré"],["E","Mi"],["F","Fá"],["G","Sol"],["A","Lá"],["B","Si"],["Eb","Mi♭"],["Bb","Si♭"],["F#","Fá#"]];
+      const SEMI = { C:0,"C#":1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,Bb:10,B:11 };
+      const keySel = $("#ac-key");
+      KEYS.forEach(([v, l]) => { const o = document.createElement("option"); o.value = v; o.textContent = l; keySel.appendChild(o); });
+      let progression = [], melody = [], playing = false, timers = [];
+      $("#ac-bpm").addEventListener("input", e => $("#ac-bpmval").textContent = e.target.value);
+      function chordName(rootMidi, minor){
+        return NOTE_NAMES[((rootMidi % 12) + 12) % 12].replace("#", "♯") + (minor ? "m" : "");
+      }
+      function gen(){
+        const root = SEMI[keySel.value] + 60;
+        const minor = $("#ac-mode").value === "minor";
+        const PROG = minor ? [[0,1],[8,0],[3,0],[10,0]] : [[0,0],[7,0],[9,1],[5,0]];
+        const variants = minor
+          ? [ [[0,1],[8,0],[10,0],[7,0]], [[0,1],[3,0],[8,0],[10,0]] ]
+          : [ [[0,0],[5,0],[9,1],[7,0]], [[0,0],[9,1],[5,0],[7,0]] ];
+        const chosen = Math.random() < 0.5 ? PROG : variants[Math.floor(Math.random() * variants.length)];
+        progression = chosen.map(([iv, mn]) => ({ root: root + iv, minor: !!mn }));
+        const scale = minor ? [0, 2, 3, 5, 7, 8, 10] : [0, 2, 4, 5, 7, 9, 11];
+        const penta = minor ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9];
+        melody = [];
+        progression.forEach(ch => {
+          for(let i = 0; i < 4; i++){
+            const useChord = Math.random() < 0.45;
+            const deg = useChord ? [0, 2, 4][Math.floor(Math.random() * 3)] : penta[Math.floor(Math.random() * penta.length)];
+            const base = useChord ? (ch.root + [0, ch.minor ? 3 : 4, 7][deg]) : (root + 12 + deg);
+            melody.push(base + (Math.random() < 0.2 ? 12 : 0));
+          }
+        });
+        const wrap = $("#ac-chords"); wrap.innerHTML = "";
+        progression.forEach(ch => {
+          const s = document.createElement("span"); s.className = "srcbadge big-read"; s.style.fontSize = "1.05rem";
+          s.textContent = chordName(ch.root, ch.minor); wrap.appendChild(s);
+        });
+        $("#ac-melody").textContent = melody.map(m => NOTE_NAMES[((m % 12) + 12) % 12].replace("#", "♯")).join(" · ");
+        $("#ac-play").disabled = false; $("#ac-playchords").disabled = false;
+      }
+      function tone(midi, when, dur, type, vol){
+        const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = midiFreq(midi, 440);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime(vol, when + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        o.connect(g); g.connect(ctx.destination); o.start(when); o.stop(when + dur + 0.05);
+      }
+      function play(withMelody){
+        if(playing || !progression.length) return;
+        playing = true; audioCtx();
+        const bpm = +$("#ac-bpm").value, beat = 60 / bpm, t0 = audioCtx().currentTime + 0.08;
+        progression.forEach((ch, ci) => {
+          const t = t0 + ci * 4 * beat;
+          [0, ch.minor ? 3 : 4, 7].forEach(iv => tone(ch.root, t, beat * 3.8, "triangle", 0.16));
+          tone(ch.root - 12, t, beat * 3.8, "sine", 0.22);
+          if(withMelody) for(let i = 0; i < 4; i++) tone(melody[ci * 4 + i] + 12, t + i * beat, beat * 0.92, "square", 0.07);
+        });
+        const total = progression.length * 4 * beat;
+        timers.push(setTimeout(() => { playing = false; }, total * 1000 + 200));
+      }
+      $("#ac-gen").addEventListener("click", gen);
+      $("#ac-play").addEventListener("click", () => play(true));
+      $("#ac-playchords").addEventListener("click", () => play(false));
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")){ timers.forEach(clearTimeout); timers = []; playing = false; } });
+    })();
+
+    /* ================= GRAVADOR MULTIPISTA ================= */
+    (function(){
+      let rec = null, stream = null, chunks = [], tracks = [], playingEls = [];
+      const status = $("#gr-status"), list = $("#gr-tracks"), recBtn = $("#gr-rec");
+      function refreshBtns(){
+        const has = tracks.length > 0;
+        $("#gr-playall").disabled = !has; $("#gr-mix").disabled = !has;
+      }
+      function addTrack(blob){
+        const t = { blob, url: URL.createObjectURL(blob), vol: 1, name: "Faixa " + (tracks.length + 1) };
+        tracks.push(t);
+        const div = document.createElement("div"); div.className = "track";
+        div.innerHTML = "<span class='tname'>" + t.name + "</span>";
+        const audio = document.createElement("audio"); audio.controls = true; audio.src = t.url;
+        const vol = document.createElement("input"); vol.type = "range"; vol.min = 0; vol.max = 100; vol.value = 100; vol.style.width = "110px";
+        vol.addEventListener("input", () => { t.vol = vol.value / 100; audio.volume = t.vol; });
+        const dl = document.createElement("button"); dl.textContent = "Baixar";
+        dl.addEventListener("click", () => download(t.url, t.name.replace(" ", "-").toLowerCase() + ".webm"));
+        const del = document.createElement("button"); del.textContent = "Apagar";
+        del.addEventListener("click", () => { tracks = tracks.filter(x => x !== t); div.remove(); refreshBtns(); });
+        div.appendChild(audio); div.appendChild(vol); div.appendChild(dl); div.appendChild(del);
+        list.appendChild(div); refreshBtns();
+        status.textContent = tracks.length + " faixa(s) gravada(s). Grave outra por cima ou toque tudo junto.";
+      }
+      recBtn.addEventListener("click", async () => {
+        if(rec && rec.state === "recording"){ rec.stop(); return; }
+        try{
+          if(!stream) stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = [];
+          rec = new MediaRecorder(stream);
+          rec.ondataavailable = e => chunks.push(e.data);
+          rec.onstop = () => { addTrack(new Blob(chunks, { type: rec.mimeType || "audio/webm" })); recBtn.textContent = "● Gravar faixa"; recBtn.classList.add("danger"); };
+          rec.start(); recBtn.textContent = "■ Parar gravação"; status.textContent = "Gravando… toque em parar quando terminar.";
+          onCleanup(() => { if(rec && rec.state === "recording") try{ rec.stop(); }catch(e){} stopStream(stream); stream = null; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+      $("#gr-playall").addEventListener("click", () => {
+        playingEls = [];
+        tracks.forEach(t => {
+          const a = new Audio(t.url); a.volume = t.vol; a.play(); playingEls.push(a);
+        });
+        $("#gr-stopall").disabled = false;
+      });
+      $("#gr-stopall").addEventListener("click", () => { playingEls.forEach(a => { a.pause(); a.currentTime = 0; }); playingEls = []; $("#gr-stopall").disabled = true; });
+      $("#gr-mix").addEventListener("click", async () => {
+        status.textContent = "Misturando as faixas…";
+        try{
+          const bufs = [];
+          for(const t of tracks){ bufs.push(await audioCtx().decodeAudioData(await t.blob.arrayBuffer())); }
+          const sr = bufs[0].sampleRate, len = Math.max(...bufs.map(b => b.length));
+          const off = new OfflineAudioContext(2, len, sr);
+          bufs.forEach((b, i) => {
+            const s = off.createBufferSource(); s.buffer = b;
+            const g = off.createGain(); g.gain.value = tracks[i].vol;
+            s.connect(g); g.connect(off.destination); s.start();
+          });
+          const rendered = await off.startRendering();
+          download(URL.createObjectURL(encodeWAV(rendered)), "mix-universal.wav");
+          status.textContent = "Mix pronto e baixado em WAV.";
+        }catch(e){ status.innerHTML = "<span class='err'>Não consegui misturar: " + errMsg(e) + "</span>"; }
+      });
+    })();
+
+    /* ================= EDITOR DE ÁUDIO ================= */
+    (function(){
+      let buffer = null, srcNode = null;
+      const info = $("#ea-info"), wave = $("#ea-wave"), wctx = wave.getContext("2d");
+      function draw(){
+        const W = wave.width, H = wave.height;
+        wctx.clearRect(0, 0, W, H);
+        if(!buffer){ wctx.fillStyle = "#6d7789"; wctx.font = "15px Archivo"; wctx.fillText("A forma de onda aparece aqui.", 16, H / 2); return; }
+        const d = buffer.getChannelData(0), step = Math.ceil(d.length / W);
+        const s0 = (+$("#ea-start").value || 0) / buffer.duration, s1 = (+$("#ea-end").value || 0) / buffer.duration;
+        wctx.fillStyle = "rgba(255,178,36,.16)";
+        wctx.fillRect(s0 * W, 0, (s1 - s0) * W, H);
+        wctx.fillStyle = "#3fd4c8";
+        for(let x = 0; x < W; x++){
+          let min = 1, max = -1;
+          for(let i = 0; i < step; i++){ const v = d[x * step + i] || 0; if(v < min) min = v; if(v > max) max = v; }
+          wctx.fillRect(x, (1 - max) * H / 2, 1, Math.max(1, (max - min) * H / 2));
+        }
+      }
+      draw();
+      $("#ea-file").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        info.textContent = "Carregando " + f.name + "…";
+        try{
+          buffer = await audioCtx().decodeAudioData(await f.arrayBuffer());
+          $("#ea-start").value = 0; $("#ea-end").value = buffer.duration.toFixed(1);
+          $("#ea-start").max = buffer.duration; $("#ea-end").max = buffer.duration;
+          info.textContent = f.name + " · " + buffer.duration.toFixed(1) + "s · " + buffer.sampleRate + " Hz · " + buffer.numberOfChannels + " canal(is)";
+          ["ea-play","ea-export","ea-normalize"].forEach(id => $("#" + id).disabled = false);
+          draw();
+        }catch(err){ info.innerHTML = "<span class='err'>Não consegui ler esse arquivo.</span>"; }
+      });
+      ["ea-start","ea-end"].forEach(id => $("#" + id).addEventListener("input", draw));
+      function region(){
+        const s = Math.max(0, Math.min(+$("#ea-start").value || 0, buffer.duration));
+        const en = Math.max(s + 0.1, Math.min(+$("#ea-end").value || buffer.duration, buffer.duration));
+        return { s, en };
+      }
+      $("#ea-play").addEventListener("click", () => {
+        if(!buffer) return;
+        if(srcNode){ try{ srcNode.stop(); }catch(e){} srcNode = null; $("#ea-play").textContent = "Ouvir o trecho"; return; }
+        const { s, en } = region();
+        srcNode = audioCtx().createBufferSource(); srcNode.buffer = buffer;
+        const g = audioCtx().createGain(); g.gain.value = $("#ea-vol").value / 100;
+        srcNode.connect(g); g.connect(audioCtx().destination);
+        srcNode.start(0, s, en - s);
+        $("#ea-play").textContent = "Parar";
+        srcNode.onended = () => { srcNode = null; $("#ea-play").textContent = "Ouvir o trecho"; };
+      });
+      $("#ea-normalize").addEventListener("click", () => {
+        if(!buffer) return;
+        let peak = 0;
+        for(let c = 0; c < buffer.numberOfChannels; c++){ const d = buffer.getChannelData(c); for(let i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i])); }
+        if(peak > 0){ $("#ea-vol").value = Math.min(200, Math.round(100 * 0.95 / peak)); info.textContent = "Volume normalizado (pico em 95%). Ajuste fino no controle de volume."; }
+      });
+      $("#ea-export").addEventListener("click", async () => {
+        if(!buffer) return;
+        const { s, en } = region(), sr = buffer.sampleRate;
+        const off = new OfflineAudioContext(buffer.numberOfChannels, Math.ceil((en - s) * sr), sr);
+        const src = off.createBufferSource(); src.buffer = buffer;
+        const g = off.createGain(); g.gain.value = $("#ea-vol").value / 100;
+        src.connect(g); g.connect(off.destination); src.start(0, s, en - s);
+        const rendered = await off.startRendering();
+        download(URL.createObjectURL(encodeWAV(rendered)), "audio-editado.wav");
+      });
+    })();
+
+    /* ================= CONVERSOR DE VOZ ================= */
+    (function(){
+      let rec = null, stream = null, chunks = [], buf = null, curFx = "normal", curSrc = null;
+      const status = $("#vz-status"), recBtn = $("#vz-rec");
+      recBtn.addEventListener("click", async () => {
+        if(rec && rec.state === "recording"){ rec.stop(); return; }
+        try{
+          if(!stream) stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = []; rec = new MediaRecorder(stream);
+          rec.ondataavailable = e => chunks.push(e.data);
+          rec.onstop = async () => {
+            recBtn.textContent = "● Gravar";
+            const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+            buf = await audioCtx().decodeAudioData(await blob.arrayBuffer());
+            status.textContent = "Gravado (" + buf.duration.toFixed(1) + "s). Escolha um efeito pra ouvir.";
+            $("#vz-dl").disabled = false;
+          };
+          rec.start(); recBtn.textContent = "■ Parar"; status.textContent = "Gravando… fale alguma coisa!";
+          onCleanup(() => { if(rec && rec.state === "recording") try{ rec.stop(); }catch(e){} stopStream(stream); stream = null; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+      function buildChain(src, ctx, dest, fx){
+        if(fx === "grave"){ src.playbackRate.value = 0.62; src.connect(dest); }
+        else if(fx === "agudo"){ src.playbackRate.value = 1.55; src.connect(dest); }
+        else if(fx === "monstro"){ src.playbackRate.value = 0.45;
+          const f = ctx.createBiquadFilter ? null : null; src.connect(dest); }
+        else if(fx === "robo"){
+          const g = ctx.createGain(); g.gain.value = 0;
+          const o = ctx.createOscillator(); o.type = "square"; o.frequency.value = 55;
+          const og = ctx.createGain(); og.gain.value = 0.85;
+          o.connect(og); og.connect(g.gain); o.start();
+          src.connect(g); g.connect(dest);
+          src.onended = () => { try{ o.stop(); }catch(e){} };
+        }
+        else if(fx === "eco"){
+          const g = ctx.createGain(); g.gain.value = 0.85; src.connect(g); g.connect(dest);
+          const d = ctx.createDelay(1); d.delayTime.value = 0.22;
+          const fb = ctx.createGain(); fb.gain.value = 0.38;
+          const wet = ctx.createGain(); wet.gain.value = 0.5;
+          src.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(dest);
+        }
+        else src.connect(dest);
+      }
+      async function playFx(fx){
+        if(!buf) { status.textContent = "Grave sua voz primeiro."; return; }
+        curFx = fx;
+        if(curSrc){ try{ curSrc.stop(); }catch(e){} curSrc = null; }
+        const ctx = audioCtx();
+        let useBuf = buf;
+        if(fx === "reverso"){
+          useBuf = ctx.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
+          for(let c = 0; c < buf.numberOfChannels; c++){
+            const d = buf.getChannelData(c), o = useBuf.getChannelData(c);
+            for(let i = 0; i < buf.length; i++) o[i] = d[buf.length - 1 - i];
+          }
+        }
+        const src = ctx.createBufferSource(); src.buffer = useBuf;
+        buildChain(src, ctx, ctx.destination, fx);
+        src.start(); curSrc = src;
+        status.textContent = "Ouvindo efeito: " + fx + ".";
+      }
+      $$("#vz-fx [data-fx]").forEach(b => b.addEventListener("click", () => playFx(b.getAttribute("data-fx"))));
+      $("#vz-dl").addEventListener("click", async () => {
+        if(!buf) return;
+        status.textContent = "Gerando o WAV com o efeito " + curFx + "…";
+        let useBuf = buf;
+        if(curFx === "reverso"){
+          const ctx = audioCtx();
+          useBuf = ctx.createBuffer(buf.numberOfChannels, buf.length, buf.sampleRate);
+          for(let c = 0; c < buf.numberOfChannels; c++){
+            const d = buf.getChannelData(c), o = useBuf.getChannelData(c);
+            for(let i = 0; i < buf.length; i++) o[i] = d[buf.length - 1 - i];
+          }
+        }
+        const rate = curFx === "grave" ? 0.62 : curFx === "agudo" ? 1.55 : curFx === "monstro" ? 0.45 : 1;
+        const outLen = Math.ceil(useBuf.length / rate) + useBuf.sampleRate;
+        const off = new OfflineAudioContext(useBuf.numberOfChannels, outLen, useBuf.sampleRate);
+        const src = off.createBufferSource(); src.buffer = useBuf;
+        if(curFx === "robo"){
+          const g = off.createGain(); g.gain.value = 0;
+          const o = off.createOscillator(); o.type = "square"; o.frequency.value = 55;
+          const og = off.createGain(); og.gain.value = 0.85;
+          o.connect(og); og.connect(g.gain); src.connect(g); g.connect(off.destination);
+          o.start(); o.stop(off.duration);
+        } else if(curFx === "eco"){
+          buildChain(src, off, off.destination, "eco");
+        } else { src.playbackRate.value = rate; src.connect(off.destination); }
+        src.start();
+        const rendered = await off.startRendering();
+        download(URL.createObjectURL(encodeWAV(rendered)), "voz-" + curFx + ".wav");
+        status.textContent = "Baixado: voz-" + curFx + ".wav";
+      });
+    })();
+
+    /* ================= KARAOKÊ ================= */
+    (function(){
+      let orig = null, kara = null, curSrc = null;
+      const info = $("#kk-info");
+      function stopCur(){ if(curSrc){ try{ curSrc.stop(); }catch(e){} curSrc = null; } }
+      $("#kk-file").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        info.textContent = "Processando " + f.name + "…";
+        try{
+          orig = await audioCtx().decodeAudioData(await f.arrayBuffer());
+          if(orig.numberOfChannels < 2){ info.innerHTML = "<span class='err'>Esse arquivo é mono — o karaokê precisa de música estéreo.</span>"; return; }
+          kara = audioCtx().createBuffer(2, orig.length, orig.sampleRate);
+          const L = orig.getChannelData(0), R = orig.getChannelData(1);
+          const oL = kara.getChannelData(0), oR = kara.getChannelData(1);
+          for(let i = 0; i < orig.length; i++){ const v = (L[i] - R[i]) / 2; oL[i] = v; oR[i] = v; }
+          info.textContent = f.name + " · pronta: ouça a versão sem a voz.";
+          ["kk-playorig","kk-playkara","kk-stop","kk-dl"].forEach(id => $("#" + id).disabled = false);
+        }catch(err){ info.innerHTML = "<span class='err'>Não consegui ler esse arquivo.</span>"; }
+      });
+      function play(b){ stopCur(); curSrc = audioCtx().createBufferSource(); curSrc.buffer = b; curSrc.connect(audioCtx().destination); curSrc.start(); }
+      $("#kk-playorig").addEventListener("click", () => orig && play(orig));
+      $("#kk-playkara").addEventListener("click", () => kara && play(kara));
+      $("#kk-stop").addEventListener("click", stopCur);
+      $("#kk-dl").addEventListener("click", () => { if(kara) download(URL.createObjectURL(encodeWAV(kara)), "karaoke-sem-voz.wav"); });
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")) stopCur(); });
+    })();
+    </script>
+    <script>
+    "use strict";
+    function loadScript(src){
+      return new Promise((res, rej) => {
+        if(document.querySelector('script[src="' + src + '"]')) return res();
+        const s = document.createElement("script"); s.src = src;
+        s.onload = res; s.onerror = () => rej(new Error("falha ao carregar " + src));
+        document.head.appendChild(s);
+      });
+    }
+    function pickMime(){
+      const opts = ["video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
+      for(const m of opts) if(window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+      return "";
+    }
+
+    /* ================= MULTI CÂMERAS ================= */
+    (function(){
+      let cams = []; // {deviceId, label, stream, video, rec, chunks}
+      const status = $("#mc-status"), list = $("#mc-list"), grid = $("#mc-grid");
+      $("#mc-scan").addEventListener("click", async () => {
+        try{
+          status.textContent = "Pedindo permissão…";
+          const probe = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          stopStream(probe);
+          const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "videoinput");
+          list.innerHTML = "";
+          if(!devs.length){ status.textContent = "Nenhuma câmera encontrada."; return; }
+          devs.forEach((d, i) => {
+            const lab = document.createElement("label"); lab.className = "chk";
+            const cb = document.createElement("input"); cb.type = "checkbox"; cb.value = d.deviceId; cb.checked = true;
+            lab.appendChild(cb);
+            lab.appendChild(document.createTextNode(d.label || ("Câmera " + (i + 1))));
+            list.appendChild(lab);
+          });
+          status.textContent = devs.length + " câmera(s) encontrada(s). Marque as que quer usar juntas.";
+          $("#mc-open").disabled = false;
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+      function closeAll(){
+        cams.forEach(c => { if(c.rec && c.rec.state === "recording") try{ c.rec.stop(); }catch(e){} stopStream(c.stream); });
+        cams = []; grid.innerHTML = "";
+        $("#mc-rec").disabled = true; $("#mc-close").disabled = true;
+        $("#mc-rec").textContent = "● Gravar todas";
+      }
+      $("#mc-close").addEventListener("click", closeAll);
+      $("#mc-open").addEventListener("click", async () => {
+        closeAll();
+        const chosen = $$("#mc-list input[type=checkbox]:checked");
+        if(!chosen.length){ status.textContent = "Marque pelo menos uma câmera."; return; }
+        status.textContent = "Abrindo " + chosen.length + " câmera(s)…";
+        for(const cb of chosen){
+          const tile = document.createElement("div"); tile.className = "camtile";
+          const vid = document.createElement("video"); vid.playsInline = true; vid.muted = true; vid.autoplay = true;
+          const cap = document.createElement("div"); cap.className = "cap";
+          const name = cb.parentElement.textContent.trim();
+          cap.innerHTML = "<b>" + name + "</b>";
+          const photoBtn = document.createElement("button"); photoBtn.textContent = "Foto";
+          photoBtn.addEventListener("click", () => {
+            if(!vid.videoWidth) return;
+            const cv = document.createElement("canvas"); cv.width = vid.videoWidth; cv.height = vid.videoHeight;
+            cv.getContext("2d").drawImage(vid, 0, 0);
+            download(cv.toDataURL("image/png"), "foto-" + name.replace(/\s+/g, "-").toLowerCase() + ".png");
+          });
+          cap.appendChild(photoBtn);
+          tile.appendChild(vid); tile.appendChild(cap); grid.appendChild(tile);
+          try{
+            const stream = await navigator.mediaDevices.getUserMedia({
+              video: cb.value ? { deviceId: { exact: cb.value } } : true, audio: false });
+            vid.srcObject = stream;
+            cams.push({ deviceId: cb.value, label: name, stream, video: vid, rec: null, chunks: [] });
+          }catch(e){
+            cap.innerHTML = "<b>" + name + "</b> <span class='err'>não abriu: " + errMsg(e) + "</span>";
+          }
+        }
+        if(cams.length){ $("#mc-rec").disabled = false; $("#mc-close").disabled = false; status.textContent = cams.length + " câmera(s) ao vivo, lado a lado."; }
+        onCleanup(closeAll);
+      });
+      let recording = false;
+      $("#mc-rec").addEventListener("click", () => {
+        if(!recording){
+          const mime = pickMime();
+          $("#mc-dls").innerHTML = ""; $("#mc-dlpanel").classList.add("hidden");
+          cams.forEach(c => {
+            c.chunks = [];
+            c.rec = new MediaRecorder(c.stream, mime ? { mimeType: mime } : undefined);
+            c.rec.ondataavailable = e => c.chunks.push(e.data);
+            c.rec.onstop = () => {
+              const blob = new Blob(c.chunks, { type: c.rec.mimeType || "video/webm" });
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = "gravacao-" + c.label.replace(/\s+/g, "-").toLowerCase() + ".webm";
+              a.textContent = "Baixar gravação — " + c.label + " (" + (blob.size / 1048576).toFixed(1) + " MB)";
+              $("#mc-dls").appendChild(a);
+              $("#mc-dlpanel").classList.remove("hidden");
+            };
+            c.rec.start(250);
+          });
+          recording = true; $("#mc-rec").textContent = "■ Parar todas";
+          status.innerHTML = "<span class='err'>● Gravando todas as câmeras ao mesmo tempo…</span>";
+        } else {
+          cams.forEach(c => { if(c.rec && c.rec.state === "recording") c.rec.stop(); });
+          recording = false; $("#mc-rec").textContent = "● Gravar todas";
+          status.textContent = "Gravação encerrada em todas. Baixe os arquivos abaixo.";
+        }
+      });
+    })();
+
+    /* ================= SCANNER ================= */
+    (function(){
+      let stream = null, model = null, qrMode = false, qrRaf = 0;
+      const video = $("#sc-video"), status = $("#sc-status"), results = $("#sc-results");
+      const LABEL_PT = {
+        "cellular telephone": "Celular", "laptop": "Notebook / Laptop", "remote control": "Controle remoto",
+        "computer keyboard": "Teclado de computador", "mouse": "Mouse", "television": "Televisão",
+        "coffee mug": "Caneca", "cup": "Copo / xícara", "bottle": "Garrafa", "wine bottle": "Garrafa de vinho",
+        "book": "Livro", "notebook": "Caderno", "pen": "Caneta", "scissors": "Tesoura", "chair": "Cadeira",
+        "table": "Mesa", "car": "Carro", "bicycle": "Bicicleta", "motorcycle": "Moto", "dog": "Cachorro",
+        "cat": "Gato", "person": "Pessoa", "banana": "Banana", "apple": "Maçã", "orange": "Laranja",
+        "pizza": "Pizza", "sandwich": "Sanduíche", "umbrella": "Guarda-chuva", "backpack": "Mochila",
+        "handbag": "Bolsa", "suitcase": "Mala", "clock": "Relógio", "watch": "Relógio de pulso",
+        "glasses": "Óculos", "sunglasses": "Óculos de sol", "hat": "Chapéu / boné", "shoe": "Sapato / tênis",
+        "guitar": "Violão / guitarra", "microphone": "Microfone", "headphones": "Fone de ouvido",
+        "camera": "Câmera", "printer": "Impressora", "refrigerator": "Geladeira", "oven": "Forno",
+        "toaster": "Torradeira", "sink": "Pia", "bed": "Cama", "sofa": "Sofá", "lamp": "Luminária",
+        "ball": "Bola", "toy": "Brinquedo", "plant": "Planta", "flower": "Flor", "tree": "Árvore"
+      };
+      function ptLabel(en){
+        const key = en.toLowerCase();
+        for(const k in LABEL_PT) if(key.includes(k)) return LABEL_PT[k];
+        return null;
+      }
+      $("#sc-toggle").addEventListener("click", async () => {
+        if(stream){
+          stopStream(stream); stream = null; video.srcObject = null;
+          qrMode = false; cancelAnimationFrame(qrRaf);
+          $("#sc-toggle").textContent = "Ligar a câmera";
+          $("#sc-id").disabled = true; $("#sc-qr").disabled = true;
+          status.textContent = "Câmera desligada."; return;
+        }
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+          video.srcObject = stream; await video.play();
+          $("#sc-toggle").textContent = "Desligar";
+          $("#sc-id").disabled = false; $("#sc-qr").disabled = false;
+          status.textContent = "Câmera ligada. Aponte pra alguma coisa e toque em identificar.";
+          onCleanup(() => { stopStream(stream); stream = null; video.srcObject = null; cancelAnimationFrame(qrRaf); });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+      $("#sc-id").addEventListener("click", async () => {
+        if(!stream || !video.videoWidth) return;
+        status.textContent = "Carregando a IA de reconhecimento (só na primeira vez)…";
+        try{
+          if(!model){
+            await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js");
+            await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js");
+            model = await mobilenet.load();
+          }
+          status.textContent = "Analisando a imagem…";
+          const preds = await model.classify(video);
+          results.innerHTML = "";
+          if(!preds.length){ status.textContent = "Não consegui identificar. Aproxime mais e melhore a luz."; return; }
+          const top = preds[0];
+          const pt = ptLabel(top.className);
+          const head = document.createElement("div"); head.className = "pred";
+          head.innerHTML = "<b style='font-size:1.1rem'>Parece ser: " + (pt || top.className) + "</b><span class='big-read'>" + Math.round(top.probability * 100) + "%</span>";
+          results.appendChild(head);
+          preds.slice(1).forEach(p => {
+            const d = document.createElement("div"); d.className = "pred";
+            d.innerHTML = "<span>Também pode ser: " + (ptLabel(p.className) || p.className) + "</span><span class='big-read'>" + Math.round(p.probability * 100) + "%</span>";
+            results.appendChild(d);
+          });
+          status.textContent = "Identificação feita a partir da imagem da câmera, no seu aparelho.";
+        }catch(e){ status.innerHTML = "<span class='err'>A IA não carregou (precisa de internet na primeira vez). " + errMsg(e) + "</span>"; }
+      });
+      $("#sc-qr").addEventListener("click", async () => {
+        if(!stream) return;
+        if(qrMode){ qrMode = false; cancelAnimationFrame(qrRaf); $("#sc-qr").textContent = "Ler QR Code"; status.textContent = "Leitura de QR parada."; return; }
+        try{
+          await loadScript("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js");
+          qrMode = true; $("#sc-qr").textContent = "Parar leitura";
+          status.textContent = "Aponte pra um QR Code…";
+          const cv = document.createElement("canvas"), cx = cv.getContext("2d", { willReadFrequently: true });
+          const tick = () => {
+            if(!qrMode) return;
+            qrRaf = requestAnimationFrame(tick);
+            if(video.readyState !== 4 || !video.videoWidth) return;
+            cv.width = video.videoWidth; cv.height = video.videoHeight;
+            cx.drawImage(video, 0, 0);
+            const img = cx.getImageData(0, 0, cv.width, cv.height);
+            const code = jsQR(img.data, img.width, img.height);
+            if(code && code.data){
+              qrMode = false; $("#sc-qr").textContent = "Ler QR Code";
+              results.innerHTML = "";
+              const d = document.createElement("div"); d.className = "pred";
+              const wrap = document.createElement("span");
+              const b = document.createElement("b"); b.textContent = "QR Code lido:";
+              wrap.appendChild(b); wrap.appendChild(document.createElement("br"));
+              let url = null;
+              try{ const u = new URL(code.data); if(u.protocol === "http:" || u.protocol === "https:") url = u; }catch(e){}
+              if(url){
+                const a = document.createElement("a");
+                a.href = url.href; a.target = "_blank"; a.rel = "noopener";
+                a.style.color = "var(--teal)"; a.textContent = code.data;
+                wrap.appendChild(a);
+              } else {
+                wrap.appendChild(document.createTextNode(code.data));
+              }
+              d.appendChild(wrap);
+              results.appendChild(d);
+              status.innerHTML = "<span class='ok'>QR Code detectado.</span>";
+            }
+          };
+          tick();
+        }catch(e){ status.innerHTML = "<span class='err'>Não consegui carregar o leitor de QR. " + errMsg(e) + "</span>"; }
+      });
+    })();
+
+    /* ================= DETECTOR DE MOVIMENTO ================= */
+    (function(){
+      let stream = null, raf = 0, prev = null, lastShot = 0, beepOn = null;
+      const video = $("#mv-video"), status = $("#mv-status"), bar = $("#mv-bar"), gallery = $("#mv-gallery");
+      const cv = document.createElement("canvas"); cv.width = 96; cv.height = 72;
+      const cx = cv.getContext("2d", { willReadFrequently: true });
+      function beep(){
+        const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = 1320;
+        g.gain.setValueAtTime(0.25, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.3);
+      }
+      function loop(){
+        raf = requestAnimationFrame(loop);
+        if(video.readyState !== 4) return;
+        cx.drawImage(video, 0, 0, cv.width, cv.height);
+        const cur = cx.getImageData(0, 0, cv.width, cv.height).data;
+        if(prev){
+          let diff = 0; const n = cv.width * cv.height;
+          for(let i = 0; i < cur.length; i += 16) diff += Math.abs(cur[i] - prev[i]);
+          const pct = diff / (n / 4) / 255 * 100 * 4;
+          bar.style.width = Math.min(100, pct) + "%";
+          const sens = +$("#mv-sens").value;
+          const hot = pct > sens;
+          bar.classList.toggle("hot", hot);
+          if(hot){
+            status.innerHTML = "<span class='err'><b>Movimento detectado!</b></span> intensidade " + pct.toFixed(0) + "%";
+            const now = Date.now();
+            if(now - lastShot > 3000){
+              lastShot = now;
+              if($("#mv-beep").checked) beep();
+              if($("#mv-photo").checked && video.videoWidth){
+                const sc = document.createElement("canvas"); sc.width = video.videoWidth; sc.height = video.videoHeight;
+                sc.getContext("2d").drawImage(video, 0, 0);
+                const fig = document.createElement("figure");
+                const img = document.createElement("img"); img.src = sc.toDataURL("image/jpeg", 0.8); img.alt = "Captura de movimento";
+                const cap = document.createElement("figcaption");
+                cap.textContent = new Date().toLocaleTimeString("pt-BR");
+                fig.appendChild(img); fig.appendChild(cap);
+                const hint = gallery.querySelector(".hint"); if(hint) hint.remove();
+                gallery.prepend(fig);
+              }
+            }
+          } else status.innerHTML = "Vigiando… tudo quieto. Intensidade: " + pct.toFixed(0) + "%";
+        }
+        prev = cur;
+      }
+      $("#mv-toggle").addEventListener("click", async () => {
+        if(stream){
+          cancelAnimationFrame(raf); stopStream(stream); stream = null; video.srcObject = null; prev = null;
+          $("#mv-toggle").textContent = "Ligar a câmera"; status.textContent = "Câmera desligada."; bar.style.width = "0%"; return;
+        }
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          video.srcObject = stream; await video.play();
+          $("#mv-toggle").textContent = "Desligar"; status.textContent = "Vigiando…";
+          loop();
+          onCleanup(() => { cancelAnimationFrame(raf); stopStream(stream); stream = null; video.srcObject = null; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+    })();
+
+    /* ================= ESTÚDIO DE CÂMERA ================= */
+    (function(){
+      let stream = null, facing = "user", rec = null, chunks = [];
+      const video = $("#es-video"), result = $("#es-result");
+      async function startCam(){
+        stopStream(stream);
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: true });
+        video.srcObject = stream; video.style.filter = $("#es-filter").value;
+        await video.play();
+        $("#es-photo").disabled = false; $("#es-rec").disabled = false; $("#es-flip").disabled = false;
+      }
+      $("#es-toggle").addEventListener("click", async () => {
+        if(stream){
+          stopStream(stream); stream = null; video.srcObject = null;
+          $("#es-toggle").textContent = "Ligar a câmera";
+          $("#es-photo").disabled = true; $("#es-rec").disabled = true; $("#es-flip").disabled = true; return;
+        }
+        try{ await startCam(); $("#es-toggle").textContent = "Desligar";
+          onCleanup(() => { stopStream(stream); stream = null; video.srcObject = null; });
+        }catch(e){ result.innerHTML = "<p class='err'>" + errMsg(e) + "</p>"; }
+      });
+      $("#es-filter").addEventListener("change", e => { video.style.filter = e.target.value; });
+      $("#es-flip").addEventListener("click", async () => {
+        facing = facing === "user" ? "environment" : "user";
+        try{ await startCam(); }catch(e){ result.innerHTML = "<p class='err'>" + errMsg(e) + "</p>"; }
+      });
+      $("#es-photo").addEventListener("click", () => {
+        if(!video.videoWidth) return;
+        const cv = document.createElement("canvas"); cv.width = video.videoWidth; cv.height = video.videoHeight;
+        const c = cv.getContext("2d"); c.filter = $("#es-filter").value; c.drawImage(video, 0, 0);
+        const url = cv.toDataURL("image/png");
+        result.innerHTML = "";
+        const img = document.createElement("img"); img.src = url; img.alt = "Foto capturada";
+        img.style.cssText = "width:100%;border-radius:12px;display:block";
+        const b = document.createElement("button"); b.className = "teal"; b.textContent = "Baixar foto"; b.style.marginTop = "10px";
+        b.addEventListener("click", () => download(url, "foto-estudio.png"));
+        result.appendChild(img); result.appendChild(b);
+      });
+      $("#es-rec").addEventListener("click", () => {
+        if(rec && rec.state === "recording"){ rec.stop(); return; }
+        if(!stream) return;
+        chunks = [];
+        const mime = pickMime();
+        // grava já com o filtro aplicado, desenhando num canvas
+        const cv = document.createElement("canvas"); cv.width = video.videoWidth || 640; cv.height = video.videoHeight || 480;
+        const c = cv.getContext("2d");
+        let drawTimer = setInterval(() => { c.filter = $("#es-filter").value; c.drawImage(video, 0, 0, cv.width, cv.height); }, 33);
+        const cstream = cv.captureStream(30);
+        stream.getAudioTracks().forEach(t => cstream.addTrack(t));
+        rec = new MediaRecorder(cstream, mime ? { mimeType: mime } : undefined);
+        rec.ondataavailable = e => chunks.push(e.data);
+        rec.onstop = () => {
+          clearInterval(drawTimer);
+          $("#es-rec").textContent = "● Gravar vídeo";
+          const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          result.innerHTML = "";
+          const v = document.createElement("video"); v.src = url; v.controls = true; v.style.width = "100%";
+          const row = document.createElement("div"); row.className = "row"; row.style.marginTop = "10px";
+          const lbl = document.createElement("span"); lbl.className = "status"; lbl.innerHTML = "<b>Velocidade do replay:</b>";
+          row.appendChild(lbl);
+          [["0.25× lenta", 0.25], ["0.5× lenta", 0.5], ["1× normal", 1], ["1.5× rápida", 1.5], ["2× rápida", 2]].forEach(([t, r]) => {
+            const b = document.createElement("button"); b.textContent = t;
+            b.addEventListener("click", () => { v.playbackRate = r; v.play(); });
+            row.appendChild(b);
+          });
+          const dl = document.createElement("button"); dl.className = "teal"; dl.textContent = "Baixar vídeo";
+          dl.addEventListener("click", () => download(url, "video-estudio.webm"));
+          row.appendChild(dl);
+          result.appendChild(v); result.appendChild(row);
+        };
+        rec.start(250); $("#es-rec").textContent = "■ Parar gravação";
+      });
+    })();
+
+    /* ================= LEGENDAS AO VIVO ================= */
+    (function(){
+      let stream = null, recog = null, running = false, finalText = "";
+      const status = $("#lg-status"), cap = $("#lg-cap"), full = $("#lg-full"), video = $("#lg-video");
+      $("#lg-toggle").addEventListener("click", async () => {
+        if(running){
+          running = false;
+          if(recog) try{ recog.stop(); }catch(e){}
+          stopStream(stream); stream = null; video.srcObject = null;
+          $("#lg-toggle").textContent = "Começar (câmera + legenda)";
+          status.textContent = "Parado."; return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if(!SR){ status.innerHTML = "<span class='err'>Este navegador não tem reconhecimento de fala. No Android/PC, funciona no Chrome.</span>"; return; }
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          video.srcObject = stream; await video.play();
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; return; }
+        recog = new SR();
+        recog.lang = "pt-BR"; recog.continuous = true; recog.interimResults = true;
+        recog.onresult = e => {
+          let interim = "";
+          for(let i = e.resultIndex; i < e.results.length; i++){
+            const t = e.results[i][0].transcript;
+            if(e.results[i].isFinal){ finalText += (finalText && !/\s$/.test(finalText) ? " " : "") + t; }
+            else interim += t;
+          }
+          cap.textContent = (interim || finalText.slice(-90) || "…");
+          full.textContent = finalText || "—";
+          $("#lg-copy").disabled = !finalText;
+        };
+        recog.onerror = e => { if(e.error === "not-allowed") status.innerHTML = "<span class='err'>Permita o microfone pra legenda funcionar.</span>"; };
+        recog.onend = () => { if(running) try{ recog.start(); }catch(e){} };
+        running = true;
+        try{ recog.start(); }catch(e){}
+        $("#lg-toggle").textContent = "Parar";
+        status.innerHTML = "<span class='ok'>Ouvindo…</span> fale e veja a legenda aparecer sobre a câmera.";
+        onCleanup(() => { running = false; if(recog) try{ recog.stop(); }catch(e){} stopStream(stream); stream = null; video.srcObject = null; });
+      });
+      $("#lg-copy").addEventListener("click", async () => {
+        try{ await navigator.clipboard.writeText(finalText); status.textContent = "Transcrição copiada."; }
+        catch(e){ status.textContent = "Não consegui copiar automaticamente — selecione o texto abaixo."; }
+      });
+    })();
+
+    /* ================= VÍDEO COM FOTOS ================= */
+    (function(){
+      let imgs = [], musicFile = null;
+      $("#vf-photos").addEventListener("change", async e => {
+        imgs = [];
+        const thumbs = $("#vf-thumbs"); thumbs.innerHTML = "";
+        for(const f of e.target.files){
+          const url = URL.createObjectURL(f);
+          const im = new Image();
+          await new Promise(r => { im.onload = r; im.onerror = r; im.src = url; });
+          if(im.width) imgs.push(im);
+          const t = document.createElement("img"); t.src = url; t.alt = f.name; thumbs.appendChild(t);
+        }
+        $("#vf-gen").disabled = imgs.length < 2;
+        $("#vf-status").textContent = imgs.length ? imgs.length + " foto(s) pronta(s)." : "Escolha pelo menos 2 fotos.";
+      });
+      $("#vf-music").addEventListener("change", e => { musicFile = e.target.files[0] || null; });
+      $("#vf-gen").addEventListener("click", async () => {
+        if(imgs.length < 2) return;
+        const status = $("#vf-status"), result = $("#vf-result");
+        const btn = $("#vf-gen"); btn.disabled = true;
+        const W = 1280, H = 720, dur = +$("#vf-dur").value, fade = 0.6, fps = 30;
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const cx = cv.getContext("2d");
+        const stream = cv.captureStream(fps);
+        let audioEl = null, actx = null;
+        if(musicFile){
+          try{
+            audioEl = new Audio(URL.createObjectURL(musicFile));
+            actx = audioCtx();
+            const src = actx.createMediaElementSource(audioEl);
+            const dest = actx.createMediaStreamDestination();
+            src.connect(dest); src.connect(actx.destination);
+            dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+          }catch(e){ audioEl = null; }
+        }
+        const mime = pickMime();
+        const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 6000000 } : undefined);
+        const chunks = []; rec.ondataavailable = e => chunks.push(e.data);
+        const total = imgs.length * dur;
+        const done = new Promise(r => rec.onstop = r);
+        rec.start(250);
+        if(audioEl){ audioEl.loop = true; audioEl.play().catch(() => {}); }
+        const t0 = performance.now();
+        function drawCover(im, alpha){
+          const sc = Math.max(W / im.width, H / im.height);
+          const w = im.width * sc, h = im.height * sc;
+          cx.globalAlpha = alpha;
+          cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+          cx.globalAlpha = 1;
+        }
+        function frame(){
+          const el = (performance.now() - t0) / 1000;
+          if(el >= total){ rec.stop(); if(audioEl) audioEl.pause(); return; }
+          status.textContent = "Gerando vídeo… " + Math.round(el / total * 100) + "%";
+          const idx = Math.floor(el / dur), local = el - idx * dur;
+          cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+          drawCover(imgs[idx], 1);
+          if(local > dur - fade && idx + 1 < imgs.length) drawCover(imgs[idx + 1], (local - (dur - fade)) / fade);
+          requestAnimationFrame(frame);
+        }
+        frame();
+        await done;
+        const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        result.innerHTML = "";
+        const v = document.createElement("video"); v.src = url; v.controls = true; v.style.width = "100%";
+        const dl = document.createElement("button"); dl.className = "teal"; dl.textContent = "Baixar vídeo (" + (blob.size / 1048576).toFixed(1) + " MB)"; dl.style.marginTop = "10px";
+        dl.addEventListener("click", () => download(url, "video-com-fotos.webm"));
+        result.appendChild(v); result.appendChild(dl);
+        status.innerHTML = "<span class='ok'>Vídeo pronto!</span> Assista acima e baixe.";
+        btn.disabled = false;
+      });
+    })();
+    </script>
+    <script>
+    "use strict";
+    /* ================= MODO UNIVERSAL ================= */
+    (function(){
+      let active = false, micStream = null, camStream = null, uRec = null, uChunks = [];
+      const status = $("#u-status"), toggle = $("#u-toggle");
+      const tuner = createTuner(
+        { note: $("#u-note"), freq: $("#u-freq"), cents: $("#u-cents"), needle: $("#u-needle"), src: $("#u-src") },
+        () => 440);
+      const bpmDet = createBpmDetector(null,
+        { val: $("#u-bpm"), count: $("#u-beats"), energy: $("#u-energy") }, null);
+      const metro = createMetronome(
+        { bpm: $("#u-mbpm"), dots: $("#u-dots"), slider: $("#u-mslider"), toggle: $("#u-mtoggle") },
+        { bpm: 100, beats: 4, startLabel: "Iniciar" });
+      const seq = createSequencer($("#u-grid"), 8);
+      seq.setPattern([
+        [1,0,0,0, 1,0,0,0], [0,0,1,0, 0,0,1,0],
+        [1,0,1,0, 1,0,1,0], [0,0,0,0, 0,0,0,1]
+      ]);
+      $("#u-mslider").addEventListener("input", e => metro.setBpm(+e.target.value));
+      $("#u-mtap").addEventListener("click", () => metro.tap());
+      $("#u-mtoggle").addEventListener("click", () => metro.toggle());
+      const bBtn = $("#u-btoggle");
+      bBtn.addEventListener("click", () => { bBtn.textContent = seq.toggle() ? "Parar batida" : "Tocar batida"; });
+      $("#u-bbpm").addEventListener("input", e => { seq.setBpm(+e.target.value); $("#u-bbpmval").textContent = e.target.value; });
+
+      function setDots(on){
+        ["u-dot-cam","u-dot-mic","u-dot-bpm"].forEach(id => $("#" + id).classList.toggle("live", on));
+      }
+      async function startAll(){
+        toggle.disabled = true;
+        status.textContent = "Pedindo permissão de câmera e microfone…";
+        try{
+          camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+          $("#u-video").srcObject = camStream; await $("#u-video").play();
+        }catch(e){
+          status.innerHTML = "<span class='err'>Câmera: " + errMsg(e) + "</span> Tentando só o microfone…";
+        }
+        try{
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false } });
+          tuner.attach(micStream);
+          if(tuner.analyser) bpmDet.start(tuner.analyser);
+          $("#u-rec").disabled = false;
+          $("#u-recstatus").textContent = "Microfone ligado e compartilhado.";
+        }catch(e){
+          status.innerHTML = "<span class='err'>Microfone: " + errMsg(e) + "</span>";
+        }
+        active = true; setDots(true);
+        $("#u-dot-metro").classList.add("live"); $("#u-dot-beats").classList.add("live"); $("#u-dot-rec").classList.add("live");
+        toggle.textContent = "Desligar tudo";
+        status.innerHTML = "<span class='ok'>Tudo ligado ao mesmo tempo:</span> câmera com filtro, scanner, movimento, afinador, BPM, metrônomo, batidas, teclado, acordes, gravador, legendas, karaokê e editor — um microfone e uma câmera pra todos.";
+        toggle.disabled = false;
+        onCleanup(stopAll);
+      }
+      function stopAll(){
+        if(uRec && uRec.state === "recording") try{ uRec.stop(); }catch(e){}
+        tuner.stop(); bpmDet.stop(); metro.stop(); seq.stop();
+        bBtn.textContent = "Tocar batida";
+        stopStream(micStream); stopStream(camStream);
+        micStream = null; camStream = null;
+        $("#u-video").srcObject = null;
+        $("#u-rec").disabled = true;
+        active = false; setDots(false);
+        ["u-dot-metro","u-dot-beats","u-dot-rec"].forEach(id => $("#" + id).classList.remove("live"));
+        toggle.textContent = "Ativar tudo";
+        status.textContent = "Tudo desligado. Toque em “Ativar tudo” pra ligar de novo.";
+      }
+      toggle.addEventListener("click", () => { if(active) stopAll(); else startAll(); });
+
+      $("#u-photo").addEventListener("click", () => {
+        const v = $("#u-video");
+        if(!v.videoWidth) return;
+        const cv = document.createElement("canvas"); cv.width = v.videoWidth; cv.height = v.videoHeight;
+        cv.getContext("2d").drawImage(v, 0, 0);
+        const url = cv.toDataURL("image/png");
+        const box = $("#u-photoresult"); box.innerHTML = "";
+        const img = document.createElement("img"); img.src = url; img.alt = "Foto rápida do Modo Universal";
+        img.style.cssText = "width:100%;border-radius:10px;display:block";
+        const b = document.createElement("button"); b.className = "teal"; b.textContent = "Baixar foto"; b.style.marginTop = "8px";
+        b.addEventListener("click", () => download(url, "foto-universal.png"));
+        box.appendChild(img); box.appendChild(b);
+      });
+      // habilita foto quando a câmera estiver viva
+      setInterval(() => { $("#u-photo").disabled = !(camStream && $("#u-video").videoWidth); }, 800);
+
+      $("#u-rec").addEventListener("click", () => {
+        if(uRec && uRec.state === "recording"){ uRec.stop(); return; }
+        if(!micStream) return;
+        uChunks = [];
+        uRec = new MediaRecorder(micStream);
+        uRec.ondataavailable = e => uChunks.push(e.data);
+        uRec.onstop = () => {
+          $("#u-rec").textContent = "● Gravar";
+          const blob = new Blob(uChunks, { type: uRec.mimeType || "audio/webm" });
+          window.__uniBlob = blob;
+          $$("#view-universal [data-ufx]").forEach(b => b.disabled = false);
+          const url = URL.createObjectURL(blob);
+          const div = document.createElement("div"); div.className = "track";
+          const audio = document.createElement("audio"); audio.controls = true; audio.src = url;
+          const b = document.createElement("button"); b.textContent = "Baixar";
+          b.addEventListener("click", () => download(url, "gravacao-universal.webm"));
+          div.appendChild(audio); div.appendChild(b);
+          $("#u-tracks").appendChild(div);
+          $("#u-recstatus").textContent = "Gravação pronta — o afinador nem percebeu, continuou ouvindo.";
+        };
+        uRec.start();
+        $("#u-rec").textContent = "■ Parar";
+        $("#u-recstatus").textContent = "Gravando… (afinador e BPM continuam ativos)";
+      });
+    })();
+    </script>
+    <script>
+    "use strict";
+    /* ================= LIMPEZA DE ÁUDIO ================= */
+    (function(){
+      let orig = null, clean = null, curSrc = null;
+      const info = $("#lz-info");
+      function stopCur(){ if(curSrc){ try{ curSrc.stop(); }catch(e){} curSrc = null; } }
+      $("#lz-file").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        info.textContent = "Carregando " + f.name + "…";
+        try{
+          orig = await audioCtx().decodeAudioData(await f.arrayBuffer());
+          info.textContent = f.name + " · " + orig.duration.toFixed(1) + "s. Ajuste os controles e toque em “Limpar o áudio”.";
+          ["lz-process","lz-playorig"].forEach(id => $("#" + id).disabled = false);
+        }catch(err){ info.innerHTML = "<span class='err'>Não consegui ler esse arquivo.</span>"; }
+      });
+      $("#lz-process").addEventListener("click", async () => {
+        if(!orig) return;
+        info.textContent = "Limpando… (pode demorar em arquivos longos)";
+        const noiseAmt = +$("#lz-noise").value / 100, echoAmt = +$("#lz-echo").value / 100;
+        const sr = orig.sampleRate, nCh = orig.numberOfChannels;
+        // 1) filtros: corta zumbido grave e chiado extremo
+        const off = new OfflineAudioContext(nCh, orig.length, sr);
+        const src = off.createBufferSource(); src.buffer = orig;
+        const hp = off.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 60 + noiseAmt * 80;
+        const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 16000 - noiseAmt * 5000;
+        src.connect(hp); hp.connect(lp); lp.connect(off.destination); src.start();
+        let rendered = await off.startRendering();
+        // 2) porta de ruído + redução de eco, amostra a amostra
+        const frame = 1024;
+        clean = audioCtx().createBuffer(nCh, rendered.length, sr);
+        for(let c = 0; c < nCh; c++){
+          const d = rendered.getChannelData(c), o = clean.getChannelData(c);
+          // nível do ruído: percentil baixo das energias por quadro
+          const energies = [];
+          for(let i = 0; i + frame < d.length; i += frame){
+            let s = 0; for(let j = 0; j < frame; j += 8) s += d[i + j] * d[i + j];
+            energies.push(Math.sqrt(s / (frame / 8)));
+          }
+          energies.sort((a, b) => a - b);
+          const noiseFloor = energies[Math.floor(energies.length * 0.12)] || 0.005;
+          const th = noiseFloor * (1.2 + noiseAmt * 2.2);
+          const delaySamp = Math.floor(sr * 0.09);
+          let g = 1;
+          for(let i = 0; i < d.length; i++){
+            const target = Math.abs(d[i]) > th ? 1 : 0.12 + (1 - noiseAmt) * 0.5;
+            g += (target - g) * (target > g ? 0.02 : 0.002);
+            let v = d[i] * (noiseAmt > 0 ? g : 1);
+            if(echoAmt > 0 && i > delaySamp) v -= o[i - delaySamp] * 0.35 * echoAmt * g;
+            o[i] = v;
+          }
+        }
+        ["lz-playclean","lz-stop","lz-dl"].forEach(id => $("#" + id).disabled = false);
+        info.innerHTML = "<span class='ok'>Áudio limpo pronto.</span> Compare com o original e baixe.";
+      });
+      function play(b){ stopCur(); if(!b) return; curSrc = audioCtx().createBufferSource(); curSrc.buffer = b; curSrc.connect(audioCtx().destination); curSrc.start(); }
+      $("#lz-playorig").addEventListener("click", () => play(orig));
+      $("#lz-playclean").addEventListener("click", () => play(clean));
+      $("#lz-stop").addEventListener("click", stopCur);
+      $("#lz-dl").addEventListener("click", () => { if(clean) download(URL.createObjectURL(encodeWAV(clean)), "audio-limpo.wav"); });
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")) stopCur(); });
+    })();
+
+    /* ================= SINCRONIZADOR ÁUDIO × VÍDEO ================= */
+    (function(){
+      const video = $("#sv-video"), audio = $("#sv-audio"), status = $("#sv-status");
+      let haveV = false, haveA = false, driftTimer = null, useVideoSound = false;
+      function offset(){ return +$("#sv-offset").value / 1000; }
+      function syncPlay(){
+        if(!haveV || !haveA) return;
+        const t = Math.max(0, video.currentTime + offset());
+        try{ audio.currentTime = t; }catch(e){}
+        video.muted = !useVideoSound;
+        video.play(); audio.play();
+        $("#sv-play").textContent = "Pausar";
+        clearInterval(driftTimer);
+        driftTimer = setInterval(() => {
+          if(video.paused) return;
+          const want = video.currentTime + offset();
+          if(Math.abs(audio.currentTime - want) > 0.08) try{ audio.currentTime = want; }catch(e){}
+        }, 400);
+      }
+      function syncPause(){
+        video.pause(); audio.pause();
+        $("#sv-play").textContent = "Tocar junto";
+        clearInterval(driftTimer);
+      }
+      $("#sv-video-file").addEventListener("change", e => {
+        const f = e.target.files[0]; if(!f) return;
+        video.src = URL.createObjectURL(f); haveV = true;
+        status.textContent = haveA ? "Tudo pronto: toque em “Tocar junto”." : "Vídeo ok. Agora carregue o áudio.";
+        $("#sv-play").disabled = !(haveV && haveA); $("#sv-mute-video").disabled = false;
+      });
+      $("#sv-audio-file").addEventListener("change", e => {
+        const f = e.target.files[0]; if(!f) return;
+        audio.src = URL.createObjectURL(f); haveA = true;
+        status.textContent = haveV ? "Tudo pronto: toque em “Tocar junto”." : "Áudio ok. Agora carregue o vídeo.";
+        $("#sv-play").disabled = !(haveV && haveA);
+      });
+      $("#sv-play").addEventListener("click", () => { (video.paused ? syncPlay : syncPause)(); });
+      video.addEventListener("seeked", () => { if(haveA && !video.paused) try{ audio.currentTime = video.currentTime + offset(); }catch(e){} });
+      video.addEventListener("ended", syncPause);
+      $("#sv-offset").addEventListener("input", e => {
+        $("#sv-offval").textContent = e.target.value + " ms";
+        if(!video.paused) try{ audio.currentTime = video.currentTime + offset(); }catch(err){}
+      });
+      $$("#view-sincronizador [data-off]").forEach(b => b.addEventListener("click", () => {
+        const sl = $("#sv-offset"); sl.value = Math.max(-2000, Math.min(2000, +sl.value + (+b.getAttribute("data-off"))));
+        sl.dispatchEvent(new Event("input"));
+      }));
+      $("#sv-mute-video").addEventListener("click", e => {
+        useVideoSound = !useVideoSound;
+        video.muted = !useVideoSound;
+        e.target.textContent = "Usar som do vídeo: " + (useVideoSound ? "sim" : "não");
+      });
+      document.addEventListener("click", e => { if(e.target.closest("[data-go]")) syncPause(); });
+    })();
+
+    /* ================= GESTOS DA MÃO ================= */
+    (function(){
+      let stream = null, hands = null, raf = 0, running = false, sending = false;
+      const video = $("#gs-video"), canvas = $("#gs-canvas"), ctx2 = canvas.getContext("2d");
+      const status = $("#gs-status");
+      function fingerStates(lm){
+        // pontas vs juntas (índice 8,12,16,20 / articulações 6,10,14,18); polegar à parte
+        const up = [];
+        [8, 12, 16, 20].forEach((tip, i) => up.push(lm[tip].y < lm[tip - 2].y ? 1 : 0));
+        const thumb = Math.abs(lm[4].x - lm[9].x) > Math.abs(lm[3].x - lm[9].x) ? 1 : 0;
+        return { up, thumb, count: up.reduce((a, b) => a + b, 0) + thumb };
+      }
+      function gestureName(fs){
+        const [i, m, r, p] = fs.up;
+        if(fs.count === 5) return "Palma aberta ✋".replace(" ✋", "");
+        if(fs.count === 0) return "Punho fechado";
+        if(fs.thumb && fs.count === 1) return "Joinha 👍".replace(" 👍", "");
+        if(i && m && !r && !p && !fs.thumb) return "Sinal de paz / vitória";
+        if(i && !m && !r && !p && !fs.thumb) return "Apontando";
+        if(i && !m && !r && p && fs.thumb) return "Hang loose / me liga";
+        if(i && m && r && !p) return "Três dedos";
+        return "Gesto livre — " + fs.count + " dedo(s)";
+      }
+      function onResults(res){
+        canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 480;
+        ctx2.clearRect(0, 0, canvas.width, canvas.height);
+        if(res.multiHandLandmarks && res.multiHandLandmarks.length){
+          const lm = res.multiHandLandmarks[0];
+          const handed = (res.multiHandedness && res.multiHandedness[0] && res.multiHandedness[0].label) || "";
+          ctx2.fillStyle = "#ffb224"; ctx2.strokeStyle = "#3fd4c8"; ctx2.lineWidth = 2;
+          const CONN = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+          CONN.forEach(([a, b]) => { ctx2.beginPath(); ctx2.moveTo(lm[a].x * canvas.width, lm[a].y * canvas.height); ctx2.lineTo(lm[b].x * canvas.width, lm[b].y * canvas.height); ctx2.stroke(); });
+          lm.forEach(p => { ctx2.beginPath(); ctx2.arc(p.x * canvas.width, p.y * canvas.height, 4, 0, 7); ctx2.fill(); });
+          const fs = fingerStates(lm);
+          $("#gs-fingers").textContent = fs.count;
+          $("#gs-hand").textContent = handed === "Left" ? "esquerda" : handed === "Right" ? "direita" : "—";
+          $("#gs-gesture").textContent = gestureName(fs);
+        } else {
+          $("#gs-fingers").textContent = "—"; $("#gs-gesture").textContent = "Mostre sua mão pra câmera";
+        }
+      }
+      async function loopSend(){
+        if(!running) return;
+        raf = requestAnimationFrame(loopSend);
+        if(sending || video.readyState !== 4) return;
+        sending = true;
+        try{ await hands.send({ image: video }); }catch(e){}
+        sending = false;
+      }
+      $("#gs-toggle").addEventListener("click", async () => {
+        if(running){
+          running = false; cancelAnimationFrame(raf);
+          stopStream(stream); stream = null; video.srcObject = null;
+          $("#gs-toggle").textContent = "Ligar a câmera"; status.textContent = "Câmera desligada."; return;
+        }
+        try{
+          status.textContent = "Carregando a IA da mão (só na primeira vez)…";
+          if(!hands){
+            await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js");
+            hands = new Hands({ locateFile: f => "https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/" + f });
+            hands.setOptions({ maxNumHands: 1, modelComplexity: 0, minDetectionConfidence: 0.6, minTrackingConfidence: 0.5 });
+            hands.onResults(onResults);
+          }
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+          video.srcObject = stream; await video.play();
+          video.style.transform = "scaleX(-1)"; canvas.style.transform = "scaleX(-1)";
+          running = true; loopSend();
+          $("#gs-toggle").textContent = "Desligar";
+          status.innerHTML = "<span class='ok'>Lendo sua mão…</span> faça um gesto na frente da câmera.";
+          onCleanup(() => { running = false; cancelAnimationFrame(raf); stopStream(stream); stream = null; video.srcObject = null; });
+        }catch(e){ status.innerHTML = "<span class='err'>" + errMsg(e) + "</span>"; }
+      });
+    })();
+
+    /* ================= EDITOR DE VÍDEO ================= */
+    (function(){
+      let v1 = null, v2 = null, music = null;
+      const preview = $("#ev-preview"), info = $("#ev-info"), status = $("#ev-status");
+      function loadInto(file, which){
+        return new Promise(res => {
+          const el = document.createElement("video");
+          el.muted = true; el.playsInline = true; el.preload = "auto";
+          el.src = URL.createObjectURL(file);
+          el.onloadedmetadata = () => res(el);
+          el.onerror = () => res(null);
+        });
+      }
+      $("#ev-v1").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        v1 = await loadInto(f);
+        if(v1){
+          preview.src = v1.src;
+          $("#ev-start").value = 0; $("#ev-end").value = v1.duration.toFixed(1);
+          info.textContent = "Vídeo 1: " + f.name + " · " + v1.duration.toFixed(1) + "s" + (v2 ? " + vídeo 2 de " + v2.duration.toFixed(1) + "s" : "");
+          $("#ev-export").disabled = false;
+        }
+      });
+      $("#ev-v2").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        v2 = await loadInto(f);
+        if(v2 && v1) info.textContent = "Dois vídeos: serão juntados um depois do outro (" + (v1.duration + v2.duration).toFixed(1) + "s no total, antes do corte).";
+      });
+      $("#ev-music").addEventListener("change", e => { music = e.target.files[0] || null; });
+      function seekTo(el, t){ return new Promise(r => { const h = () => { el.removeEventListener("seeked", h); r(); }; el.addEventListener("seeked", h); el.currentTime = t; }); }
+      $("#ev-export").addEventListener("click", async () => {
+        if(!v1) return;
+        const btn = $("#ev-export"); btn.disabled = true;
+        status.textContent = "Preparando a exportação…";
+        const W = 854, H = 480;
+        const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const cx = cv.getContext("2d");
+        const stream = cv.captureStream(30);
+        const actx = audioCtx();
+        const dest = actx.createMediaStreamDestination();
+        let musicEl = null, v1src = null, v2src = null;
+        try{
+          if(music){
+            musicEl = new Audio(URL.createObjectURL(music));
+            const ms = actx.createMediaElementSource(musicEl);
+            ms.connect(dest); ms.connect(actx.destination);
+          } else {
+            v1src = actx.createMediaElementSource(v1);
+            v1src.connect(dest); v1src.connect(actx.destination);
+            if(v2){ v2src = actx.createMediaElementSource(v2); v2src.connect(dest); v2src.connect(actx.destination); }
+          }
+        }catch(e){ /* sem áudio no export */ }
+        dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        const mime = pickMime();
+        const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 5000000 } : undefined);
+        const chunks = []; rec.ondataavailable = e => chunks.push(e.data);
+        const doneP = new Promise(r => rec.onstop = r);
+        const start = Math.max(0, +$("#ev-start").value || 0);
+        const end = Math.min(v1.duration, (+$("#ev-end").value || v1.duration));
+        const text = $("#ev-text").value.trim(), pos = $("#ev-pos").value;
+        function drawFrame(el){
+          const sc = Math.max(W / el.videoWidth, H / el.videoHeight);
+          const w = el.videoWidth * sc, h = el.videoHeight * sc;
+          cx.fillStyle = "#000"; cx.fillRect(0, 0, W, H);
+          cx.drawImage(el, (W - w) / 2, (H - h) / 2, w, h);
+          if(text){
+            cx.font = "800 40px Archivo, sans-serif"; cx.textAlign = "center";
+            const y = pos === "top" ? 56 : pos === "center" ? H / 2 : H - 30;
+            cx.lineWidth = 8; cx.strokeStyle = "rgba(0,0,0,.75)";
+            cx.strokeText(text, W / 2, y); cx.fillStyle = "#fff"; cx.fillText(text, W / 2, y);
+          }
+        }
+        async function playSegment(el, from, to){
+          await seekTo(el, from);
+          el.muted = !!music; el.volume = 1;
+          const draw = setInterval(() => drawFrame(el), 33);
+          await el.play();
+          if(musicEl && el === v1){ musicEl.currentTime = 0; musicEl.play().catch(() => {}); }
+          await new Promise(r => {
+            const chk = setInterval(() => { if(el.currentTime >= to || el.ended){ clearInterval(chk); r(); } }, 100);
+          });
+          clearInterval(draw); el.pause();
+        }
+        rec.start(250);
+        await playSegment(v1, start, Math.max(start + 0.2, end));
+        if(v2) await playSegment(v2, 0, v2.duration);
+        if(musicEl) musicEl.pause();
+        rec.stop(); await doneP;
+        const blob = new Blob(chunks, { type: rec.mimeType || "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const box = $("#ev-result"); box.innerHTML = "";
+        const v = document.createElement("video"); v.src = url; v.controls = true; v.style.width = "100%";
+        const dl = document.createElement("button"); dl.className = "teal"; dl.textContent = "Baixar vídeo editado (" + (blob.size / 1048576).toFixed(1) + " MB)"; dl.style.marginTop = "10px";
+        dl.addEventListener("click", () => download(url, "video-editado.webm"));
+        box.appendChild(v); box.appendChild(dl);
+        status.innerHTML = "<span class='ok'>Vídeo exportado!</span>";
+        btn.disabled = false;
+      });
+    })();
+
+    /* ================= MODO UNIVERSAL — painéis extras ================= */
+    (function(){
+      const uVideo = $("#u-video");
+      $("#u-filter").addEventListener("change", e => { uVideo.style.filter = e.target.value; });
+
+      /* movimento usando a câmera compartilhada */
+      const mcv = document.createElement("canvas"); mcv.width = 96; mcv.height = 72;
+      const mcx = mcv.getContext("2d", { willReadFrequently: true });
+      let mPrev = null;
+      setInterval(() => {
+        const bar = $("#u-movbar"), st = $("#u-movstatus");
+        if(!uVideo.srcObject || uVideo.readyState !== 4){ st.textContent = "Câmera desligada."; bar.style.width = "0%"; return; }
+        $("#u-dot-move").classList.add("live");
+        mcx.drawImage(uVideo, 0, 0, mcv.width, mcv.height);
+        const cur = mcx.getImageData(0, 0, mcv.width, mcv.height).data;
+        if(mPrev){
+          let diff = 0; const n = mcv.width * mcv.height;
+          for(let i = 0; i < cur.length; i += 16) diff += Math.abs(cur[i] - mPrev[i]);
+          const pct = diff / (n / 4) / 255 * 100 * 4;
+          bar.style.width = Math.min(100, pct) + "%";
+          bar.classList.toggle("hot", pct > 12);
+          st.innerHTML = pct > 12 ? "<span class='err'><b>Movimento agora!</b></span> " + pct.toFixed(0) + "%" : "Quieto · " + pct.toFixed(0) + "%";
+        }
+        mPrev = cur;
+      }, 160);
+
+      /* scanner rápido na câmera compartilhada */
+      let uModel = null;
+      setInterval(() => { $("#u-scan").disabled = !(uVideo.srcObject && uVideo.videoWidth); }, 800);
+      $("#u-scan").addEventListener("click", async () => {
+        const box = $("#u-scanres"); box.innerHTML = "";
+        const p = document.createElement("p"); p.className = "status"; p.textContent = "Analisando…"; box.appendChild(p);
+        try{
+          if(!uModel){
+            await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js");
+            await loadScript("https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js");
+            uModel = await mobilenet.load();
+          }
+          const preds = await uModel.classify(uVideo);
+          box.innerHTML = "";
+          $("#u-dot-scan").classList.add("live");
+          if(preds.length){
+            const d = document.createElement("div"); d.className = "pred";
+            const b = document.createElement("b"); b.textContent = preds[0].className;
+            const s = document.createElement("span"); s.className = "big-read"; s.textContent = Math.round(preds[0].probability * 100) + "%";
+            d.appendChild(b); d.appendChild(s); box.appendChild(d);
+          } else p.textContent = "Não identifiquei — aproxime mais.";
+        }catch(e){ p.innerHTML = "<span class='err'>IA indisponível: " + errMsg(e) + "</span>"; }
+      });
+
+      /* teclado rápido: 1 oitava + sustenido */
+      (function(){
+        const piano = $("#u-piano");
+        const WHITE = [["C","Dó"],["D","Ré"],["E","Mi"],["F","Fá"],["G","Sol"],["A","Lá"],["B","Si"],["C2","Dó"]];
+        const SEMI = { C:0,"C#":1,D:2,"D#":3,E:4,F:5,"F#":6,G:7,"G#":8,A:9,"A#":10,B:11,C2:12 };
+        const BLACKAFTER = { 0:"C#", 1:"D#", 3:"F#", 4:"G#", 5:"A#" };
+        function noteOn(el, semi){
+          const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = midiFreq(60 + semi, 440);
+          g.gain.setValueAtTime(0.0001, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 1);
+          el.classList.add("press"); setTimeout(() => el.classList.remove("press"), 220);
+        }
+        WHITE.forEach(([name, label], i) => {
+          const w = document.createElement("button"); w.className = "wkey";
+          w.innerHTML = "<small>" + label + "</small>";
+          w.addEventListener("pointerdown", e => { e.preventDefault(); noteOn(w, SEMI[name]); });
+          piano.appendChild(w);
+          if(i in BLACKAFTER){
+            const b = document.createElement("button"); b.className = "bkey";
+            b.style.left = ((i + 1) / WHITE.length * 100) + "%";
+            b.style.width = (100 / WHITE.length * 0.62) + "%";
+            const nm = BLACKAFTER[i];
+            b.addEventListener("pointerdown", e => { e.preventDefault(); noteOn(b, SEMI[nm]); });
+            piano.appendChild(b);
+          }
+        });
+        $("#u-dot-synth").classList.add("live");
+      })();
+
+      /* acordes + melodia compactos */
+      let uProg = [], uMel = [];
+      function uTone(midi, when, dur, type, vol){
+        const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = midiFreq(midi, 440);
+        g.gain.setValueAtTime(0.0001, when);
+        g.gain.exponentialRampToValueAtTime(vol, when + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+        o.connect(g); g.connect(ctx.destination); o.start(when); o.stop(when + dur + 0.05);
+      }
+      $("#u-genchords").addEventListener("click", () => {
+        const root = 60 + (+$("#u-key").value);
+        const minorKey = +$("#u-key").value === 9;
+        const progs = minorKey ? [[0,1],[8,0],[10,0],[7,0]] : [[0,0],[7,0],[9,1],[5,0]];
+        uProg = progs.map(([iv, mn]) => ({ root: root + iv, minor: !!mn }));
+        const penta = minorKey ? [0, 3, 5, 7, 10] : [0, 2, 4, 7, 9];
+        uMel = [];
+        for(let i = 0; i < 16; i++) uMel.push(root + 12 + penta[Math.floor(Math.random() * penta.length)]);
+        $("#u-chordnames").textContent = uProg.map(c =>
+          NOTE_NAMES[((c.root % 12) + 12) % 12].replace("#", "♯") + (c.minor ? "m" : "")).join("  ·  ");
+        $("#u-playchords").disabled = false;
+        $("#u-dot-chords").classList.add("live");
+      });
+      $("#u-playchords").addEventListener("click", () => {
+        if(!uProg.length) return;
+        audioCtx();
+        const beat = 60 / 100, t0 = audioCtx().currentTime + 0.08;
+        uProg.forEach((ch, ci) => {
+          const t = t0 + ci * 4 * beat;
+          [0, ch.minor ? 3 : 4, 7].forEach(iv => uTone(ch.root, t, beat * 3.8, "triangle", 0.15));
+          for(let i = 0; i < 4; i++) uTone(uMel[ci * 4 + i] + 12, t + i * beat, beat * 0.9, "square", 0.06);
+        });
+      });
+
+      /* efeitos de voz na última gravação do universal */
+      $$("#view-universal [data-ufx]").forEach(b => b.addEventListener("click", async () => {
+        if(!window.__uniBlob) return;
+        const fx = b.getAttribute("data-ufx");
+        const buf = await audioCtx().decodeAudioData(await window.__uniBlob.arrayBuffer());
+        const ctx = audioCtx(), src = ctx.createBufferSource(); src.buffer = buf;
+        if(fx === "grave"){ src.playbackRate.value = 0.62; src.connect(ctx.destination); }
+        else if(fx === "agudo"){ src.playbackRate.value = 1.55; src.connect(ctx.destination); }
+        else if(fx === "robo"){
+          const g = ctx.createGain(); g.gain.value = 0;
+          const o = ctx.createOscillator(); o.type = "square"; o.frequency.value = 55;
+          const og = ctx.createGain(); og.gain.value = 0.85;
+          o.connect(og); og.connect(g.gain); o.start();
+          src.connect(g); g.connect(ctx.destination);
+          src.onended = () => { try{ o.stop(); }catch(e){} };
+        } else if(fx === "eco"){
+          const g = ctx.createGain(); g.gain.value = 0.85; src.connect(g); g.connect(ctx.destination);
+          const d = ctx.createDelay(1); d.delayTime.value = 0.22;
+          const fb = ctx.createGain(); fb.gain.value = 0.38;
+          const wet = ctx.createGain(); wet.gain.value = 0.5;
+          src.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(ctx.destination);
+        }
+        src.start();
+      }));
+
+      /* legendas no universal */
+      let uRecog = null, uCapOn = false;
+      $("#u-captoggle").addEventListener("click", () => {
+        const btn = $("#u-captoggle"), cap = $("#u-cap");
+        if(uCapOn){ uCapOn = false; if(uRecog) try{ uRecog.stop(); }catch(e){} btn.textContent = "Ligar legenda"; return; }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if(!SR){ cap.textContent = "Este navegador não tem reconhecimento de fala (use o Chrome)."; return; }
+        uRecog = new SR(); uRecog.lang = "pt-BR"; uRecog.continuous = true; uRecog.interimResults = true;
+        uRecog.onresult = e => {
+          let txt = "";
+          for(let i = e.resultIndex; i < e.results.length; i++) txt += e.results[i][0].transcript;
+          cap.textContent = txt || "…";
+        };
+        uRecog.onend = () => { if(uCapOn) try{ uRecog.start(); }catch(e){} };
+        uCapOn = true;
+        try{ uRecog.start(); }catch(e){}
+        btn.textContent = "Desligar legenda";
+        $("#u-dot-cap").classList.add("live");
+      });
+      setInterval(() => { $("#u-captoggle").disabled = !uVideo.srcObject && !uCapOn; }, 900);
+
+      /* karaokê + editor rápidos (arquivos) */
+      let kkBuf = null, edBuf = null, kkSrc = null;
+      const fstatus = $("#u-filestatus");
+      $("#u-kkfile").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        try{
+          const orig = await audioCtx().decodeAudioData(await f.arrayBuffer());
+          if(orig.numberOfChannels < 2){ fstatus.textContent = "Karaokê precisa de música estéreo."; return; }
+          kkBuf = audioCtx().createBuffer(2, orig.length, orig.sampleRate);
+          const L = orig.getChannelData(0), R = orig.getChannelData(1);
+          const oL = kkBuf.getChannelData(0), oR = kkBuf.getChannelData(1);
+          for(let i = 0; i < orig.length; i++){ const v = (L[i] - R[i]) / 2; oL[i] = v; oR[i] = v; }
+          ["u-kkplay","u-kkstop","u-kkdl"].forEach(id => $("#" + id).disabled = false);
+          fstatus.textContent = "Karaokê pronto: " + f.name;
+          $("#u-dot-files").classList.add("live");
+        }catch(err){ fstatus.textContent = "Não consegui ler essa música."; }
+      });
+      $("#u-kkplay").addEventListener("click", () => {
+        if(!kkBuf) return;
+        if(kkSrc) try{ kkSrc.stop(); }catch(e){}
+        kkSrc = audioCtx().createBufferSource(); kkSrc.buffer = kkBuf; kkSrc.connect(audioCtx().destination); kkSrc.start();
+      });
+      $("#u-kkstop").addEventListener("click", () => { if(kkSrc) try{ kkSrc.stop(); }catch(e){} kkSrc = null; });
+      $("#u-kkdl").addEventListener("click", () => { if(kkBuf) download(URL.createObjectURL(encodeWAV(kkBuf)), "karaoke-universal.wav"); });
+      $("#u-edfile").addEventListener("change", async e => {
+        const f = e.target.files[0]; if(!f) return;
+        try{
+          edBuf = await audioCtx().decodeAudioData(await f.arrayBuffer());
+          $("#u-edstart").value = 0; $("#u-edend").value = edBuf.duration.toFixed(1);
+          ["u-edplay","u-edexp"].forEach(id => $("#" + id).disabled = false);
+          fstatus.textContent = "Áudio pronto pra editar: " + f.name + " (" + edBuf.duration.toFixed(1) + "s)";
+        }catch(err){ fstatus.textContent = "Não consegui ler esse áudio."; }
+      });
+      let edSrc = null;
+      $("#u-edplay").addEventListener("click", () => {
+        if(!edBuf) return;
+        if(edSrc){ try{ edSrc.stop(); }catch(e){} edSrc = null; return; }
+        const s = Math.max(0, +$("#u-edstart").value || 0), en = Math.min(edBuf.duration, +$("#u-edend").value || edBuf.duration);
+        edSrc = audioCtx().createBufferSource(); edSrc.buffer = edBuf; edSrc.connect(audioCtx().destination);
+        edSrc.start(0, s, Math.max(0.1, en - s)); edSrc.onended = () => edSrc = null;
+      });
+      $("#u-edexp").addEventListener("click", async () => {
+        if(!edBuf) return;
+        const s = Math.max(0, +$("#u-edstart").value || 0), en = Math.min(edBuf.duration, +$("#u-edend").value || edBuf.duration);
+        const off = new OfflineAudioContext(edBuf.numberOfChannels, Math.ceil((en - s) * edBuf.sampleRate), edBuf.sampleRate);
+        const src = off.createBufferSource(); src.buffer = edBuf; src.connect(off.destination);
+        src.start(0, s, en - s);
+        const rendered = await off.startRendering();
+        download(URL.createObjectURL(encodeWAV(rendered)), "trecho-universal.wav");
+      });
+    })();
+    </script>
+  </body>
+</html>

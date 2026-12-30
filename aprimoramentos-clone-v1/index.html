@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KAI — Estúdio de prompt e raciocínio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#060612;color:#eef}
+header{padding:18px;background:linear-gradient(120deg,#1b0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#bcd}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.cartao{background:#101024;border:1px solid #7b2ff7;border-radius:14px;padding:16px}
+button{background:#7b2ff7;color:#fff;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+button:hover{background:#00a8cc}textarea,input,select{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#eef;margin:5px 0}
+textarea{min-height:100px}.modos button{background:#1c1c38}.modos button.ativa{background:#00a8cc}
+pre{white-space:pre-wrap;background:#0b0b1e;border:1px solid #333;border-radius:10px;padding:12px}
+.aviso{color:#ffd166}.ok{color:#4ade80}.erro{color:#ff7b7b}label{font-size:14px;color:#bcd}
+</style></head><body>
+<header><h1>⚡ KAI — Estúdio de prompt e raciocínio</h1>
+<p>Modos pensar, resumir, criar e estudar; biblioteca de modelos; prompt final copiável e validador de saída estruturada. Sem modelo conectado, nada é fingido: as ajudas locais são locais.</p></header>
+<main>
+<section class="cartao">
+<div class="modos" id="modos"></div>
+<p id="inspiracao" class="aviso"></p>
+<label>Modelo da biblioteca<select id="modelo"></select></label>
+<label>Tema / pedido<textarea id="tema">como organizar o Projeto Transformação para crescer sem perder qualidade</textarea></label>
+<label>Contexto<input id="contexto" placeholder="ex.: alunos presenciais e online, equipe pequena"></label>
+<label>Formato<select id="formato"><option value="texto">Texto livre</option><option value="json">JSON estruturado</option></select></label>
+<button id="montar">Montar prompt final</button>
+<button id="copiar">Copiar prompt</button>
+<button id="resumir">Resumir texto localmente</button>
+<button id="estudar">Perguntas de estudo</button>
+<pre id="saida">O prompt final aparece aqui.</pre>
+</section>
+<section class="cartao">
+<h2>Validar saída estruturada (JSON)</h2>
+<textarea id="json">{"titulo":"Plano","resumo":"Resumo com tamanho suficiente.","pontos":["primeiro","segundo"],"confianca":0.8}</textarea>
+<button id="validar">Validar contra o esquema</button>
+<p id="resultadoValidacao"></p>
+</section>
+<section class="cartao">
+<h2>Conectar um modelo (opcional, com a sua conta)</h2>
+<p class="aviso">Pronto para conectar: preencha o endereço compatível com chat e a sua chave. A chave fica só nesta página, não é salva. Sem conectar, o botão abaixo avisa em vez de fingir resposta.</p>
+<label>Endereço do serviço<input id="endereco" placeholder="https://.../v1/chat/completions"></label>
+<label>Sua chave<input id="chave" type="password" autocomplete="off"></label>
+<label>Nome do modelo<input id="nomeModelo" placeholder="nome do modelo no serviço"></label>
+<button id="conectar">Conectar</button>
+<button id="perguntar">Enviar prompt ao modelo conectado</button>
+<p id="statusConexao" class="aviso">Nenhum modelo conectado.</p>
+</section>
+</main>
+<script src="modulo.js"></script>
+<script>
+var modoAtual='pensar';
+var modosEl=document.getElementById('modos');
+function mostrarModos(){
+  modosEl.innerHTML=Object.keys(KaiEstudio.MODOS).map(function(id){
+    return '<button data-modo="'+id+'" class="'+(id===modoAtual?'ativa':'')+'">'+KaiEstudio.MODOS[id].nome+'</button>'}).join('');
+  document.getElementById('inspiracao').textContent='Inspiração deste modo: '+KaiEstudio.MODOS[modoAtual].inspiracao+'.';
+  Array.prototype.forEach.call(modosEl.querySelectorAll('button'),function(b){
+    b.onclick=function(){modoAtual=b.dataset.modo;mostrarModos()}});
+}
+document.getElementById('modelo').innerHTML='<option value="">Sem modelo, só o meu pedido</option>'+
+  KaiEstudio.MODELOS_PROMPT.map(function(m){return '<option value="'+m.id+'">'+m.nome+' ('+m.modo+')</option>'}).join('');
+mostrarModos();
+function montar(){
+  try{
+    var prompt=KaiEstudio.montarPrompt({modo:modoAtual,
+      modeloId:document.getElementById('modelo').value||null,
+      tema:document.getElementById('tema').value,
+      contexto:document.getElementById('contexto').value,
+      formato:document.getElementById('formato').value});
+    document.getElementById('saida').textContent=prompt;
+    KaiEstudio.emitir('korvil:texto-prompt',{modo:modoAtual,prompt:prompt});
+    return prompt;
+  }catch(e){document.getElementById('saida').textContent=e.message;return ''}
+}
+document.getElementById('montar').onclick=montar;
+document.getElementById('copiar').onclick=function(){
+  var prompt=montar();if(!prompt)return;
+  navigator.clipboard.writeText(prompt).then(function(){
+    document.getElementById('saida').textContent=prompt+'\n\n[Copiado!]'});};
+document.getElementById('resumir').onclick=function(){
+  var resumo=KaiEstudio.resumirLocal(document.getElementById('tema').value,3);
+  document.getElementById('saida').textContent=resumo?
+    'Resumo extrativo local (frases do seu próprio texto):\n'+resumo:
+    'Cole um texto com frases completas para resumir localmente.';};
+document.getElementById('estudar').onclick=function(){
+  document.getElementById('saida').textContent=KaiEstudio.perguntasDeEstudo(document.getElementById('tema').value).join('\n');};
+document.getElementById('validar').onclick=function(){
+  var r=KaiEstudio.validarSaidaJSON(document.getElementById('json').value);
+  var el=document.getElementById('resultadoValidacao');
+  el.className=r.valido?'ok':'erro';
+  el.textContent=r.valido?'JSON válido no esquema.':'Inválido: '+r.erros.join(' | ');};
+document.getElementById('conectar').onclick=function(){
+  var pronta=KaiEstudio.configurarConexao({
+    endereco:document.getElementById('endereco').value.trim(),
+    chave:document.getElementById('chave').value.trim(),
+    modelo:document.getElementById('nomeModelo').value.trim()});
+  document.getElementById('statusConexao').textContent=pronta?
+    'Conexão configurada nesta página.':'Falta endereço ou chave.';};
+document.getElementById('perguntar').onclick=function(){
+  var prompt=montar();if(!prompt)return;
+  document.getElementById('statusConexao').textContent='Enviando ao serviço conectado...';
+  KaiEstudio.chamarModeloConectado(prompt).then(function(texto){
+    document.getElementById('saida').textContent=texto;
+    document.getElementById('statusConexao').textContent='Resposta recebida do serviço conectado.';
+  }).catch(function(e){document.getElementById('statusConexao').textContent=e.message});};
+montar();
+</script></body></html>
