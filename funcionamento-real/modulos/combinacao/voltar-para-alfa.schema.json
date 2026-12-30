@@ -1,0 +1,12 @@
+{
+  "funcao": "voltar-para-alfa",
+  "categoria": "combinacao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

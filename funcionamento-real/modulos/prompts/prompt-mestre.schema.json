@@ -1,0 +1,12 @@
+{
+  "funcao": "prompt-mestre",
+  "categoria": "prompts",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "funcao": "escolher-ia-dona",
+  "categoria": "pensamento",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

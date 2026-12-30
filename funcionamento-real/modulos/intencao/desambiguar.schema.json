@@ -1,0 +1,12 @@
+{
+  "funcao": "desambiguar",
+  "categoria": "intencao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

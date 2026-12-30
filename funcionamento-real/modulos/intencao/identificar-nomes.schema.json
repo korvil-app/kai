@@ -1,0 +1,12 @@
+{
+  "funcao": "identificar-nomes",
+  "categoria": "intencao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

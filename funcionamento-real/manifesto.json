@@ -1,0 +1,71 @@
+{
+  "ia": "K-A.I",
+  "repo": "korvil-app/kai",
+  "funcao": "pensamento, prompts e intencao",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "lingua-rs",
+      "url": "https://github.com/pemistahl/lingua-rs",
+      "licenca": "Apache-2.0",
+      "uso": "idioma"
+    },
+    {
+      "nome": "spaCy",
+      "url": "https://github.com/explosion/spaCy",
+      "licenca": "MIT; modelo pt CC BY-SA 4.0",
+      "uso": "entidades"
+    },
+    {
+      "nome": "LangGraph.js",
+      "url": "https://github.com/langchain-ai/langgraphjs",
+      "licenca": "MIT",
+      "uso": "grafo estado"
+    },
+    {
+      "nome": "smolagents",
+      "url": "https://github.com/huggingface/smolagents",
+      "licenca": "Apache-2.0",
+      "uso": "agente leve PC"
+    }
+  ],
+  "categorias": {
+    "pensamento": [
+      "entender-pedido",
+      "quebrar-tarefa",
+      "escolher-ia-dona",
+      "montar-plano",
+      "revisar-plano"
+    ],
+    "prompts": [
+      "criar-prompt",
+      "melhorar-prompt",
+      "prompt-mestre",
+      "guardar-prompt",
+      "testar-prompt"
+    ],
+    "intencao": [
+      "identificar-intencao",
+      "identificar-nomes",
+      "detectar-idioma",
+      "desambiguar",
+      "confirmar-entendimento"
+    ],
+    "combinacao": [
+      "combinar-ias",
+      "fluxo-trindade",
+      "passar-para-forja",
+      "passar-para-omega",
+      "voltar-para-alfa"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

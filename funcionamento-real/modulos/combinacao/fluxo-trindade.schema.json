@@ -1,0 +1,12 @@
+{
+  "funcao": "fluxo-trindade",
+  "categoria": "combinacao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

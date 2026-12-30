@@ -1,0 +1,12 @@
+{
+  "funcao": "combinar-ias",
+  "categoria": "combinacao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

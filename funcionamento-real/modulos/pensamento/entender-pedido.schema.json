@@ -1,0 +1,12 @@
+{
+  "funcao": "entender-pedido",
+  "categoria": "pensamento",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

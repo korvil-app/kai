@@ -1,0 +1,12 @@
+{
+  "funcao": "passar-para-omega",
+  "categoria": "combinacao",
+  "dona": "K-A.I",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
