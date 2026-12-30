@@ -1,0 +1,1509 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:03.868001+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 103,
+      "bytes": 97166,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 297,
+      "sha": "3580a3bc8dd59b0fbfe29c4357c4d4964135ab4c",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 257,
+      "sha": "387a12cc97b6b9eac03744f8d71b410d496a4dc5",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 798,
+      "sha": "6f1fe62035bea012f78c465ed68588f4bd759bdc",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3812,
+      "sha": "5775a96d6e447bc1cc9151f7854b635191aef318",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 201,
+      "sha": "10db47d0cae17d9573bb1452769036810817a14f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1608,
+      "sha": "f72872e02d526c0f8189f53a17ae70bc339217f6",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/entender-pedido.js",
+      "tamanho": 651,
+      "sha": "84bc0e40f0d2234b438514ed300a32b8f17ba47c",
+      "dona": "kai",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/entender-pedido.py",
+      "tamanho": 406,
+      "sha": "d7f254eba446478eb6fa31ef37ee6f6f704981bc",
+      "dona": "kai",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/entender-pedido.schema.json",
+      "tamanho": 187,
+      "sha": "1e142abf1d8e3f244857249f1cb93bf85ad49bf2",
+      "dona": "kai",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/escolher-ia-dona.js",
+      "tamanho": 656,
+      "sha": "75045b9fd1a1b9b002a111b82d20aed67f62e6a9",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/escolher-ia-dona.py",
+      "tamanho": 409,
+      "sha": "5bd5ed7ad4abc91cdc2e3cb86a5fe65d3fe1e96d",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/escolher-ia-dona.schema.json",
+      "tamanho": 188,
+      "sha": "0f8ef0c300d7413c4cb7e13964052a06fc5188ee",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/montar-plano.js",
+      "tamanho": 636,
+      "sha": "11e3242ed8fc3b437486ff32bdea5e820fda1c58",
+      "dona": "kai",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/montar-plano.py",
+      "tamanho": 397,
+      "sha": "b05648af222842b41fbecd3a8fd95a3f7394c463",
+      "dona": "kai",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/montar-plano.schema.json",
+      "tamanho": 184,
+      "sha": "dfcf59be1e1fc4523d8476ed5616424407a2fba3",
+      "dona": "kai",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/quebrar-tarefa.js",
+      "tamanho": 646,
+      "sha": "7946ead7b10035ba76d27bf62b1acd6eefeb64b8",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/quebrar-tarefa.py",
+      "tamanho": 403,
+      "sha": "0dcf07bad93a43e9f0300be6f5af3409c971b993",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/quebrar-tarefa.schema.json",
+      "tamanho": 186,
+      "sha": "cd97814e03d31b9ff0b9af608992eb0bedbf5bd4",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/revisar-plano.js",
+      "tamanho": 641,
+      "sha": "84b70b45d01fdef05e12305fbfbe0d94f4ffd77f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/revisar-plano.py",
+      "tamanho": 400,
+      "sha": "f89f79286c8849871192dca46e94decfe95bfe63",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/pensamento/revisar-plano.schema.json",
+      "tamanho": 185,
+      "sha": "3d3d6ab46b640d3f87e6bad1bc4ebce2a17616c8",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/criar-prompt.js",
+      "tamanho": 624,
+      "sha": "46d6d565a05e497cf1cc17ff88ec0f81426c0738",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/criar-prompt.py",
+      "tamanho": 391,
+      "sha": "bbde3b9f6a29d4770aee6ba8c5a4a6c14f09f7e2",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/criar-prompt.schema.json",
+      "tamanho": 181,
+      "sha": "bbc976d740a2af6b439266d120d9e3dd70cd560e",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/guardar-prompt.js",
+      "tamanho": 634,
+      "sha": "8b3076a8764de5865dd98a691f52eceaffc6d060",
+      "dona": "alfa",
+      "combinadas": [
+        "kai"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/guardar-prompt.py",
+      "tamanho": 397,
+      "sha": "ac9fc4ed53250cd28d2eccf8f291ad6acc050567",
+      "dona": "alfa",
+      "combinadas": [
+        "kai"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/guardar-prompt.schema.json",
+      "tamanho": 183,
+      "sha": "87a6fe7365e9270a17e92679a34bfd312bf68b5b",
+      "dona": "alfa",
+      "combinadas": [
+        "kai"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/melhorar-prompt.js",
+      "tamanho": 639,
+      "sha": "23b6a726db9cc0a6d6fb1ee5d93377d5d7beffbb",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/melhorar-prompt.py",
+      "tamanho": 400,
+      "sha": "f05e8cc3a83fdde4c9aa0a5e96b3fb6e15dfd202",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/melhorar-prompt.schema.json",
+      "tamanho": 184,
+      "sha": "4c7d7d67324ea4226a4ae2fb2907f6fed0e42a7c",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/prompt-mestre.js",
+      "tamanho": 629,
+      "sha": "c762dfb932313a9c7b19dcd52ad6fc8f2f82f054",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/prompt-mestre.py",
+      "tamanho": 394,
+      "sha": "d8c5674962728ea1c28579fafe334c951d4db674",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/prompt-mestre.schema.json",
+      "tamanho": 182,
+      "sha": "76f812d50a705148af314bdfa0288559cab901b3",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/testar-prompt.js",
+      "tamanho": 629,
+      "sha": "d930707a72151a6b410ac1aecdd7341d5fa63037",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/testar-prompt.py",
+      "tamanho": 394,
+      "sha": "b9ec8634762a74877061e47a13a5eb39904475a3",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/prompts/testar-prompt.schema.json",
+      "tamanho": 182,
+      "sha": "c96bfe517fcedf8ad873f2f1e419bc0cf87ce728",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/confirmar-entendimento.js",
+      "tamanho": 678,
+      "sha": "3e0df7b962119d4e6bf6ff791edcc72750c03996",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/confirmar-entendimento.py",
+      "tamanho": 423,
+      "sha": "de87474c0138db902f28593a36c2455d8a0444b6",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/confirmar-entendimento.schema.json",
+      "tamanho": 192,
+      "sha": "d0bf421c9d9c0b852babcea7907a5feac974fb2e",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/desambiguar.js",
+      "tamanho": 623,
+      "sha": "d79359b0834f7a61bdc2b5b0c0a343cbd709aac2",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/desambiguar.py",
+      "tamanho": 390,
+      "sha": "e53630c050a621ae99a9ecaabbd4ec7815d17637",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/desambiguar.schema.json",
+      "tamanho": 181,
+      "sha": "d977aded1333be25e600db7eac849be9e1e8362f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/detectar-idioma.js",
+      "tamanho": 643,
+      "sha": "cba93c787653496ab44985b48c2d2256607286f8",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/detectar-idioma.py",
+      "tamanho": 402,
+      "sha": "d822ff61b6c5d00f61ee63e9c490561c5b371214",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/detectar-idioma.schema.json",
+      "tamanho": 185,
+      "sha": "610cfc669e68e40a1c6ae776c94b772cd7ab130a",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-intencao.js",
+      "tamanho": 668,
+      "sha": "97d7d9e3197bff7c947f84ecf04dd82d015a62f9",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-intencao.py",
+      "tamanho": 417,
+      "sha": "ebea46edeafa2b20f50c14feef7da94143bb8555",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-intencao.schema.json",
+      "tamanho": 190,
+      "sha": "3486281a18db257a0aefb8541a722cee3dab87b6",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-nomes.js",
+      "tamanho": 653,
+      "sha": "6971926f6304e56898f40534cd28313347219119",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-nomes.py",
+      "tamanho": 408,
+      "sha": "d2069eb0de633dc6fb7f981c768951254153cc8c",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/intencao/identificar-nomes.schema.json",
+      "tamanho": 187,
+      "sha": "3769fe39f92c2e33248f8cd3bf6613b0094d3548",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/combinar-ias.js",
+      "tamanho": 636,
+      "sha": "9a78258f3098f3a0dbacb2c2e71b34cddae007a1",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/combinar-ias.py",
+      "tamanho": 397,
+      "sha": "a112f4cb5a0edfdfa86fd5b44fc80d687b15344d",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/combinar-ias.schema.json",
+      "tamanho": 184,
+      "sha": "533aa5486f130385902752050d80c76e3851280f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/fluxo-trindade.js",
+      "tamanho": 646,
+      "sha": "50135bac71c7316adf79b7cb66f0b9c6ec151ba3",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/fluxo-trindade.py",
+      "tamanho": 403,
+      "sha": "29bdfd298395ec7000994252e7fb0f910b4e3614",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/fluxo-trindade.schema.json",
+      "tamanho": 186,
+      "sha": "84caff680bfa7ae9fee4afb2c15718d677d0379f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-forja.js",
+      "tamanho": 661,
+      "sha": "b1f1b213c9f84f7c0136bf19c49de34d0e44ee5c",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-forja.py",
+      "tamanho": 412,
+      "sha": "be6b5efa8c5735c2132f89dbebeb6928990a656d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-forja.schema.json",
+      "tamanho": 189,
+      "sha": "e43145c752fe1853385035ccb5cb6321a4dacda0",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-omega.js",
+      "tamanho": 661,
+      "sha": "aed38508ae5b921dca91254ba34ce1a4e003e5c2",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-omega.py",
+      "tamanho": 412,
+      "sha": "5af2636ebf48d08c78248f8cf7a2064526bff33e",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/passar-para-omega.schema.json",
+      "tamanho": 189,
+      "sha": "804705d425be02fc170ab7a098ddd68e80ab278b",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/voltar-para-alfa.js",
+      "tamanho": 656,
+      "sha": "6196ead10b1ae900ecbcb9e97206526547481735",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/voltar-para-alfa.py",
+      "tamanho": 409,
+      "sha": "ba58369db050e10bcd1aba3898b49dcea936c4e8",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/modulos/combinacao/voltar-para-alfa.schema.json",
+      "tamanho": 188,
+      "sha": "d173b32b48f6c3ff185442d36b9acac5f2cef393",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/combinacao-combinar-ias.md",
+      "tamanho": 159,
+      "sha": "40b556bfc3dc39ae6c8f61ce119fc40af979a407",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/combinacao-fluxo-trindade.md",
+      "tamanho": 163,
+      "sha": "beef451172a0fdbcf09ae5b5e358de72de4043f4",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/combinacao-passar-para-forja.md",
+      "tamanho": 169,
+      "sha": "9750316e1a6266e1e8d1396027c8a620274a2ff4",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/combinacao-passar-para-omega.md",
+      "tamanho": 169,
+      "sha": "0fa1936ad039cb65a967f07cae89d092f6a0be90",
+      "dona": "omega",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/combinacao-voltar-para-alfa.md",
+      "tamanho": 167,
+      "sha": "577b44449b5e2186dbf6a8670922e224bb1730ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/intencao-confirmar-entendimento.md",
+      "tamanho": 179,
+      "sha": "3c699bbda6dd6e4b41f7a30ee774b001847dcc80",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/intencao-desambiguar.md",
+      "tamanho": 157,
+      "sha": "47febe6eff2d3e84191a71836f02233a6daff4a9",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/intencao-detectar-idioma.md",
+      "tamanho": 165,
+      "sha": "ab6a551eef7c4c8a5013972cd6c753c95a85ee72",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/intencao-identificar-intencao.md",
+      "tamanho": 175,
+      "sha": "b417332b7f029d4af22fedfd88ab955ce105660d",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/intencao-identificar-nomes.md",
+      "tamanho": 169,
+      "sha": "bb3b513adb21f679bea83e166a10ff98e81bb1d3",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/pensamento-entender-pedido.md",
+      "tamanho": 165,
+      "sha": "16c948b9402e7b09dafc79c9250c95f36686a8f0",
+      "dona": "kai",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/pensamento-escolher-ia-dona.md",
+      "tamanho": 167,
+      "sha": "fc89cb9baeb076f79dec0b6ea9898421fc6a7164",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/pensamento-montar-plano.md",
+      "tamanho": 159,
+      "sha": "abc5bb1fb8d39b00b488da68ed96a1dd1f0d0b58",
+      "dona": "kai",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/pensamento-quebrar-tarefa.md",
+      "tamanho": 163,
+      "sha": "2f27c4f80fb9e52c23ff2e1dee2682508b4bac5c",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/pensamento-revisar-plano.md",
+      "tamanho": 161,
+      "sha": "f0639448c97499cd5f4ec7dbd214d2fb6a3e39b0",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/prompts-criar-prompt.md",
+      "tamanho": 159,
+      "sha": "66f4cb4d862b7d04250db6418e2f5433f58d4dbc",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/prompts-guardar-prompt.md",
+      "tamanho": 163,
+      "sha": "88f2a4159a1e558e851281daa276b5b9fd30a384",
+      "dona": "alfa",
+      "combinadas": [
+        "kai"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/prompts-melhorar-prompt.md",
+      "tamanho": 165,
+      "sha": "3542d36880c1ec882123670954ed54328fa0cda4",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/prompts-prompt-mestre.md",
+      "tamanho": 161,
+      "sha": "0979ade347bc9cc54e1c005d41e1901e7a40e7a1",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/testes/prompts-testar-prompt.md",
+      "tamanho": 161,
+      "sha": "28e9bf8ba37a80b11b7c4e76a1526f4804c80b6b",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 833,
+      "sha": "94fc0f1e8c65ac60008099c60db714585ddf118e",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12916,
+      "sha": "239acfd33db47c5472ba7c46465dfcedd6027a51",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4810,
+      "sha": "a727b22e7a2914094b3759d9e7bfdfe8be7f5e7f",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2418,
+      "sha": "d68bcde3e9fc87318964cc81b0263dd774985dd5",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12642,
+      "sha": "fb4c585e40b18b04ed8d4d9f694ad1fe06bf7c63",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12622,
+      "sha": "2fe17dfc9357fe88eeda7e202e24c59baf33e104",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kai",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2172,
+      "sha": "9b3bf50b90ea352331e61082835aece5aa4a8eba",
+      "dona": "kai",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}

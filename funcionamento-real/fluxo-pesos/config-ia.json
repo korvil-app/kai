@@ -1,0 +1,22 @@
+{
+  "ia": "K-A.I",
+  "fala": "Kai",
+  "repo": "korvil-app/kai",
+  "funcao": "pensamento, ideias e prompts, zero voz",
+  "faz": "entender, pensar, decidir, comandar, prompt",
+  "pagina": "https://korvil-app.github.io/kai/funcionamento-real/fluxo-pesos/",
+  "papelNoFluxo": "entende o proprio repo e todos, aprende com o uso e alimenta o Alfa",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "todasAoMesmoTempo": true,
+  "combinacoesPossiveisPorIdeia": 65536
+}
