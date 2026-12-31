@@ -1,0 +1,29 @@
+{
+ "repo": "kai",
+ "data": "2026-12-31",
+ "arquivos": [
+  "bibliotecas-todos-repos-v1/kai/biblioteca-korvil/README.md",
+  "bibliotecas-todos-repos-v1/kai/biblioteca-korvil/index.html",
+  "estruturario/biblioteca/kai/codigo.html",
+  "estruturario/biblioteca/kai/comandos.html",
+  "estruturario/biblioteca/kai/combinacoes.html",
+  "estruturario/biblioteca/kai/conteudos.html",
+  "estruturario/biblioteca/kai/funcoes.html",
+  "estruturario/biblioteca/kai/index.html",
+  "estruturario/biblioteca/kai/pagina.html",
+  "estruturario/biblioteca/kai/projetos.html",
+  "estruturario/biblioteca/kai/prompt-01.html",
+  "estruturario/biblioteca/kai/prompt-02.html",
+  "estruturario/biblioteca/kai/prompt-03.html",
+  "estruturario/biblioteca/kai/prompt-04.html",
+  "estruturario/biblioteca/kai/prompt-05.html",
+  "estruturario/biblioteca/kai/prompt-06.html",
+  "estruturario/biblioteca/kai/prompt-07.html",
+  "estruturario/biblioteca/kai/prompt-08.html",
+  "estruturario/biblioteca/kai/prompt-09.html",
+  "estruturario/biblioteca/kai/prompt-10.html",
+  "estruturario/biblioteca/kai/prompts.html",
+  "estruturario/biblioteca/kai/sobre.html",
+  "korvil-pesquisa-combinada-v1/repos/kai/resumir-especialista/resumir.js"
+ ]
+}
